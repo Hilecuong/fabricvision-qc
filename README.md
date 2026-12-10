@@ -1,6 +1,6 @@
 # FabricVision | Fabric quality inspection
 
-[Open the interactive sample demo](https://fabricvision-cuong.bluishbaton9.chatgpt.site/)
+[LeKhaCuongHUST · FabricVision Live Demo](https://hilecuong.github.io/fabricvision-qc/)
 
 FabricVision helps a quality inspector decide which fabric images to review and where to look. The local prototype uses Python, YOLOv8 and Streamlit. The public demo lets visitors inspect sample predictions.
 
@@ -22,3 +22,4 @@ Small defects occupy less than 1% of the image area. An image is flagged when th
 I retained the original checkpoint for screening. The candidate avoided three unnecessary reviews of clean images but missed ten more defective images. Inspection workload and missed defects should be monitored together. These figures come from a public dataset. Factory throughput and labor savings have yet to be measured on a production line.
 
 [View comparison counts](model-comparison.json)
+
