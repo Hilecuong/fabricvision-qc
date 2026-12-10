@@ -23,3 +23,11 @@ I retained the original checkpoint for screening. The candidate avoided three un
 
 [View comparison counts](model-comparison.json)
 
+
+## Downloads and experimental results
+
+- [Windows inspection app](FabricVision-Windows.zip). Extract the archive, open FabricVision-Demo/FabricVision-Crystal and run Mo-FabricVision.cmd. Includes Python source, trained weights, sample fabric images, a sample video, and the training report. Private QC sync requires separate local configuration.
+- [Experiments, predictions, notebooks and webcam benchmark](FabricVision-Experiments.zip). Extract alongside the Windows package. Run `node Trial/review-budget.cjs` to reproduce the review-budget comparison from saved predictions. For fresh inference, supply the prepared FabriD splits via FABRID_DATA and extract weights/best.pt from the Windows app's FabricVision_full_results.zip to YOLO-finetune/original.pt.
+- [Small-defect review results](review-budget-results.json). On the previously inspected FabriD test split, a second pass on flagged images localized 356/749 small defects versus 329/749 for the baseline. It added 182 proposed boxes; review time still needs to be measured.
+- [Missing-yarn experiment](yarn-review-results.json). A rotated second pass raised small missing-yarn matches from 4/33 to 6/33, while missing-yarn boxes on clean images rose from 51 to 145. The live demo uses the original model.
+- FabriD v5 sample images and annotations: Sabbir Ahmed et al., [dataset and license](https://data.mendeley.com/datasets/vncdwps24r/5). Video credits accompany the Windows demo. See [webcam and model notices](webcam-notices.txt).

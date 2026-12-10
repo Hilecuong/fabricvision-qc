@@ -1,0 +1,95 @@
+{
+  "chosen": {
+    "limit": 3,
+    "cut": 0.25
+  },
+  "validation": {
+    "previous": {
+      "images": 473,
+      "defectFlags": 305,
+      "cleanFlags": 50,
+      "boxes": 2117,
+      "hits": 375,
+      "small": 400,
+      "small50": 238,
+      "small75": 100,
+      "smallByClass": [
+        121,
+        60,
+        4,
+        53
+      ],
+      "precision": 0.17713745866792632
+    },
+    "chosen": {
+      "images": 473,
+      "defectFlags": 305,
+      "cleanFlags": 50,
+      "boxes": 2084,
+      "hits": 378,
+      "small": 400,
+      "small50": 241,
+      "small75": 101,
+      "smallByClass": [
+        127,
+        58,
+        3,
+        53
+      ],
+      "precision": 0.1813819577735125
+    }
+  },
+  "test": {
+    "baseline": {
+      "images": 475,
+      "defectFlags": 323,
+      "cleanFlags": 50,
+      "boxes": 2120,
+      "hits": 444,
+      "small": 749,
+      "small50": 329,
+      "small75": 116,
+      "smallByClass": [
+        218,
+        64,
+        4,
+        43
+      ],
+      "precision": 0.20943396226415095
+    },
+    "previous": {
+      "images": 475,
+      "defectFlags": 323,
+      "cleanFlags": 50,
+      "boxes": 2307,
+      "hits": 459,
+      "small": 749,
+      "small50": 343,
+      "small75": 124,
+      "smallByClass": [
+        227,
+        66,
+        4,
+        46
+      ],
+      "precision": 0.19895968790637192
+    },
+    "chosen": {
+      "images": 475,
+      "defectFlags": 323,
+      "cleanFlags": 50,
+      "boxes": 2302,
+      "hits": 472,
+      "small": 749,
+      "small50": 356,
+      "small75": 123,
+      "smallByClass": [
+        241,
+        65,
+        4,
+        46
+      ],
+      "precision": 0.2050390964378801
+    }
+  }
+}
