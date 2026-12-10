@@ -1,0 +1,4 @@
+FabricVision live inspection uses a YOLOv8n model trained on FabriD v5 and exported with Ultralytics 8.3.228. The webcam integration and distributed YOLO model are available under AGPL-3.0. https://www.gnu.org/licenses/agpl-3.0.html
+Ultralytics: https://github.com/ultralytics/ultralytics
+ONNX Runtime Web 1.20.1 (Microsoft, MIT): https://github.com/microsoft/onnxruntime
+FabriD v5, Sabbir Ahmed et al., CC BY 4.0: https://data.mendeley.com/datasets/vncdwps24r/5
