@@ -1,0 +1,18 @@
+{
+  "old": {
+    "small50": 329,
+    "small75": 116,
+    "boxes": 2120,
+    "correct": 444,
+    "clean_flags": 50,
+    "defect_flags": 323
+  },
+  "new": {
+    "small50": 332,
+    "small75": 116,
+    "boxes": 1973,
+    "correct": 444,
+    "clean_flags": 47,
+    "defect_flags": 313
+  }
+}
