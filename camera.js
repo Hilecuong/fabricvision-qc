@@ -45,14 +45,14 @@ async function frame(session, token) {
   for(let i=0;i<n;i++) {
     let cls=0;
     for(let c=1;c<4;c++) if(data[(4+c)*n+i]>data[(4+cls)*n+i]) cls=c;
-    const score=data[(4+cls)*n+i]; if(score<threshold) continue;
+    const score=data[(4+cls)*n+i]; if(cls!==1 || score<threshold) continue;
     const bw=data[2*n+i], bh=data[3*n+i], x=data[i]-bw/2,y=data[n+i]-bh/2;
     boxes.push({cls,score,x,y,right:x+bw,bottom:y+bh,area:bw*bh});
   }
   const kept=[];
   for(const b of boxes.sort((a,b)=>b.score-a.score)) {
     if(!kept.some(a=>a.cls===b.cls && overlap(a,b)>.70)) kept.push(b);
-    if(kept.length===300) break;
+    if(kept.length===3) break;
   }
   ctx.clearRect(0,0,width,height);
   if(zoom===2){ctx.strokeStyle="white";ctx.lineWidth=2;ctx.strokeRect(left,top,sw,sh);}
@@ -63,7 +63,7 @@ async function frame(session, token) {
     ctx.fillText(names[b.cls]+" "+Math.round(100*b.score)+"%",Math.max(0,x),Math.max(18,y-3));
   }
   byId("timing").textContent=Math.round(performance.now()-started)+" ms per detection update";
-  byId("status").textContent="Live · "+kept.length+" suggested regions";
+  byId("status").textContent="Live · "+kept.length+" suggested hole regions";
 }
 byId("start").onclick=async()=>{
   const token=++generation;
