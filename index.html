@@ -260,12 +260,29 @@ footer { display: flex; justify-content: space-between; gap: 1rem; border-top: 1
           </div>
         </div>
       </section>
-      <section aria-labelledby="hole-validation-title"><h2 id="hole-validation-title">Hole screening results</h2>
+      <section id="results" class="results" aria-labelledby="hole-validation-title"><h2 id="hole-validation-title">Demo model · Hole screening</h2>
         <p>Held-out FabriD subset, 237 images. Confidence 0.08, up to three hole boxes per image.</p>
-        <dl class="metrics"><div><dt>Small holes localized</dt><dd>59 / 99</dd></div>
+        <dl class="metrics review-metrics" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))"><div><dt>Small holes localized</dt><dd>59 / 99</dd></div>
         <div><dt>Clean images sent for review</dt><dd>13 / 138</dd></div></dl>
       </section>
-      <section id="results" class="results" aria-labelledby="results-title">
+      <section id="video-study" class="results" aria-labelledby="study-title">
+        <div class="section-head"><div>
+          <h2 id="study-title">Video inspection study</h2>
+          <p>V84 evaluation · A separate local prototype (V83) reviewed 3,686 frames from eight recorded segments. These figures apply to video replay only.</p>
+        </div></div>
+        <div class="metrics">
+          <div><strong>97.71%</strong><span>Hole precision</span><small>256 of 262 boxes matched a labeled hole</small></div>
+          <div><strong>95.17%</strong><span>Hole recall</span><small>256 of 269 labeled regions found</small></div>
+          <div><strong>2 / 3,425</strong><span>Clean frames flagged</span><small>Full replay across three sequences</small></div>
+        </div>
+        <p><strong>Impact on QC workload.</strong> With simulated frame drops, V83 flagged 8 of 859 clean frames for review. V80 flagged none. The browser demo keeps its existing hole detector while oil detection remains experimental.</p>
+        <details><summary>Test method and limitations</summary>
+          <p>Each prediction can match one reference region of the same class at IoU ≥ 0.50. One physical hole can appear in several frames. Webcam performance and oil detection on independent footage remain unverified.</p>
+          <p>The frame drop test retained 926 frames. Both versions reached 94.03% hole precision and 91.30% hole recall. Oil alerts increased the review workload.</p>
+        </details>
+        <p class="note"><a href="video-benchmark.csv" download>Download benchmark CSV</a> · <a href="https://doi.org/10.6084/m9.figshare.29573381.v1">TSFabrics dataset, Ni et al.</a></p>
+      </section>
+      <section id="archive" class="results" aria-labelledby="results-title">
         <div class="section-head"><div><h2 id="results-title">Archived multi-class evaluation</h2>
           <p>Held-out FabriD v5 test set · 475 images · confidence threshold 0.05</p></div></div>
         <div class="metrics">
