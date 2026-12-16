@@ -1,12 +1,26 @@
-# FabricVision | Fabric quality inspection
+# FabricVision
 
-[LeKhaCuongHUST · FabricVision Live Demo](https://hilecuong.github.io/fabricvision-qc/)
+[Inspect a sample](https://hilecuong.github.io/fabricvision-qc/) · [Video results](https://hilecuong.github.io/fabricvision-qc/#video-study) · [Plan review time](https://hilecuong.github.io/fabricvision-qc/#review-time)
 
-FabricVision helps a quality inspector decide which fabric images to review and where to look. The local prototype uses Python, YOLOv8 and Streamlit. The public demo lets visitors inspect sample predictions.
+I built FabricVision to answer a practical question. If an inspector has limited time to recheck fabric, which alerts deserve a second look?
+
+## Try a shift
+
+1. Leave the threshold at 0.08. Inspect Sample A and record **NG** for a hole.
+2. Inspect Sample C. It comes from a clean image, but the model flags it. Record **OK**.
+3. Open **Shift review** and reopen Sample C. The inspection view restores the threshold used for that decision. The CSV records disagreements with the reviewer separately from the dataset labels.
+
+The three examples use saved YOLOv8n predictions. The [camera](https://hilecuong.github.io/fabricvision-qc/live.html) runs hole detection in the browser. The Windows app uses Python and Streamlit for inspection by lot, product and shift.
+
+## Review time
+
+The calculator uses an earlier multi-class experiment on 473 validation images. For each tested threshold it estimates how many defective and clean units would be flagged, assuming one image per unit. It multiplies that count by the time per check and picks the fewest expected misses within the available minutes. Ties go to the shorter review time.
+
+Changing this scenario leaves the camera threshold alone. The estimates depend on the assumed defect rate and need a timed trial on the line.
 
 ## Video inspection study
 
-[View the V84 evaluation](https://hilecuong.github.io/fabricvision-qc/#video-study) · [Benchmark CSV](video-benchmark.csv) · [Live hole screening](https://hilecuong.github.io/fabricvision-qc/live.html)
+[V84 benchmark CSV](video-benchmark.csv)
 
 The public camera screens for holes. The separate V83 research prototype also tracks possible oil stains. I replayed eight segments from three [TSFabrics sequences by Ni et al.](https://doi.org/10.6084/m9.figshare.29573381.v1) and compared V83 with V80.
 
@@ -32,11 +46,15 @@ I compared two YOLOv8n checkpoints on the same 475 FabriD test images using a co
 
 Small defects occupy less than 1% of the image area. An image is flagged when the detector produces at least one box. Localization also requires the correct class and sufficient overlap with the reference box.
 
-## Industrial engineering decision
-
 I retained the original checkpoint for screening. The candidate avoided three unnecessary reviews of clean images but missed ten more defective images. Inspection workload and missed defects should be monitored together. These figures come from a public dataset. Factory throughput and labor savings have yet to be measured on a production line.
 
 [View comparison counts](model-comparison.json)
+
+## Run locally
+
+Open `index.html` for the sample workflow. For camera access, run `python -m http.server 8000 --bind 127.0.0.1` in this directory and visit `http://127.0.0.1:8000/live.html`.
+
+The review and planning logic lives in `inspection.js`. The example images are in `samples/`, their predictions in `samples.js`, and the Excel chart templates in `pareto-workbook.js`. To run the browser checks with Node.js, install Playwright and Chromium, then run `node tests/review.cjs`.
 
 
 ## Downloads and experimental results
