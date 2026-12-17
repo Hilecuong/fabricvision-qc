@@ -126,6 +126,7 @@ function render() {
   $("error").textContent = bad ? "Check the highlighted input. Figures are paused until all entries are valid." : "";
   $("export").disabled = !!bad;
   $("flowExport").disabled = !!bad;
+  $("sendQuality").disabled = !!bad;
   for (const id of ["original","uLine","shortest","matchQueues","reduceQueues"]) $(id).disabled = !!bad;
   $("undo").disabled = !!bad || !historyStack.length;
   if (bad) {
@@ -146,6 +147,20 @@ function render() {
 }
 
 initFlow();
+
+$("sendQuality").onclick = () => {
+  const {volume, failed} = calculate();
+  if (!volume) {
+    $("handoff").textContent = "Enter at least one inspected unit first.";
+    return;
+  }
+  try {
+    sessionStorage.setItem("fv-pending-shift", JSON.stringify([volume, failed]));
+    location.href = "quality.html";
+  } catch {
+    $("handoff").textContent = "Enable session storage or enter the two counts manually on the SPC page.";
+  }
+};
 
 function setCycles(times, action) {
   const previous = read("cycle", 5);

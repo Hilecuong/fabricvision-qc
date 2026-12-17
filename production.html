@@ -13,6 +13,7 @@
     <a href="./#inspection">Inspection</a><a href="#planner">Next shift</a><a href="#balance">Line balancing</a>
     <a href="#study">Time study</a><a href="#cost">Quality cost</a>
     <a href="#layout">Factory layout</a><a href="#vsm">VSM</a>
+    <a href="quality.html">SPC &amp; NCR</a>
   </nav>
   <div class="intro">
     <div><small>SIMULATION &nbsp; / &nbsp; T-SHIRT LINE 01</small>
@@ -108,6 +109,8 @@
         <label>Shifts per month<input type="number" id="shifts" min="1" max="93" value="26"></label>
       </div>
       <p id="quality"></p>
+      <button id="sendQuality">Review shift in SPC →</button>
+      <p id="handoff">Copy this shift’s inspected and failed counts to a new SPC lot in this tab.</p>
       <div id="costBars"></div>
       <p class="result" id="savings"></p>
       <p>Both scenarios use the same volume (good + failed units). Monthly figures assume identical shifts. These are estimates.</p>

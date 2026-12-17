@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Quality control · FabricVision</title>
+  <link rel="stylesheet" href="production.css">
+  <link rel="stylesheet" href="quality.css">
+</head>
+<body>
+<header>
+  <nav>
+    <a class="brand" href="./">Fabric<span>Vision</span></a>
+    <a href="./#inspection">Inspection</a><a href="production.html">Production</a>
+    <a href="#spc">Control chart</a><a href="#ncr">NCR register</a><a href="#capa">CAPA</a>
+  </nav>
+  <div class="intro">
+    <div><small>SIMULATION &nbsp; / &nbsp; T-SHIRT LINE 01</small>
+      <h1>Quality control</h1>
+      <p>Find a change in the defect rate, record the issue and verify the fix.</p>
+    </div>
+    <div class="actions"><button id="reset">Reset demo</button><button id="export">Export Excel ↓</button></div>
+  </div>
+</header>
+<main>
+  <p id="storage">Sample data in this tab only. No email or factory records are sent. Export before closing the tab.</p>
+  <p id="notice" role="status"></p>
+  <section class="tiles" aria-label="Quality summary">
+    <div>Inspected<strong id="total"></strong><span id="lotCount"></span></div>
+    <div>Defective units<strong id="rate"></strong><span id="ng"></span></div>
+    <div>Outside limits<strong id="signals"></strong><span>Lots to investigate</span></div>
+    <div>Active NCRs<strong id="open"></strong><span id="closed"></span></div>
+  </section>
+  <section id="spc">
+    <small>01 &nbsp; / &nbsp; STATISTICAL PROCESS CONTROL</small>
+    <div class="row"><h2>Defective units by lot</h2><button id="next">Find next signal</button></div>
+    <p>Choose a point or select a lot below. The p-chart uses a fixed 3% reference from 300 defective units in 10,000 prior inspections.</p>
+    <div class="legend"><span>● NG rate</span><span>◆ Outside limits</span><span>– – Control limits</span><span>━ Reference</span></div>
+    <div class="scroll" tabindex="0" aria-label="Chart, scroll for more lots"><svg id="chart" aria-label="Lot p-chart"></svg></div>
+    <div class="trial">
+      <form id="lotForm" class="controls">
+        <label>Lot<select id="lot"></select></label>
+        <label>Inspected<input id="size" type="number" min="1" max="160000" required></label>
+        <label>NG units<input id="failed" type="number" min="0" required></label>
+        <button id="saveLot">Update lot</button><button id="addLot" type="button">New lot</button>
+      </form>
+      <p id="reading"></p>
+      <button id="investigate">Draft NCR ↓</button>
+    </div>
+    <details><summary>Check the data and calculation</summary>
+      <p>Count each failed unit once. For a lot of size n, NG rate = NG / n. Limits = p₀ ± 3√(p₀(1−p₀)/n), clipped to 0–100%. A point strictly outside either limit triggers review. The chart does not test runs or trends.</p>
+      <p>Assumes independent units and comparable inspections. Treat limits cautiously for small lots. A signal warrants investigation and does not automatically reject a lot. <a href="https://www.itl.nist.gov/div898/handbook/pmc/section3/pmc332.htm">NIST p-chart method</a></p>
+      <div class="scroll"><table><thead><tr><th>Lot</th><th>Inspected</th><th>NG</th><th>Rate</th><th>LCL</th><th>UCL</th><th>Signal</th></tr></thead><tbody id="lotRows"></tbody></table></div>
+    </details>
+  </section>
+  <section id="ncr">
+    <small>02 &nbsp; / &nbsp; DIGITAL NCR</small>
+    <h2>Nonconformance report</h2>
+    <p id="source"></p>
+    <form id="reportForm">
+      <div class="fields">
+        <label>Defect type<select id="defect"><option>Hole</option><option>Stain</option><option>Open seam</option><option>Other</option></select></label>
+        <label>Severity<select id="severity"><option>Major</option><option>Minor</option><option>Critical</option></select></label>
+        <label>Responsible role<input id="owner" required maxlength="55" value="Line 01 supervisor"></label>
+        <label>Due date<input id="due" type="date" required></label>
+      </div>
+      <label>Confirmed issue<textarea id="issue" required maxlength="400" placeholder="Describe the observed defect and location."></textarea></label>
+      <label>Immediate containment<textarea id="hold" required maxlength="400" placeholder="Identify and isolate affected bundles."></textarea></label>
+      <div class="controls"><button id="create">Create NCR</button><button type="button" id="example">Fill example</button></div>
+    </form>
+    <h3>NCR register</h3>
+    <div id="register"></div>
+  </section>
+  <section id="capa">
+    <small>03 &nbsp; / &nbsp; CORRECTIVE AND PREVENTIVE ACTION</small>
+    <h2>Action &amp; effectiveness check</h2>
+    <p id="status" role="status"></p>
+    <form id="actionForm" hidden>
+      <label>Verified root cause and evidence<textarea id="cause" required maxlength="400"></textarea></label>
+      <label>Corrective action<textarea id="correct" required maxlength="400"></textarea></label>
+      <label>Prevention across similar operations<textarea id="prevent" required maxlength="400"></textarea></label>
+      <div class="controls"><button>Save action plan</button><button type="button" id="examplePlan">Fill example</button></div>
+    </form>
+    <form id="verifyForm" hidden>
+      <div class="fields">
+        <label>Follow-up units<input type="number" id="checked" min="1" max="160000" required></label>
+        <label>Repeat defects (units)<input type="number" id="repeat" min="0" required></label>
+      </div>
+      <label>Verification evidence<textarea id="evidence" maxlength="400" required placeholder="Record the follow-up lot, method and findings."></textarea></label>
+      <p>Demo rule: review at least 100 units with zero repeat defects to close. Otherwise the action returns for revision. This does not authorize product release.</p>
+      <button>Record verification</button>
+    </form>
+    <div id="history"></div>
+  </section>
+</main>
+<footer>Le Kha Cuong &nbsp; / &nbsp; FabricVision &nbsp; · &nbsp; <a href="production.html#cost">Review rework costs →</a></footer>
+<script src="xlsx.js"></script>
+<script src="quality.js"></script>
+</body>
+</html>

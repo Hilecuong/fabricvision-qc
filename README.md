@@ -4,6 +4,14 @@
 
 I built FabricVision to answer a practical question. If an inspector has limited time to recheck fabric, which alerts deserve a second look?
 
+## Investigate a quality signal
+
+Open [Quality control](https://hilecuong.github.io/fabricvision-qc/quality.html). Lot L08 has 24 defective units out of 300. Its 8% rate exceeds the p-chart upper limit. The chart uses a simulated historical rate of 3% and adjusts the limits for each lot size. A signal prompts investigation and does not identify the cause.
+
+1. Select **Draft NCR**, then **Fill example** and **Create NCR**. This locks the lot counts.
+2. In CAPA, choose **Fill example** and **Save action plan**. Record follow-up counts and evidence. Try one repeat in 100 units to see the plan return for revision.
+3. Export the workbook before closing the tab. The demo stores reports in the current tab and uses a sample closure rule of zero repeats in at least 100 units.
+
 ## Follow a bundle through the line
 
 [Factory layout](https://hilecuong.github.io/fabricvision-qc/production.html#layout) lets you swap stations or move one into a vacant bay. The route search checks all 2,520 assignments of five operations to seven bays with fixed input and finish points. It minimizes aisle distance, breaking ties by moving fewer stations.

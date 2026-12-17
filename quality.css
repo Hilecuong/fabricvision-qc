@@ -1,0 +1,34 @@
+[hidden]{display:none!important}
+#notice:not(:empty),#storage.warn{padding:10px;background:#fff0dc;border-radius:6px}
+#storage{margin:0 0 6px}
+#chart{display:block;width:100%;height:auto}
+.scroll{overflow-x:auto}
+.legend{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:14px;font-weight:600}
+.legend span:nth-child(1){color:#176751}
+.legend span:nth-child(2),.signal{color:#a23714}
+.legend span:nth-child(3){color:#955415}
+.legend span:last-child{color:#486ca0}
+#chart g[role=button]{cursor:pointer;outline:none}
+#chart g:focus-visible rect{stroke:#21785a;stroke-width:2}
+#chart text{font:15px "Segoe UI",Arial,sans-serif;fill:#38574d}
+#chart .hit{fill:#a23714;font-weight:bold}
+#addLot,#example,#examplePlan,#next,#register button{background:white;color:var(--green);border-color:#9db4aa}
+#register button[aria-pressed=true]{border-color:var(--green);background:#eaf6df}
+#register button{text-align:left;white-space:normal;overflow-wrap:anywhere}
+#register{display:flex;flex-wrap:wrap;gap:10px}
+#register button span{display:block;font-size:14px}
+form:not(#lotForm){display:grid;gap:12px;max-width:870px}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+form button{justify-self:start}
+.fields input{width:100%}
+textarea{resize:vertical;border:1px solid #aabeb4;border-radius:6px;min-height:64px;padding:9px;font:16px/1.4 "Segoe UI",Arial,sans-serif;color:var(--dark);width:100%}
+input,select,textarea,label{min-width:0}
+#status,#source,#history{overflow-wrap:anywhere}
+#history article{border-left:3px solid #87ab98;padding:6px 14px;margin-top:10px}
+#history p{white-space:pre-wrap}
+#history h3{font-size:16px}
+table{border-collapse:collapse;font-variant-numeric:tabular-nums;width:100%}
+td,th{text-align:right;padding:7px;border-bottom:1px solid var(--line);white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+details p{margin:10px 0}
+@media(max-width:580px){.fields{grid-template-columns:1fr}.tiles strong{font-size:23px}#register button{width:100%}}
