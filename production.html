@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Production dashboard · FabricVision</title>
+  <link rel="stylesheet" href="production.css">
+</head>
+<body>
+<header>
+  <nav>
+    <a class="brand" href="./">Fabric<span>Vision</span></a>
+    <a href="./#inspection">Inspection</a><a href="#balance">Line balancing</a>
+    <a href="#study">Time study</a><a href="#cost">Quality cost</a>
+  </nav>
+  <div class="intro">
+    <div><small>SIMULATION &nbsp; / &nbsp; T-SHIRT LINE 01</small>
+      <h1>Production dashboard</h1>
+      <p>Eight hours, five operators. Can the line meet its target without adding staff?</p>
+    </div>
+    <div class="actions"><button id="reset">Reset</button><button id="export">Export Excel ↓</button></div>
+  </div>
+</header>
+<main>
+  <p class="hint">Sample data only. Edit the values below to test a shift. Changes stay on this page until you reload.</p>
+  <div id="error" role="alert"></div>
+  <section aria-label="Shift overview" class="tiles">
+    <div>First-pass output<strong id="output"></strong><span id="gap"></span></div>
+    <div>Target attainment<strong id="attain"></strong><span>First-pass units / target</span></div>
+    <div>Line capacity<strong id="capacity"></strong><span id="constraint"></span></div>
+    <div>Balance efficiency<strong id="efficiency"></strong><span>Work content / available cycle time</span></div>
+  </section>
+  <section>
+    <div class="row"><h2>Hourly output</h2><label>Shift target (pcs) <input id="target" type="number" min="1" max="80000" value="640"></label></div>
+    <p>Enter first-pass good pieces per hour. The dashed line shows the hourly target.</p>
+    <div id="hours"></div>
+    <p id="targetNote" class="result"></p>
+  </section>
+  <section id="balance">
+    <small>01 &nbsp; / &nbsp; CAPACITY</small>
+    <h2>Line balancing &amp; bottlenecks</h2>
+    <p>One operator per station. Edit seconds per piece. The longest cycle limits output. The vertical mark shows takt time.</p>
+    <div id="stations"></div>
+    <p id="limits"></p>
+    <div class="trial">
+      <h3>Test a work transfer</h3>
+      <p>Try moving 8 seconds of preparation from Collar to Shoulder. Verify skills, machine access and operation order before any trial on the floor.</p>
+      <div class="controls">
+        <label>From<select id="from"></select></label><label>To<select id="to"></select></label>
+        <label>Seconds<input type="number" min="0.1" step="0.1" max="599.9" id="move" value="8"></label>
+        <button id="apply">Apply transfer</button><button id="undo" disabled>Undo</button>
+      </div>
+      <p id="preview" aria-live="polite"></p>
+      <div id="change" class="result" role="status"></div>
+    </div>
+    <details><summary>How are the figures calculated?</summary>
+      <p>Capacity = 3,600 / slowest cycle in seconds. Balance efficiency = sum of station times / (5 × slowest cycle). Takt = 28,800 seconds / target pieces. Capacity assumes steady flow without breakdowns, changeovers or defects. Changing cycles does not rewrite recorded output.</p>
+    </details>
+  </section>
+  <div class="pair">
+    <section id="study">
+      <small>02 &nbsp; / &nbsp; WORK MEASUREMENT</small>
+      <h2>Time study &amp; SMV</h2>
+      <p>Enter five observations for one operation. Exclude unusual delays and record them separately.</p>
+      <label>Operation<select id="operation"></select></label>
+      <div id="observations"></div>
+      <div class="controls">
+        <label>Rating (%)<input id="rating" type="number" min="1" max="200" value="100"></label>
+        <label>Allowance (%)<input id="allowance" type="number" min="0" max="100" value="15"></label>
+      </div>
+      <p id="normal"></p><p class="result" id="standard"></p>
+      <button id="useTime">Use standard seconds in line</button>
+      <p>SMV = mean seconds × rating factor × (1 + allowance fraction) / 60. Allowance is based on normal time. Applying a study replaces one cycle estimate, rounded to 0.1 s.</p>
+    </section>
+    <section id="cost">
+      <small>03 &nbsp; / &nbsp; COST OF POOR QUALITY</small>
+      <h2>Rework cost</h2>
+      <p>Enter additional units that failed the first check. Each is repaired once. Costs exclude scrap, returns and lost sales.</p>
+      <div class="controls">
+        <label>Failed units<input type="number" id="failed" min="0" max="80000" value="18"></label>
+        <label>VND per repair<input type="number" id="price" min="0" max="100000000" value="15000"></label>
+        <label>Proposed NG (%)<input type="number" id="newRate" min="0" max="100" step="0.1" value="1.5"></label>
+        <label>Shifts per month<input type="number" id="shifts" min="1" max="93" value="26"></label>
+      </div>
+      <p id="quality"></p>
+      <div id="costBars"></div>
+      <p class="result" id="savings"></p>
+      <p>Both scenarios use the same volume (good + failed units). Monthly figures assume identical shifts. These are estimates.</p>
+    </section>
+  </div>
+</main>
+<footer>Le Kha Cuong &nbsp; / &nbsp; FabricVision &nbsp; · &nbsp; <a href="./#review-time">Plan QC review time →</a></footer>
+<script src="xlsx.js"></script>
+<script src="production.js"></script>
+</body>
+</html>

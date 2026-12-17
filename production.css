@@ -1,0 +1,79 @@
+*{box-sizing:border-box}
+:root{font:16px/1.5 "Segoe UI",Arial,sans-serif;color:#152f29;background:#f4f7f4;--dark:#102d27;--green:#19614e;--muted:#536962;--line:#d7e3dc;--lime:#ccf58a}
+body,h1,h2,h3,p{margin:0}
+header{background:var(--dark);color:white}
+main,nav,.intro,footer{width:min(1120px,92%);margin:auto}
+nav,.intro,.row,.controls,.actions{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+nav{padding:17px 0;border-bottom:1px solid #36574c;gap:24px}
+a{color:inherit;font-weight:600;text-underline-offset:4px}
+nav a{text-decoration:none}
+nav a:hover{text-decoration:underline}
+.brand{margin-right:auto;font-size:22px;letter-spacing:-1px}
+.brand span,.intro small{color:var(--lime)}
+.intro,.row{justify-content:space-between}
+.intro{padding:34px 0 38px}
+h1{font-size:clamp(34px,5vw,56px);letter-spacing:-.05em;line-height:1.13;margin:7px 0}
+h2{font-size:clamp(22px,3vw,28px);letter-spacing:-.035em;line-height:1.25}
+small{font-weight:700;color:var(--green);letter-spacing:.09em;font-size:12px}
+p,footer,details,.tiles span{color:var(--muted);font-size:15px}
+.intro p{color:#d6e5df;font-size:17px}
+main{padding:18px 0}
+section,.tiles>div{background:white;padding:24px;border:1px solid var(--line);border-radius:12px;margin-top:16px;min-width:0}
+section>*+*,.trial>*+*{margin-top:12px}
+.tiles,.pair,#hours,#observations{display:grid;gap:14px}
+.tiles{grid-template-columns:repeat(4,1fr);margin:0;background:none;border:none;padding:0}
+.tiles>div{font-weight:600;padding:18px}
+.tiles strong{display:block;font-size:clamp(24px,3vw,35px);color:var(--green);letter-spacing:-.04em}
+.tiles span{font-weight:400;font-size:14px}
+.pair{grid-template-columns:1fr 1fr}
+label{font-weight:600;display:grid;font-size:14px;gap:4px}
+.row label{display:flex;align-items:center;gap:12px}
+button,input,select{border:1px solid #aabeb4;border-radius:6px;background:white;color:inherit;font:inherit;font-size:16px;padding:8px 10px;min-width:0;max-width:100%}
+input{width:110px;font-variant-numeric:tabular-nums}
+button,summary{cursor:pointer;font-weight:600}
+button{background:var(--green);color:white;border-color:transparent}
+button:hover{filter:brightness(1.12)}
+button:disabled{opacity:.5;cursor:default}
+#export{background:var(--lime);color:var(--dark)}
+#reset{background:none;border-color:#93b5a8}
+#undo{background:white;color:var(--green);border-color:#abc0b5}
+input:invalid,#error,.warn{color:#93390d;border-color:#b94916}
+#error:not(:empty){position:sticky;top:0;background:#ffeddf;padding:10px;z-index:3}
+#hours{grid-template-columns:repeat(8,minmax(0,1fr));gap:0}
+#hours label{text-align:center;display:block;min-width:0}
+#hours input,#observations input{width:100%;padding:7px 4px;text-align:center}
+#hours input{max-width:80%;margin-top:6px}
+.column{height:155px;display:flex;align-items:end;justify-content:center;position:relative;border-bottom:1px solid var(--line);margin-bottom:6px}
+.column i{background:#287a65;width:54%;border-radius:5px 5px 0 0}
+.column:after,.track:after{content:"";position:absolute;left:0;right:0;bottom:var(--target);border-bottom:2px dashed #ad531b}
+.result,.trial{background:#ebf4ec;color:#214638;padding:14px;border-radius:8px}
+.result:empty{display:none}
+.station{display:grid;grid-template-columns:110px 1fr 92px 102px;align-items:center;gap:14px;margin:10px 0}
+.track{position:relative;background:#eef2ef;height:18px;border-radius:4px}
+.track i,#costBars i{display:block;background:#287a65;height:100%;border-radius:4px}
+.track:after{top:-4px;bottom:-4px;left:var(--target);right:auto;border-left:2px dashed #743414;border-bottom:none}
+.slow .track i{background:#d17739}
+.slow b{color:#964018}
+.controls{align-items:end}
+#observations{grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}
+#costBars i{height:10px;margin:5px 0 10px}
+#costBars div:first-child i{background:#d17739}
+#cost .controls label{flex:1 0 42%}
+#cost input{width:100%}
+footer{padding:10px 0 32px}
+@media(max-width:800px){
+ .pair{grid-template-columns:1fr}
+ .tiles{grid-template-columns:1fr 1fr;gap:0 10px}
+ nav{gap:10px 16px;font-size:14px}
+ .brand{width:100%}
+ section,.tiles>div{padding:14px}
+ #hours{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:16px}
+ .column{height:100px}
+ .station{grid-template-columns:78px 1fr 76px;gap:6px}
+ .station b{grid-column:1/-1;font-size:13px}
+ .station b:empty{display:none}
+ .controls{gap:10px}
+ #observations{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .tiles>div{overflow-wrap:anywhere}
+ .intro{padding:20px 0}
+}

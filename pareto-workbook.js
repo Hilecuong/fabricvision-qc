@@ -12,33 +12,13 @@ function workbookBytes(rows) {
     substitute.set(String(7201+i),count/total);
     substitute.set(String(8401+i),running/total);
   });
-  const encode = s => new TextEncoder().encode(s);
-  const parts = [], directory = [];
-  let cursor = 0;
-  function header(size, signature) {
-    const bytes = new Uint8Array(size);
-    const fields = new DataView(bytes.buffer);
-    fields.setUint32(0,signature,true);
-    return {bytes, word:(i,v)=>fields.setUint16(i,v,true), long:(i,v)=>fields.setUint32(i,v,true)};
-  }
+  const files = {};
   for(const [path,template] of Object.entries(paretoTemplates[rows.length-1])) {
     const xml = template.replace(/>(FV_CATEGORY_\d+|81\d\d|0\.(?:72|84)\d+)</g, (s,token) => {
       const key = token.startsWith("0.") ? String(Math.round(Number(token)*10000)) : token;
       return substitute.has(key) ? ">" + substitute.get(key) + "<" : s;
     });
-    const data = encode(xml), name = encode(path);
-    let crc = -1;
-    for(const byte of data){crc ^= byte; for(let bit=0;bit<8;bit++)crc=(crc>>>1)^((crc&1)?0xedb88320:0);}
-    crc = (~crc)>>>0;
-    const entry = header(30,0x04034b50);
-    entry.word(4,20);entry.word(12,33);entry.long(14,crc);entry.long(18,data.length);entry.long(22,data.length);entry.word(26,name.length);
-    parts.push(entry.bytes,name,data);
-    const ref=header(46,0x02014b50);
-    ref.word(4,20);ref.word(6,20);ref.word(14,33);ref.long(16,crc);ref.long(20,data.length);ref.long(24,data.length);ref.word(28,name.length);ref.long(42,cursor);
-    directory.push(ref.bytes,name);cursor+=30+name.length+data.length;
+    files[path] = xml;
   }
-  const end=header(22,0x06054b50);
-  end.word(8,directory.length/2);end.word(10,directory.length/2);
-  end.long(12,directory.reduce((n,p)=>n+p.length,0));end.long(16,cursor);
-  return new Blob([...parts,...directory,end.bytes],{type:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"});
+  return zipWorkbook(files);
 }

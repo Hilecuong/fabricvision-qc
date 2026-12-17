@@ -143,7 +143,8 @@ footer { display: flex; justify-content: space-between; gap: 1rem; border-top: 1
   .samples { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .metrics { grid-template-columns: 1fr; }
   .metrics div { border-right: 0; border-bottom: 1px solid var(--line); }
-  nav { gap: 1rem; }
+  nav { gap: .6rem; flex-wrap: wrap; padding: .8rem 0; }
+  .nav-links { width: 100%; justify-content: start; }
   .nav-links { gap: .15rem .6rem; }
   footer { flex-direction: column; align-items: start; gap: .2rem; }
   .viewer-head { align-items: start; }
@@ -172,8 +173,9 @@ footer { display: flex; justify-content: space-between; gap: 1rem; border-top: 1
       <div class="wrap intro">
         <div>
           <p class="eyebrow">Industrial Engineering Portfolio</p>
-          <h1>Fabric hole screening</h1>
-          <p class="subhead">See how a trained vision model flags holes in fabric and how a confidence threshold changes the QC workload.</p>
+          <h1>Fabric inspection</h1>
+          <p class="subhead">Check a fabric sample or explore how a sewing line meets its shift target.</p>
+          <a class="camera-action" style="background:var(--lime);color:#102d27;margin-top:18px" href="production.html">Production dashboard →</a>
         </div>
         <p class="author">Le Kha Cuong<br><span>Technical Associate · IE application</span></p>
       </div>
@@ -322,6 +324,7 @@ footer { display: flex; justify-content: space-between; gap: 1rem; border-top: 1
   </main>
   <footer class="wrap"><span>FabricVision · Independent portfolio project</span><span>Images: Sabbir Ahmed et al., <a href="https://data.mendeley.com/datasets/vncdwps24r/5">FabriD v5</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></span></footer>
 <script src="samples.js"></script>
+  <script src="xlsx.js"></script>
   <script src="pareto-workbook.js"></script>
   <script src="inspection.js"></script>
 </body>

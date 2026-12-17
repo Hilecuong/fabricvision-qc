@@ -1,8 +1,21 @@
 # FabricVision
 
-[Inspect a sample](https://hilecuong.github.io/fabricvision-qc/) · [Video results](https://hilecuong.github.io/fabricvision-qc/#video-study) · [Plan review time](https://hilecuong.github.io/fabricvision-qc/#review-time)
+[Inspect a sample](https://hilecuong.github.io/fabricvision-qc/) · [Production dashboard](https://hilecuong.github.io/fabricvision-qc/production.html) · [Video results](https://hilecuong.github.io/fabricvision-qc/#video-study) · [Plan review time](https://hilecuong.github.io/fabricvision-qc/#review-time)
 
 I built FabricVision to answer a practical question. If an inspector has limited time to recheck fabric, which alerts deserve a second look?
+
+## Try a line balance
+
+Open the production dashboard and click **Apply transfer**. In this five-station example, moving eight seconds of preparation from Collar to Shoulder reduces the longest cycle from 48 to 40 seconds. Theoretical capacity rises from 75 to 90 pieces per hour. The recorded hourly counts stay unchanged.
+
+The example assumes the task can move without extra handling, training or equipment. A real trial would need to verify those assumptions and check output, quality and operator comfort.
+
+- Change the hourly counts or shift target to see the gap and required pace.
+- Enter five observations in **Time study**. The standard minute value includes an allowance on normal time. Apply the result to a station to see whether the bottleneck moves.
+- Compare rework costs at two defect rates. The calculation assumes one repair per failed unit and excludes scrap and returns.
+- **Export Excel** saves a snapshot of the shift, balance, time study and rework calculations. Reset restores the example.
+
+All production figures are simulated. No private QC records are loaded. Run `node tests/production.cjs` with Playwright and Chromium to check the scenario.
 
 ## Try a shift
 
