@@ -6,6 +6,10 @@ I built FabricVision to answer a practical question. If an inspector has limited
 
 ## Try a line balance
 
+Start with [Next shift](https://hilecuong.github.io/fabricvision-qc/production.html#planner). Can five operators deliver 640 first-pass pieces with 20 minutes of downtime? The planner compares the current setup, one adjacent task transfer and one extra staffed station. It uses the shift's first-pass yield and ranks only options that meet the target within the overtime limit. The Excel export includes the assumptions and all three options.
+
+Set **Max transfer** to zero if the work cannot move. Try increasing the overtime limit from 60 to 70 minutes and watch how the lowest-cost option changes. The estimates exclude changeover costs and assume the same yield and pace during overtime.
+
 Open the production dashboard and click **Apply transfer**. In this five-station example, moving eight seconds of preparation from Collar to Shoulder reduces the longest cycle from 48 to 40 seconds. Theoretical capacity rises from 75 to 90 pieces per hour. The recorded hourly counts stay unchanged.
 
 The example assumes the task can move without extra handling, training or equipment. A real trial would need to verify those assumptions and check output, quality and operator comfort.

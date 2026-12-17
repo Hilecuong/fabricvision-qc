@@ -61,6 +61,21 @@ input:invalid,#error,.warn{color:#93390d;border-color:#b94916}
 #cost .controls label{flex:1 0 42%}
 #cost input{width:100%}
 footer{padding:10px 0 32px}
+#planner{border-top:4px solid var(--green)}
+#planner input{width:100%}
+#planner label{flex:1 0 155px}
+#options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.plan{padding:16px;border:1px solid var(--line);border-radius:9px;overflow-wrap:anywhere}
+.plan.best{border-color:var(--green);background:#f1f8ed}
+.plan strong{display:block;font-size:30px;letter-spacing:-.03em}
+.plan .track{height:10px;margin:14px 0}
+.plan .track:after{border-left-color:#102d27}
+.plan .short{color:#894115}
+.plan dl{display:grid;grid-template-columns:auto 1fr;gap:6px;font-size:14px;margin-bottom:0}
+.plan dd{font-weight:600;text-align:right;margin:0;font-variant-numeric:tabular-nums}
+#tryMove:disabled{display:none}
+section{scroll-margin-top:12px}
+@media(max-width:920px){#options{grid-template-columns:1fr}}
 @media(max-width:800px){
  .pair{grid-template-columns:1fr}
  .tiles{grid-template-columns:1fr 1fr;gap:0 10px}

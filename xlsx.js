@@ -47,7 +47,7 @@ function snapshot(tables) {
     links.push('<Relationship Id="rId' + id + '" Type="' + rel + '/worksheet" Target="' + file + '"/>');
     types.push('<Override PartName="/xl/' + file + '" ContentType="' + type + 'worksheet+xml"/>');
     const rows = data.map(row => '<row>' + row.map(cell).join('') + '</row>');
-    files['xl/' + file] = '<worksheet xmlns="' + main + '"><cols><col min="1" max="1" width="35" customWidth="1"/><col min="2" max="4" width="23" customWidth="1"/></cols><sheetData>' + rows.join('') + '</sheetData></worksheet>';
+    files['xl/' + file] = '<worksheet xmlns="' + main + '"><cols><col min="1" max="2" width="35" customWidth="1"/><col min="3" max="10" width="23" customWidth="1"/></cols><sheetData>' + rows.join('') + '</sheetData></worksheet>';
   }
   files['xl/workbook.xml'] = '<workbook xmlns="' + main + '" xmlns:r="' + rel + '"><sheets>' + sheets.join('') + '</sheets></workbook>';
   files['xl/_rels/workbook.xml.rels'] = '<Relationships xmlns="' + pack + 'relationships">' + links.join('') + '</Relationships>';

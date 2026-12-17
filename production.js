@@ -127,12 +127,17 @@ function render() {
   $("export").disabled = !!bad;
   $("undo").disabled = !!bad || !historyStack.length;
   if (bad) {
+    $("tryMove").disabled = true;
+    $("recommend").textContent = "Check inputs before comparing options.";
+    $("options").replaceChildren();
+    $("assumptions").textContent = "";
     $("apply").disabled = $("useTime").disabled = true;
     return;
   }
   const state = calculate();
   dashboard(state);
   studies(state);
+  renderPlans(state);
 }
 
 function setCycles(times, action) {
@@ -178,6 +183,7 @@ $("reset").onclick = () => {
 
 function report(s) {
   return {
+    NextShift: planRows(s),
     Shift: [
       ["FabricVision simulation", "First-pass pcs", "Target pcs"],
       ...s.counts.map((n, i) => ["Hour " + (i + 1), n, s.target / 8]),

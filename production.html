@@ -10,7 +10,7 @@
 <header>
   <nav>
     <a class="brand" href="./">Fabric<span>Vision</span></a>
-    <a href="./#inspection">Inspection</a><a href="#balance">Line balancing</a>
+    <a href="./#inspection">Inspection</a><a href="#planner">Next shift</a><a href="#balance">Line balancing</a>
     <a href="#study">Time study</a><a href="#cost">Quality cost</a>
   </nav>
   <div class="intro">
@@ -35,6 +35,30 @@
     <p>Enter first-pass good pieces per hour. The dashed line shows the hourly target.</p>
     <div id="hours"></div>
     <p id="targetNote" class="result"></p>
+  </section>
+  <section id="planner">
+    <small>NEXT SHIFT &nbsp; / &nbsp; WHAT IF?</small>
+    <div class="row">
+      <h2>Can we close the gap?</h2>
+      <a href="#balance">Edit station times ↓</a>
+    </div>
+    <p>Compare the same order over eight hours. First-pass yield comes from the hourly counts and <a href="#cost">failed units</a>. The options below are separate trials.</p>
+    <div class="controls">
+      <label>Downtime (min)<input id="downtime" type="number" min="0" max="480" value="20"></label>
+      <label>Max transfer (s)<input id="maxMove" type="number" min="0" max="600" step="0.1" value="8"></label>
+      <label>OT limit (min)<input id="otLimit" type="number" min="0" max="240" value="60"></label>
+      <label>OT per person (VND/h)<input id="otRate" type="number" min="0" max="10000000" value="45000"></label>
+      <label>Extra station (VND/shift)<input id="extraCost" type="number" min="0" max="100000000" value="350000"></label>
+    </div>
+    <p id="assumptions"></p>
+    <div id="options"></div>
+    <p id="recommend" class="result" role="status"></p>
+    <button id="tryMove">Preview transfer on line ↓</button>
+    <details><summary>Calculation and limits</summary>
+      <p>Regular output = whole cycles in the available time × observed first-pass yield, rounded down. Overtime (OT) is rounded up to whole minutes at the same pace and yield, with no extra stops. The dashed mark shows the target before OT.</p>
+      <p>Transfer moves work to one adjacent operator in 0.1 s steps. A parallel station halves one operation’s effective cycle and requires a sixth operator with identical equipment. Each option minimizes the longest cycle. Ties favor less movement.</p>
+      <p>Cost includes the extra station for the shift plus OT for the whole team. Regular staffing is fixed. Training, changeover and transfer costs are excluded. Verify task order, skills and equipment before trying a change. This estimate assumes stable flow and does not predict individual defects.</p>
+    </details>
   </section>
   <section id="balance">
     <small>01 &nbsp; / &nbsp; CAPACITY</small>
@@ -91,6 +115,7 @@
 </main>
 <footer>Le Kha Cuong &nbsp; / &nbsp; FabricVision &nbsp; · &nbsp; <a href="./#review-time">Plan QC review time →</a></footer>
 <script src="xlsx.js"></script>
+<script src="planner.js"></script>
 <script src="production.js"></script>
 </body>
 </html>
