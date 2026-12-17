@@ -10,6 +10,7 @@ async function test(page) {
   const home = pathToFileURL(path.resolve(__dirname, "../index.html")).href;
   await page.goto(process.argv[2] || home);
   await page.click('a[href="production.html"]');
+  await page.waitForURL("**/production.html", {waitUntil:"load"});
   const text = id => page.textContent("#" + id);
   assert.equal(await text("capacity"), "75 pcs/h");
   assert.equal(await text("efficiency"), "79.6%");
