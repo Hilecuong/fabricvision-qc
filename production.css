@@ -92,3 +92,42 @@ section{scroll-margin-top:12px}
  .tiles>div{overflow-wrap:anywhere}
  .intro{padding:20px 0}
 }
+.floor-grid{display:grid;grid-template-columns:1.5fr 1fr;gap:24px}
+#floor{display:grid;position:relative;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);height:345px;background:#eff4ee;border-radius:10px}
+#route{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#floor button{position:relative;display:grid;place-content:center;margin:6px 6% 20px 13%;font-size:15px;font-weight:650;padding:3px;background:white;color:var(--dark);border:1px solid #afc8ba}
+#floor button:disabled{background:var(--dark);color:white;opacity:1}
+#floor .vacant{border-style:dashed;background:transparent;color:var(--muted)}
+#floor button[aria-pressed=true]{background:var(--lime);border:2px solid var(--green)}
+#floor button:enabled:hover{border-color:var(--green);filter:none}
+#floor button span{font-size:12px;font-weight:400}
+#moveHint{margin:10px 0}
+.route-summary{padding:18px;background:#f3f7f2;border-radius:10px}
+.route-summary .controls{margin:12px 0;gap:8px}
+.route-summary label{font-size:13px}
+.route-summary input{width:98px}
+#travel p{margin:6px 0}
+#distanceDelta{margin-top:10px}
+#flow{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+#flow article{min-width:0;border:1px solid var(--line);border-top:4px solid #287a65;border-radius:8px;padding:12px}
+#flow article.longest{border-top-color:#c5682f;background:#fff9ef}
+#flow input{width:100%}
+#flow label,#flow p{margin:6px 0;font-size:14px}
+#flow h3{font-size:16px}
+#timeline{display:grid;gap:12px}
+#timeline .strip{display:flex;border-radius:5px;overflow:hidden;background:#edf2ed;height:18px;margin:5px 0}
+.strip i:first-child{background:#df9b50}
+.strip i:nth-child(2){background:#4779ac}
+.strip i:last-child{background:#20775c}
+#timeline p{font-variant-numeric:tabular-nums}
+#original,#uLine,#backMove,#matchQueues{background:white;border-color:#9cb6aa;color:var(--green)}
+#layout,#vsm{scroll-margin-top:12px}
+@media(max-width:930px){.floor-grid{grid-template-columns:1fr}#flow{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){
+ #floor button{font-size:13px;overflow-wrap:anywhere;margin:4px 4% 20px 14%}
+ #floor button span{font-size:11px}
+ #flow{grid-template-columns:1fr}
+ #flow article{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+ #flow .queue-time{grid-column:1/-1}
+ .route-summary{padding:10px}
+}

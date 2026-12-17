@@ -15,6 +15,37 @@ async function test(page) {
   assert.equal(await text("capacity"), "75 pcs/h");
   assert.equal(await text("efficiency"), "79.6%");
   assert.equal(await text("output"), "556");
+  async function checkBays() {
+    const bays = await page.locator("#floor button").allTextContents();
+    const steps = await page.locator("#flow .process").allTextContents();
+    for (const [i, step] of steps.entries()) {
+      const bay = Number(step.split("Bay ")[1]);
+      assert.ok(bays[bay - 1].includes((i + 1) + ". "), "Station " + (i + 1) + " in bay " + bay);
+    }
+  }
+  await checkBays();
+  assert.match(await text("travel"), /1,566 → 1,566/);
+  const bays = page.locator("#floor button");
+  await bays.nth(5).click();
+  await bays.nth(4).click();
+  await checkBays();
+  await page.click("#backMove");
+  await page.click("#shortest");
+  assert.match(await text("travel"), /54 → 18 m/);
+  await checkBays();
+  await page.click("#original");
+  await page.click("#uLine");
+  await checkBays();
+  assert.match(await text("distanceDelta"), /1,044 m less/);
+  await page.click("#reduceQueues");
+  assert.match(await text("queueHint"), /80 → 60/);
+  assert.match(await text("leadDelta"), /falls by 17.325/);
+  await page.fill("#speed","0");
+  assert.ok(await page.isDisabled("#flowExport"));
+  await page.fill("#speed","1");
+  await page.click("#matchQueues");
+  assert.match(await text("leadDelta"), /falls by 0.6 min/);
+  await page.click("#reset");
   const winner = () => page.textContent(".plan.best h3");
   assert.equal(await winner(), "Rebalance");
   assert.deepEqual(await page.locator(".plan strong").allTextContents(), ["556", "668", "668"]);
@@ -59,12 +90,15 @@ async function test(page) {
   for (let i=0; i<8; i++) await page.fill("#hour"+i, "0");
   await page.fill("#failed","0");
   assert.match(await text("quality"), /unavailable/);
+  assert.match(await text("leadDelta"), /Enter inspected/);
   assert.equal(await page.locator(".plan").count(), 0);
   assert.doesNotMatch(await page.innerText("main"), /NaN|Infinity/);
   await page.click("#reset");
   assert.equal(await text("output"), "556");
+  await page.click("#uLine");
+  await page.click("#reduceQueues");
   const ready = page.waitForEvent("download");
-  await page.click("#export");
+  await page.click("#flowExport");
   const file = await ready;
   assert.ok((await require("node:fs/promises").stat(await file.path())).size > 2000);
   if (process.env.REPORT) await file.saveAs(process.env.REPORT);
@@ -73,7 +107,7 @@ async function test(page) {
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), "overflow "+width);
   }
   assert.deepEqual(errors, []);
-  console.log("Dashboard, transfers, time study, rework, validation, export and responsive layout passed.");
+  console.log("Dashboard, layout, VSM, transfers, time study, rework, validation, export and responsive layout passed.");
 }
 
 (async () => {

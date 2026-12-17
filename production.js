@@ -125,8 +125,12 @@ function render() {
   const bad = document.querySelector("input:invalid, input:out-of-range");
   $("error").textContent = bad ? "Check the highlighted input. Figures are paused until all entries are valid." : "";
   $("export").disabled = !!bad;
+  $("flowExport").disabled = !!bad;
+  for (const id of ["original","uLine","shortest","matchQueues","reduceQueues"]) $(id).disabled = !!bad;
   $("undo").disabled = !!bad || !historyStack.length;
   if (bad) {
+    $("backMove").disabled = true;
+    $("moveHint").textContent = "Correct the highlighted input to refresh the flow diagram.";
     $("tryMove").disabled = true;
     $("recommend").textContent = "Check inputs before comparing options.";
     $("options").replaceChildren();
@@ -138,7 +142,10 @@ function render() {
   dashboard(state);
   studies(state);
   renderPlans(state);
+  renderFlow(state);
 }
+
+initFlow();
 
 function setCycles(times, action) {
   const previous = read("cycle", 5);
@@ -172,6 +179,7 @@ $("useTime").onclick = () => {
   $("balance").scrollIntoView();
 };
 $("reset").onclick = () => {
+  resetFlow();
   document.querySelectorAll("input").forEach(input => input.value = input.defaultValue);
   $("from").value = $("operation").value = "1";
   $("to").value = "0";
@@ -184,6 +192,7 @@ $("reset").onclick = () => {
 function report(s) {
   return {
     NextShift: planRows(s),
+    ...flowSheets(s),
     Shift: [
       ["FabricVision simulation", "First-pass pcs", "Target pcs"],
       ...s.counts.map((n, i) => ["Hour " + (i + 1), n, s.target / 8]),
@@ -212,7 +221,7 @@ function report(s) {
   };
 }
 
-$("export").onclick = () => {
+$("flowExport").onclick = $("export").onclick = () => {
   const link = document.createElement("a");
   link.href = URL.createObjectURL(snapshot(report(calculate())));
   link.download = "FabricVision-shift-simulation.xlsx";

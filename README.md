@@ -4,6 +4,16 @@
 
 I built FabricVision to answer a practical question. If an inspector has limited time to recheck fabric, which alerts deserve a second look?
 
+## Follow a bundle through the line
+
+[Factory layout](https://hilecuong.github.io/fabricvision-qc/production.html#layout) lets you swap stations or move one into a vacant bay. The route search checks all 2,520 assignments of five operations to seven bays with fixed input and finish points. It minimizes aisle distance, breaking ties by moving fewer stations.
+
+1. Select **U-shaped line**. The sample route drops from 54 to 18 meters per bundle.
+2. Open the [value stream map](https://hilecuong.github.io/fabricvision-qc/production.html#vsm). Travel falls by 36 seconds per piece, but most of the lead time is still waiting.
+3. Select **Try 25% less WIP**. With 60 queued pieces instead of 80 at 71.75 pieces per hour, the estimated lead time drops from 70.98 minutes in the original setup to 53.66 minutes.
+
+These are steady-flow estimates. Queue counts exclude pieces being processed or transported. Test whether the line can sustain throughput with smaller queues before changing the release policy. The Layout and VSM sheets in the Excel export record both scenarios.
+
 ## Try a line balance
 
 Start with [Next shift](https://hilecuong.github.io/fabricvision-qc/production.html#planner). Can five operators deliver 640 first-pass pieces with 20 minutes of downtime? The planner compares the current setup, one adjacent task transfer and one extra staffed station. It uses the shift's first-pass yield and ranks only options that meet the target within the overtime limit. The Excel export includes the assumptions and all three options.

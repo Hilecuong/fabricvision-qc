@@ -12,6 +12,7 @@
     <a class="brand" href="./">Fabric<span>Vision</span></a>
     <a href="./#inspection">Inspection</a><a href="#planner">Next shift</a><a href="#balance">Line balancing</a>
     <a href="#study">Time study</a><a href="#cost">Quality cost</a>
+    <a href="#layout">Factory layout</a><a href="#vsm">VSM</a>
   </nav>
   <div class="intro">
     <div><small>SIMULATION &nbsp; / &nbsp; T-SHIRT LINE 01</small>
@@ -112,10 +113,63 @@
       <p>Both scenarios use the same volume (good + failed units). Monthly figures assume identical shifts. These are estimates.</p>
     </section>
   </div>
+  <section id="layout">
+    <small>04 &nbsp; / &nbsp; MATERIAL FLOW</small>
+    <div class="row"><h2>Factory layout</h2><a href="#vsm">View lead time ↓</a></div>
+    <p>Move a bundle from Cut input through five sewing operations to Finish. Select two bays to swap their contents, or move a station to a vacant bay. The two gates stay fixed.</p>
+    <div class="controls">
+      <button id="original">Original layout</button>
+      <button id="uLine">U-shaped line</button>
+      <button id="shortest">Find shortest route</button>
+      <button id="backMove" disabled>Undo move</button>
+    </div>
+    <div class="floor-grid">
+      <div>
+        <div id="floor" aria-label="Factory bays" role="group">
+          <svg viewBox="0 0 300 300" preserveAspectRatio="none" aria-hidden="true" id="route"></svg>
+        </div>
+        <p id="moveHint" role="status"></p>
+      </div>
+      <div class="route-summary">
+        <h3 id="layoutName"></h3>
+        <div class="controls">
+          <label>Bay pitch (m)<input id="pitch" type="number" min="0.5" max="50" step="0.5" value="3"></label>
+          <label>Pieces / bundle<input id="bundle" type="number" min="1" max="1000" value="20"></label>
+          <label>Travel (m/s)<input id="speed" type="number" min="0.1" max="3" step="0.1" value="1"></label>
+        </div>
+        <div id="travel"></div>
+        <p class="result" id="distanceDelta"></p>
+      </div>
+    </div>
+    <details><summary>Route by handoff and assumptions</summary>
+      <ol id="legs"></ol>
+      <p>Distances follow horizontal and vertical aisles between bay ports, with equal spacing. Paths can overlap. Each bundle makes one loaded trip, including a partial final bundle. Empty returns, handling, congestion and equipment constraints are excluded. Validate the layout on site.</p>
+    </details>
+  </section>
+  <section id="vsm">
+    <small>05 &nbsp; / &nbsp; VALUE STREAM MAPPING</small>
+    <div class="row"><h2>Value stream map</h2><a href="#layout">Edit layout ↑</a></div>
+    <p id="signal"></p>
+    <p>Enter average queue sizes before each operation, excluding items in transit and in process. Compare the original layout with your selected layout at the same throughput.</p>
+    <div class="controls">
+      <button id="matchQueues">Copy current queues</button>
+      <button id="reduceQueues">Try 25% less WIP</button>
+    </div>
+    <div id="flow"></div>
+    <p id="queueHint"></p>
+    <div id="timeline"></div>
+    <p id="leadDelta" class="result" role="status"></p>
+    <details><summary>How to interpret this map</summary>
+      <p>Queue minutes = waiting pieces ÷ inspected pieces per hour × 60 (Little’s law under steady flow). Lead time per piece includes queue time, one loaded trip with its bundle and five operation times. Processing share assumes all station time adds value. Check actual motions before using this as a value-added ratio.</p>
+      <p>Both scenarios use the same station times and eight-hour gross throughput. Time in a bundle waiting for release belongs in the queues. Lower WIP can starve a station. Confirm throughput in a trial before assuming a gain.</p>
+    </details>
+    <button id="flowExport">Export all sheets ↓</button>
+  </section>
 </main>
 <footer>Le Kha Cuong &nbsp; / &nbsp; FabricVision &nbsp; · &nbsp; <a href="./#review-time">Plan QC review time →</a></footer>
 <script src="xlsx.js"></script>
 <script src="planner.js"></script>
+<script src="flow.js"></script>
 <script src="production.js"></script>
 </body>
 </html>
