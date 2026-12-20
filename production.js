@@ -129,6 +129,7 @@ function render() {
   $("staffExport").disabled = !!bad;
   renderStaffing(bad ? null : read("cycle",5));
   $("sendQuality").disabled = !!bad;
+  $("sendOee").disabled = !!bad;
   for (const id of ["original","uLine","shortest","matchQueues","reduceQueues"]) $(id).disabled = !!bad;
   $("undo").disabled = !!bad || !historyStack.length;
   if (bad) {
@@ -151,6 +152,10 @@ function render() {
 initFlow();
 initStaffing();
 
+$("sendOee").onclick = () => {
+  const {good, failed, target} = calculate();
+  location.href = "improvement.html?" + new URLSearchParams({good, failed, target});
+};
 $("sendQuality").onclick = () => {
   const {volume, failed} = calculate();
   if (!volume) {

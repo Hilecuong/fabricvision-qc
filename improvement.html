@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Management dashboard · FabricVision</title>
+  <link rel="stylesheet" href="production.css">
+  <link rel="stylesheet" href="improvement.css">
+</head>
+<body>
+<header>
+  <nav>
+    <a href="./" class="brand">Fabric<span>Vision</span></a>
+    <a href="production.html">Production</a><a href="quality.html">Quality</a>
+    <a href="#oee">OEE</a><a href="#stops">Downtime</a><a href="#smed">SMED</a>
+    <a href="#roi">Savings &amp; ROI</a><a href="#a3">Kaizen A3</a>
+  </nav>
+  <div class="intro">
+    <div><small>SIMULATION &nbsp; / &nbsp; T-SHIRT LINE 01</small>
+      <h1>Management dashboard</h1>
+      <p>Can a shorter style change close the gap to the shift target?</p>
+    </div>
+    <div class="actions"><button id="reset">Reset</button><button id="export">Export Excel ↓</button></div>
+  </div>
+</header>
+<main>
+  <p class="hint" id="source">Sample shift. Changes stay on this page until you reload. Export to keep a copy.</p>
+  <div id="warning" role="alert"></div>
+  <section class="tiles" aria-label="Management summary" aria-live="polite">
+    <div>First-pass output<strong id="output"></strong><span id="goal"></span></div>
+    <div>Current OEE<strong id="oeeNow"></strong><span id="run"></span></div>
+    <div>Time recovered<strong id="saved"></strong><span>Per style change</span></div>
+    <div>Trial output<strong id="forecast"></strong><span id="gap"></span></div>
+  </section>
+  <section class="trialBox">
+    <div class="row"><h2>Compare one changeover</h2>
+      <div class="actions"><button id="base">As recorded</button><button id="trial">Try offline preparation</button></div>
+    </div>
+    <div id="compare"></div>
+    <p id="decision"></p>
+    <a href="#smed">Adjust setup tasks ↓</a>
+  </section>
+  <form id="scenario">
+    <section id="oee">
+      <small>01 &nbsp; / &nbsp; OVERALL EQUIPMENT EFFECTIVENESS</small>
+      <h2>How much planned time produced good pieces?</h2>
+      <p>One eight-hour shift. Enter breaks excluded from production and the fastest sustainable line cycle for this style. Count each inspected piece once.</p>
+      <div class="fields">
+        <label>Breaks (min)<input id="breaks" type="number" min="0" max="479" value="30"></label>
+        <label>Ideal cycle (s)<input id="cycle" type="number" min="0.1" max="28800" step="0.1" value="36"></label>
+        <label>First-pass good<input id="good" type="number" min="0" max="80000" value="556"></label>
+        <label>Failed pieces<input id="failed" type="number" min="0" max="80000" value="18"></label>
+        <label>Target (good pcs)<input id="target" type="number" min="1" max="80000" value="640"></label>
+      </div>
+      <div id="factors"></div>
+      <details><summary>How to read the figures</summary>
+        <p>Availability = run time / planned time. Performance = ideal cycle × total pieces / run time in seconds. Quality = first-pass good / total pieces. OEE is their product. Check the assumed cycle if performance exceeds 100%.</p>
+        <p>Trial output scales good pieces by the new run time, rounded down to whole pieces. Trial OEE assumes the same speed and yield before rounding. Both estimates assume enough demand, material and labor.</p>
+      </details>
+    </section>
+    <section id="stops">
+      <small>02 &nbsp; / &nbsp; DOWNTIME ANALYSIS</small>
+      <h2>Where did the line lose time?</h2>
+      <p>Enter non-overlapping minutes within planned production. Changeover comes from the task list below. The bars show each cause’s share of recorded stops.</p>
+      <div class="fields" id="lossInputs"></div>
+      <div id="rank"></div>
+      <p class="result" id="priority"></p>
+    </section>
+    <section id="smed">
+      <small>03 &nbsp; / &nbsp; SINGLE-MINUTE EXCHANGE OF DIE</small>
+      <h2>Move preparation outside the stop</h2>
+      <p>Tick tasks a support operator can finish while the previous style is running. Machine adjustments and first-piece approval remain on the stopped line.</p>
+      <div id="tasks"></div>
+      <p id="setupNote" class="result"></p>
+      <a href="#roi">Check the cost of support time ↓</a>
+    </section>
+    <section id="roi">
+      <small>04 &nbsp; / &nbsp; COST SAVINGS &amp; ROI</small>
+      <h2>Does the change pay for itself?</h2>
+      <p>Assume one change per shift. Count only recovered time that actually avoids expense, such as paid overtime. Set the avoidable share to zero if the team remains on fixed pay.</p>
+      <div class="fields">
+        <label>Shifts / month<input id="shifts" type="number" min="1" max="93" value="24"></label>
+        <label>Avoidable share (%)<input id="share" type="number" min="0" max="100" value="50"></label>
+        <label>Line cost (VND/h)<input id="cost" type="number" min="0" max="10000000" value="240000"></label>
+        <label>Support (VND/h)<input id="support" type="number" min="0" max="10000000" value="45000"></label>
+        <label>Investment (VND)<input id="investment" type="number" min="0" max="1000000000" value="1800000"></label>
+      </div>
+      <div id="money"></div>
+      <p id="economics"></p>
+      <details><summary>Assumptions and formulas</summary>
+        <p>Net savings per month = recovered hours × (line cost × avoidable share − support rate). All moved minutes are charged as support time. First-year ROI = (12 months of net savings − investment) / investment. Payback = investment / positive monthly savings. Additional output is not counted as revenue.</p>
+      </details>
+    </section>
+    <section id="a3">
+      <small>05 &nbsp; / &nbsp; KAIZEN</small>
+      <div class="row"><h2>One-page A3 report</h2><button type="button" id="print">Print / Save PDF</button></div>
+      <p>Edit the proposed cause and trial plan before sharing. The calculated sections update as you change the scenario.</p>
+      <div class="fields">
+        <label>Owner<input id="owner" maxlength="50" value="Line 01 supervisor"></label>
+        <label>Review date<input id="date" type="date" max="9999-12-31"></label>
+        <label>Trial status<select id="stage"><option>Proposed</option><option>In trial</option><option>Reviewed</option></select></label>
+      </div>
+      <label>Possible cause<textarea id="cause" maxlength="220">The next style kit may arrive after the line stops. Time each task to check this.</textarea></label>
+      <label>How to verify<textarea id="check" maxlength="260">Compare five similar changes before and after the trial. Record last good piece to first approved piece, support minutes and first-pass yield.</textarea></label>
+      <label>Observed results (optional)<textarea id="evidence" maxlength="240" placeholder="Record measured results separately from the forecast."></textarea></label>
+      <div id="sheet"></div>
+    </section>
+  </form>
+</main>
+<footer>Le Kha Cuong &nbsp; / &nbsp; FabricVision &nbsp; · &nbsp; <a href="production.html#coverage">Check operator skills →</a></footer>
+<script src="xlsx.js"></script>
+<script src="improvement.js"></script>
+</body>
+</html>

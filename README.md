@@ -4,6 +4,14 @@
 
 I built FabricVision to answer a practical question. If an inspector has limited time to recheck fabric, which alerts deserve a second look?
 
+## Test a faster style change
+
+Open the [management dashboard](https://hilecuong.github.io/fabricvision-qc/improvement.html) and choose **Try offline preparation**. Moving three tasks to a support operator reduces the simulated stop from 32 to 12 minutes. At the same running speed and first-pass yield, the line would finish 584 good pieces instead of 556, still 56 short of target.
+
+Change **Avoidable share** to zero to see why recovered time may not save money. The cost model charges every minute of support work and only credits avoidable costs. The A3 report keeps forecasts separate from observations. Print it or export the six-sheet workbook before leaving the page.
+
+From Production, **Quality cost → Analyze shift in OEE** carries over good pieces, failed pieces and the target. Set the ideal cycle, breaks, downtime and costs for the scenario separately.
+
 ## Cover an absent operator
 
 Open the [skill matrix](https://hilecuong.github.io/fabricvision-qc/production.html#coverage). With B absent, A covers Collar at 80% of the standard rate and F takes Shoulder. The collar cycle rises from 48 to 60 seconds. Select **B absent · F trained on collar** to compare the same headcount with a qualified relief operator. The simulated eight-hour capacity rises from 480 to 600 pieces before rejects and stops. These are planning estimates. Check actual cycle times and first-pass yield during a pilot.
