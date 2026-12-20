@@ -126,6 +126,8 @@ function render() {
   $("error").textContent = bad ? "Check the highlighted input. Figures are paused until all entries are valid." : "";
   $("export").disabled = !!bad;
   $("flowExport").disabled = !!bad;
+  $("staffExport").disabled = !!bad;
+  renderStaffing(bad ? null : read("cycle",5));
   $("sendQuality").disabled = !!bad;
   for (const id of ["original","uLine","shortest","matchQueues","reduceQueues"]) $(id).disabled = !!bad;
   $("undo").disabled = !!bad || !historyStack.length;
@@ -147,6 +149,7 @@ function render() {
 }
 
 initFlow();
+initStaffing();
 
 $("sendQuality").onclick = () => {
   const {volume, failed} = calculate();
@@ -195,6 +198,7 @@ $("useTime").onclick = () => {
 };
 $("reset").onclick = () => {
   resetFlow();
+  loadTeam("absence");
   document.querySelectorAll("input").forEach(input => input.value = input.defaultValue);
   $("from").value = $("operation").value = "1";
   $("to").value = "0";
@@ -207,6 +211,7 @@ $("reset").onclick = () => {
 function report(s) {
   return {
     NextShift: planRows(s),
+    Staffing: staffingRows(s.times),
     ...flowSheets(s),
     Shift: [
       ["FabricVision simulation", "First-pass pcs", "Target pcs"],
@@ -236,7 +241,7 @@ function report(s) {
   };
 }
 
-$("flowExport").onclick = $("export").onclick = () => {
+$("staffExport").onclick = $("flowExport").onclick = $("export").onclick = () => {
   const link = document.createElement("a");
   link.href = URL.createObjectURL(snapshot(report(calculate())));
   link.download = "FabricVision-shift-simulation.xlsx";

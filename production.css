@@ -1,6 +1,18 @@
 *{box-sizing:border-box}
 :root{font:16px/1.5 "Segoe UI",Arial,sans-serif;color:#152f29;background:#f4f7f4;--dark:#102d27;--green:#19614e;--muted:#536962;--line:#d7e3dc;--lime:#ccf58a}
 body,h1,h2,h3,p{margin:0}
+#coverage .controls button[aria-pressed=false]{background:white;color:var(--green);border-color:var(--line)}
+.skill-scroll{overflow:auto}
+#skills{width:100%;border-spacing:0;text-align:center;font-size:14px}
+#skills td,#skills th{padding:6px;border-bottom:1px solid var(--line);white-space:nowrap}
+#skills th:first-child{position:sticky;left:0;background:white;text-align:left}
+#skills select{padding:6px;font-size:15px;width:100%;min-width:77px}
+#skills .assigned select{background:#dff5c4;border-color:#569166;font-weight:700}
+#skills .off{background:#f4f7f4;color:var(--muted)}
+#staffPlan{display:grid;grid-template-columns:repeat(auto-fit,minmax(144px,1fr));gap:8px}
+#staffPlan div{padding:12px;background:#f4f7f4;border-radius:8px;font-size:14px}
+#staffPlan strong{display:block;font-size:20px}
+#staffPlan .limiting,#staffImpact.blocked{background:#fff0d9;color:#813805}
 header{background:var(--dark);color:white}
 main,nav,.intro,footer{width:min(1120px,92%);margin:auto}
 nav,.intro,.row,.controls,.actions{display:flex;align-items:center;gap:16px;flex-wrap:wrap}

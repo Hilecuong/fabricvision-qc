@@ -11,7 +11,7 @@
   <nav>
     <a class="brand" href="./">Fabric<span>Vision</span></a>
     <a href="./#inspection">Inspection</a><a href="#planner">Next shift</a><a href="#balance">Line balancing</a>
-    <a href="#study">Time study</a><a href="#cost">Quality cost</a>
+    <a href="#coverage">Skills</a><a href="#study">Time study</a><a href="#cost">Quality cost</a>
     <a href="#layout">Factory layout</a><a href="#vsm">VSM</a>
     <a href="quality.html">SPC &amp; NCR</a>
   </nav>
@@ -61,6 +61,27 @@
       <p>Transfer moves work to one adjacent operator in 0.1 s steps. A parallel station halves one operation’s effective cycle and requires a sixth operator with identical equipment. Each option minimizes the longest cycle. Ties favor less movement.</p>
       <p>Cost includes the extra station for the shift plus OT for the whole team. Regular staffing is fixed. Training, changeover and transfer costs are excluded. Verify task order, skills and equipment before trying a change. This estimate assumes stable flow and does not predict individual defects.</p>
     </details>
+  </section>
+  <section id="coverage">
+    <small>STAFFING &nbsp; / &nbsp; SKILL MATRIX</small>
+    <div class="row"><h2>Who can cover the collar station?</h2><a href="#balance">Edit cycle times ↓</a></div>
+    <p>B normally sews collars. F is the relief operator. Compare the three teams or edit the matrix to try your own shift.</p>
+    <div class="controls">
+      <button id="fullTeam">Regular team</button>
+      <button id="absence">B absent</button>
+      <button id="trained">B absent · F trained on collar</button>
+    </div>
+    <p>Presets restore sample skills. Select a rate to edit it. A dash means the operator cannot run that station independently.</p>
+    <div class="skill-scroll" tabindex="0" role="region" aria-label="Operator skills by station">
+      <table id="skills"></table>
+    </div>
+    <div id="staffPlan" aria-live="polite"></div>
+    <p id="staffImpact" class="result"></p>
+    <details><summary>How are operators assigned?</summary>
+      <p>Each of the five stations needs a different qualified operator. The highlighted cells give the fastest complete assignment. Ties favor regular assignments, then lower total cycle time. A rate of 80% means a 48-second task takes 60 seconds.</p>
+      <p>Gross capacity counts whole cycles in eight hours before defects or stops. The comparison assumes five fully qualified operators at the current station times. This trial does not change the shift records or the next-shift forecast. Confirm rates and machine qualifications on the floor.</p>
+    </details>
+    <button id="staffExport">Export shift &amp; skills ↓</button>
   </section>
   <section id="balance">
     <small>01 &nbsp; / &nbsp; CAPACITY</small>
@@ -173,6 +194,7 @@
 <script src="xlsx.js"></script>
 <script src="planner.js"></script>
 <script src="flow.js"></script>
+<script src="staffing.js"></script>
 <script src="production.js"></script>
 </body>
 </html>

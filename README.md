@@ -4,6 +4,10 @@
 
 I built FabricVision to answer a practical question. If an inspector has limited time to recheck fabric, which alerts deserve a second look?
 
+## Cover an absent operator
+
+Open the [skill matrix](https://hilecuong.github.io/fabricvision-qc/production.html#coverage). With B absent, A covers Collar at 80% of the standard rate and F takes Shoulder. The collar cycle rises from 48 to 60 seconds. Select **B absent · F trained on collar** to compare the same headcount with a qualified relief operator. The simulated eight-hour capacity rises from 480 to 600 pieces before rejects and stops. These are planning estimates. Check actual cycle times and first-pass yield during a pilot.
+
 ## Investigate a quality signal
 
 Open [Quality control](https://hilecuong.github.io/fabricvision-qc/quality.html). Lot L08 has 24 defective units out of 300. Its 8% rate exceeds the p-chart upper limit. The chart uses a simulated historical rate of 3% and adjusts the limits for each lot size. A signal prompts investigation and does not identify the cause.
