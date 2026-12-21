@@ -155,6 +155,14 @@ footer { display: flex; justify-content: space-between; gap: 1rem; border-top: 1
 .camera-action{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;border-radius:6px;background:#164e3e;color:white;font-weight:700;text-decoration:none;white-space:nowrap}.camera-action:hover,.camera-action:focus-visible{background:#10372c;text-decoration:underline}</style>
   
   
+<style>
+.demo-links { display:flex; flex-wrap:wrap; gap:8px; margin-top:18px }
+.demo-links .camera-action { padding:6px 12px; font-size:15px; white-space:normal }
+.demo-links a:first-child { background:var(--lime); color:#102d27 }
+.demo-links a:hover { text-decoration:underline }
+.author span { display:inline-block; max-width:235px; white-space:normal }
+@media(max-width:560px) { .demo-links a { flex:1 1 135px; text-align:center } }
+</style>
 </head>
 <body>
   <header class="mast">
@@ -174,13 +182,15 @@ footer { display: flex; justify-content: space-between; gap: 1rem; border-top: 1
         <div>
           <p class="eyebrow">Industrial Engineering Portfolio</p>
           <h1>Fabric inspection</h1>
-          <p class="subhead">Check a fabric sample or explore how a sewing line meets its shift target.</p>
-          <a class="camera-action" style="background:var(--lime);color:#102d27;margin-top:18px" href="production.html">Production dashboard →</a>
-          <a class="camera-action" style="margin-top:12px" href="production.html#layout">Factory layout &amp; VSM →</a>
-          <a class="camera-action" style="margin-top:12px" href="quality.html">SPC, NCR &amp; CAPA →</a>
-          <a class="camera-action" style="margin-top:12px" href="improvement.html">Management dashboard · OEE &amp; Kaizen →</a>
+          <p class="subhead">Review a flagged sample, then try planning a shift on a simulated sewing line.</p>
+          <div class="demo-links">
+            <a class="camera-action" href="production.html">Production dashboard</a>
+            <a class="camera-action" href="production.html#layout">Layout &amp; VSM</a>
+            <a class="camera-action" href="quality.html">SPC, NCR &amp; CAPA</a>
+            <a class="camera-action" href="improvement.html">OEE &amp; Kaizen</a>
+          </div>
         </div>
-        <p class="author">Le Kha Cuong<br><span>Technical Associate · IE application</span></p>
+        <p class="author">Le Kha Cuong<br><span>Hanoi University of Science and Technology</span></p>
       </div>
     </section>
     <div class="wrap content">

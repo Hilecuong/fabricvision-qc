@@ -33,41 +33,37 @@ if (shiftFields.every(k=>/^\d+$/.test(query.get(k)) && +query.get(k)<=80000) && 
 for (const input of document.querySelectorAll('input:not([type=checkbox]), #owner, #cause, #check')) input.required = true;
 
 function calculateTrial() {
-  const planned = 480-number("breaks");
-  const good = number("good"), failed = number("failed"), target = number("target");
-  const total = good+failed;
-  const steps = tasks.map(([name,,allowed],i)=>[name,number("minutes"+i),allowed && get("move"+i).checked]);
-  const sumMinutes = rows=>rows.reduce((sum,row)=>sum+row[1],0);
-  const setup = sumMinutes(steps);
-  const saved = sumMinutes(steps.filter(row=>row[2]));
-  const stops = [["Changeover",setup],...reasons.map(([name],i)=>[name,number("loss"+i)])].sort((a,b)=>b[1]-a[1]);
-  const lost = sumMinutes(stops), run = planned-lost;
-  if (run<0 || (!run && total)) return {error:"Stop minutes exceed available time for this output. Check breaks, downtime and setup tasks."};
-  const ideal = number("cycle");
-  if (Math.round(ideal*10)*total>run*600)
-    return {error:"Performance exceeds 100%. Check ideal cycle, counts and stop minutes."};
-  const availability = run/planned;
-  const performance = run ? ideal*total/(run*60) : null;
-  const quality = total ? good/total : null;
-  const oee = ideal*good/(planned*60);
-  const trialOee = run ? oee*(run+saved)/run : null;
-  const output = run ? Math.floor(good*(run+saved)/run) : null;
-  const hours = saved*number("shifts")/60;
-  const benefit = hours*number("cost")*number("share")/100;
-  const support = hours*number("support");
-  const net = benefit-support;
-  const investment = number("investment");
-  const roi = investment && saved ? (12*net-investment)/investment : null;
-  const payback = investment && net>0 ? format(investment/net)+" months" : "N/A";
-  return {planned,good,failed,target,total,steps,setup,saved,stops,lost,run,ideal,
-    availability,performance,quality,oee,trialOee,output,hours,benefit,support,net,investment,roi,payback};
+  const steps = tasks.map(([name, , canMove], i) => ({
+    name,
+    minutes: number("minutes" + i),
+    offline: canMove && get("move" + i).checked
+  }));
+  const result = compareChangeover({
+    breaks: number("breaks"),
+    good: number("good"),
+    failed: number("failed"),
+    target: number("target"),
+    ideal: number("cycle"),
+    steps,
+    losses: reasons.map(([name], i) => [name, number("loss" + i)]),
+    costs: {
+      shifts: number("shifts"),
+      share: number("share"),
+      cost: number("cost"),
+      supportRate: number("support"),
+      investment: number("investment")
+    }
+  });
+  if (result.error) return result;
+  result.payback = result.paybackMonths == null ? "N/A" : format(result.paybackMonths) + " months";
+  return result;
 }
 
 function bar(name,ratio,label) {
   return `<div class="meter"><span>${name}</span><div><i style="width:${100*(ratio||0)}%"></i></div><b>${label}</b></div>`;
 }
 function reportLines(s) {
-  const moved = s.steps.filter(row=>row[2] && row[1]).map(row=>row[0]);
+  const moved = s.steps.filter(task => task.offline && task.minutes).map(task => task.name);
   const text = id=>get(id).value.trim();
   return [
     ["Current condition",s.good+" good pieces against a target of "+s.target+". Recorded OEE "+percent(s.oee)+". Stops total "+s.lost+" min."],
@@ -148,7 +144,7 @@ function exportTrial() {
       ["Good",s.good],["Failed",s.failed],["Availability (%)",100*s.availability],
       ["Performance (%)",s.performance==null?"N/A":100*s.performance],["Quality (%)",s.quality==null?"N/A":100*s.quality]],
     Downtime:[["Reason","Minutes","Share (%)","Trial minutes"],...s.stops.map(([name,min])=>[name,min,s.lost?100*min/s.lost:"N/A",name==="Changeover"?min-s.saved:min])],
-    SMED:[["Task","Minutes","Trial timing"],...s.steps.map(([name,min,move])=>[name,min,move?"Offline":"On line"])],
+    SMED:[["Task","Minutes","Trial timing"],...s.steps.map(({name, minutes, offline}) => [name, minutes, offline ? "Offline" : "On line"])],
     ROI:[["Assumption / estimate","Value"],["Shifts / month",number("shifts")],["Avoidable (%)",number("share")],["Line cost VND/h",number("cost")],
       ["Support VND/h",number("support")],["Support hours / month",s.hours],["Investment VND",s.investment],["Monthly avoided VND",s.benefit],
       ["Monthly support VND",s.support],["Monthly net VND",s.net],["Year 1 ROI (%)",s.roi==null?"N/A":s.roi*100],["Payback",s.payback]],

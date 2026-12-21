@@ -1,10 +1,44 @@
 # FabricVision
 
-[Inspect a sample](https://hilecuong.github.io/fabricvision-qc/) · [Production dashboard](https://hilecuong.github.io/fabricvision-qc/production.html) · [Video results](https://hilecuong.github.io/fabricvision-qc/#video-study) · [Plan review time](https://hilecuong.github.io/fabricvision-qc/#review-time)
+[Open the demo](https://hilecuong.github.io/fabricvision-qc/) · [Camera](https://hilecuong.github.io/fabricvision-qc/live.html) · [Video benchmark](video-benchmark.csv)
 
-I built FabricVision to answer a practical question. If an inspector has limited time to recheck fabric, which alerts deserve a second look?
+When I inspected cables, I used production records to trace defects back to a lot. I built FabricVision to explore how an inspector could review a flagged piece of fabric and follow up on recurring problems.
 
-## Test a faster style change
+**Start with Sample C.** At a confidence threshold of 0.08 the model flags a spot on clean fabric. Select **OK** and check the shift log. The inspector’s decision and the model flag are stored separately. Try Sample A next and record a hole as **NG** to see the Pareto chart.
+
+The three samples use saved predictions. The browser camera runs a hole detector locally. The separate Windows app uses Python and Streamlit for inspection by lot, product and shift.
+
+## What I measured
+
+The public camera screens for holes. The separate V83 research prototype also tracks possible oil stains. I replayed eight segments from three [TSFabrics sequences by Ni et al.](https://doi.org/10.6084/m9.figshare.29573381.v1) and compared V83 with V80.
+
+| Replay | Hole precision | Hole recall | Clean frames flagged by V80 | Clean frames flagged by V83 |
+|---|---:|---:|---:|---:|
+| 3,686 scored frames | 97.71% | 95.17% | 2/3,425 | 2/3,425 |
+| 926 retained after simulated drops | 94.03% | 91.30% | 0/859 | 8/859 |
+
+Both versions detected 256 of 269 labeled hole regions with six false boxes on full replay. I matched regions one-to-one at IoU ≥ 0.50. Counts are per frame and can include repeated views of a defect. The second row uses a subset of the same footage, sampling every two to six frames with seed 84001. The CSV includes additional development and negative tests. Rows overlap and should be read separately.
+
+**Release decision.** I kept the existing demo model. Oil alerts added reviews when frames were dropped, and independent oil footage is still needed. The replay figures do not measure webcam performance.
+
+Run `python tests/replay.py` to check the published totals against the eight segment rows in the CSV. This checks the arithmetic without rerunning inference.
+
+## Sewing line simulations
+
+The examples below use simulated counts and costs. Each link opens a specific decision.
+
+| Question | Try this |
+|---|---|
+| Can five operators meet the target? | [Move prep work from Collar to Shoulder](https://hilecuong.github.io/fabricvision-qc/production.html#balance) and compare the slowest cycles. |
+| Who can cover an absence? | [Change the relief operator’s skills](https://hilecuong.github.io/fabricvision-qc/production.html#coverage) and check the assignment. |
+| Where does a bundle spend its time? | [Try a U-shaped line](https://hilecuong.github.io/fabricvision-qc/production.html#layout). Travel drops from 54 to 18 m per bundle. Waiting still dominates lead time. |
+| Which lot needs investigation? | [Inspect L08](https://hilecuong.github.io/fabricvision-qc/quality.html). Its 24 rejects in 300 pieces exceed the control limit. Follow the case through corrective action. |
+| Does a faster changeover save cash? | [Try offline preparation](https://hilecuong.github.io/fabricvision-qc/improvement.html), then set the avoidable share to zero. |
+
+<details>
+<summary>Worked examples and assumptions</summary>
+
+### Test a faster style change
 
 Open the [management dashboard](https://hilecuong.github.io/fabricvision-qc/improvement.html) and choose **Try offline preparation**. Moving three tasks to a support operator reduces the simulated stop from 32 to 12 minutes. At the same running speed and first-pass yield, the line would finish 584 good pieces instead of 556, still 56 short of target.
 
@@ -12,11 +46,11 @@ Change **Avoidable share** to zero to see why recovered time may not save money.
 
 From Production, **Quality cost → Analyze shift in OEE** carries over good pieces, failed pieces and the target. Set the ideal cycle, breaks, downtime and costs for the scenario separately.
 
-## Cover an absent operator
+### Cover an absent operator
 
 Open the [skill matrix](https://hilecuong.github.io/fabricvision-qc/production.html#coverage). With B absent, A covers Collar at 80% of the standard rate and F takes Shoulder. The collar cycle rises from 48 to 60 seconds. Select **B absent · F trained on collar** to compare the same headcount with a qualified relief operator. The simulated eight-hour capacity rises from 480 to 600 pieces before rejects and stops. These are planning estimates. Check actual cycle times and first-pass yield during a pilot.
 
-## Investigate a quality signal
+### Investigate a quality signal
 
 Open [Quality control](https://hilecuong.github.io/fabricvision-qc/quality.html). Lot L08 has 24 defective units out of 300. Its 8% rate exceeds the p-chart upper limit. The chart uses a simulated historical rate of 3% and adjusts the limits for each lot size. A signal prompts investigation and does not identify the cause.
 
@@ -24,17 +58,17 @@ Open [Quality control](https://hilecuong.github.io/fabricvision-qc/quality.html)
 2. In CAPA, choose **Fill example** and **Save action plan**. Record follow-up counts and evidence. Try one repeat in 100 units to see the plan return for revision.
 3. Export the workbook before closing the tab. The demo stores reports in the current tab and uses a sample closure rule of zero repeats in at least 100 units.
 
-## Follow a bundle through the line
+### Follow a bundle through the line
 
 [Factory layout](https://hilecuong.github.io/fabricvision-qc/production.html#layout) lets you swap stations or move one into a vacant bay. The route search checks all 2,520 assignments of five operations to seven bays with fixed input and finish points. It minimizes aisle distance, breaking ties by moving fewer stations.
 
 1. Select **U-shaped line**. The sample route drops from 54 to 18 meters per bundle.
-2. Open the [value stream map](https://hilecuong.github.io/fabricvision-qc/production.html#vsm). Travel falls by 36 seconds per piece, but most of the lead time is still waiting.
+2. Open the [value stream map](https://hilecuong.github.io/fabricvision-qc/production.html#vsm). Travel falls by 36 seconds per bundle, but most of the lead time is still waiting.
 3. Select **Try 25% less WIP**. With 60 queued pieces instead of 80 at 71.75 pieces per hour, the estimated lead time drops from 70.98 minutes in the original setup to 53.66 minutes.
 
 These are steady-flow estimates. Queue counts exclude pieces being processed or transported. Test whether the line can sustain throughput with smaller queues before changing the release policy. The Layout and VSM sheets in the Excel export record both scenarios.
 
-## Try a line balance
+### Try a line balance
 
 Start with [Next shift](https://hilecuong.github.io/fabricvision-qc/production.html#planner). Can five operators deliver 640 first-pass pieces with 20 minutes of downtime? The planner compares the current setup, one adjacent task transfer and one extra staffed station. It uses the shift's first-pass yield and ranks only options that meet the target within the overtime limit. The Excel export includes the assumptions and all three options.
 
@@ -51,34 +85,29 @@ The example assumes the task can move without extra handling, training or equipm
 
 All production figures are simulated. No private QC records are loaded. Run `node tests/production.cjs` with Playwright and Chromium to check the scenario.
 
-## Try a shift
-
-1. Leave the threshold at 0.08. Inspect Sample A and record **NG** for a hole.
-2. Inspect Sample C. It comes from a clean image, but the model flags it. Record **OK**.
-3. Open **Shift review** and reopen Sample C. The inspection view restores the threshold used for that decision. The CSV records disagreements with the reviewer separately from the dataset labels.
-
-The three examples use saved YOLOv8n predictions. The [camera](https://hilecuong.github.io/fabricvision-qc/live.html) runs hole detection in the browser. The Windows app uses Python and Streamlit for inspection by lot, product and shift.
-
-## Review time
+### [Review time](https://hilecuong.github.io/fabricvision-qc/#review-time)
 
 The calculator uses an earlier multi-class experiment on 473 validation images. For each tested threshold it estimates how many defective and clean units would be flagged, assuming one image per unit. It multiplies that count by the time per check and picks the fewest expected misses within the available minutes. Ties go to the shorter review time.
 
 Changing this scenario leaves the camera threshold alone. The estimates depend on the assumed defect rate and need a timed trial on the line.
 
-## Video inspection study
+</details>
 
-[V84 benchmark CSV](video-benchmark.csv)
+## Run locally
 
-The public camera screens for holes. The separate V83 research prototype also tracks possible oil stains. I replayed eight segments from three [TSFabrics sequences by Ni et al.](https://doi.org/10.6084/m9.figshare.29573381.v1) and compared V83 with V80.
+Open `index.html` for the sample workflow. For camera access, run `python -m http.server 8000 --bind 127.0.0.1` in this directory and visit `http://127.0.0.1:8000/live.html`.
 
-| Replay | Hole precision | Hole recall | Clean frames flagged by V80 | Clean frames flagged by V83 |
-|---|---:|---:|---:|---:|
-| 3,686 scored frames | 97.71% | 95.17% | 2/3,425 | 2/3,425 |
-| 926 retained after simulated drops | 94.03% | 91.30% | 0/859 | 8/859 |
+The review and planning logic lives in `inspection.js`. The example images are in `samples/`, their predictions in `samples.js`, and the Excel chart templates in `pareto-workbook.js`.
 
-Both versions detected 256 of 269 labeled hole regions with six false boxes on full replay. I matched regions one-to-one at IoU ≥ 0.50. Counts are per frame and can include repeated views of a defect. The second row uses a subset of the same footage, sampling every two to six frames with seed 84001. The CSV includes additional development and negative tests. Rows overlap and should be read separately.
+The changeover calculations live in `changeover.js`. Run `node --test tests/changeover.test.cjs` with Node 22 or later. The browser tests use Playwright and Chromium. Run each script from the repository root.
 
-**Release decision.** I kept the existing demo model. Oil alerts added reviews when frames were dropped, and independent oil footage is still needed. The replay figures do not measure webcam performance.
+```sh
+node tests/review.cjs
+node tests/production.cjs
+node tests/staffing.cjs
+node tests/quality.cjs
+node tests/improvement.cjs
+```
 
 ## Archived multi-class evaluation
 
@@ -96,13 +125,6 @@ Small defects occupy less than 1% of the image area. An image is flagged when th
 I retained the original checkpoint for screening. The candidate avoided three unnecessary reviews of clean images but missed ten more defective images. Inspection workload and missed defects should be monitored together. These figures come from a public dataset. Factory throughput and labor savings have yet to be measured on a production line.
 
 [View comparison counts](model-comparison.json)
-
-## Run locally
-
-Open `index.html` for the sample workflow. For camera access, run `python -m http.server 8000 --bind 127.0.0.1` in this directory and visit `http://127.0.0.1:8000/live.html`.
-
-The review and planning logic lives in `inspection.js`. The example images are in `samples/`, their predictions in `samples.js`, and the Excel chart templates in `pareto-workbook.js`. To run the browser checks with Node.js, install Playwright and Chromium, then run `node tests/review.cjs`.
-
 
 ## Downloads and experimental results
 
