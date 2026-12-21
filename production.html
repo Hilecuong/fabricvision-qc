@@ -142,6 +142,8 @@
   <section id="layout">
     <small>04 &nbsp; / &nbsp; MATERIAL FLOW</small>
     <div class="row"><h2>Factory layout</h2><a href="#vsm">View lead time ↓</a></div>
+    <p><a href="#caseStudy">60-second case · Compare three scenarios ↓</a> · Simulated data</p>
+    <div class="controls" id="caseSteps"></div>
     <p>Move a bundle from Cut input through five sewing operations to Finish. Select two bays to swap their contents, or move a station to a vacant bay. The two gates stay fixed.</p>
     <div class="controls">
       <button id="original">Original layout</button>
@@ -175,6 +177,30 @@
   <section id="vsm">
     <small>05 &nbsp; / &nbsp; VALUE STREAM MAPPING</small>
     <div class="row"><h2>Value stream map</h2><a href="#layout">Edit layout ↑</a></div>
+    <div id="caseStudy">
+      <div class="row">
+        <h3>60-second case · Simulation only</h3>
+        <button id="undoCase" disabled>Undo last change</button>
+      </div>
+      <p>Choose a column to apply its route and replace Trial WIP. Current queues and shift inputs stay fixed.</p>
+      <details class="case-guide">
+        <summary>Quick guide / Hướng dẫn nhanh</summary>
+        <ol>
+          <li>Choose Original Layout. Note the distance per bundle and lead time per piece.
+            <p lang="vi">Chọn cột đầu. Xem quãng đường mỗi bó hàng và tổng thời gian của một sản phẩm.</p></li>
+          <li>Choose U-shaped Layout. The queues stay the same. Which time changes?
+            <p lang="vi">Chọn cột giữa. Lượng hàng chờ giữ nguyên. So sánh thời gian vận chuyển.</p></li>
+          <li>Choose 25% less WIP. Compare waiting time at the same throughput.
+            <p lang="vi">Chọn cột cuối. So sánh thời gian chờ với cùng sản lượng mỗi giờ.</p></li>
+        </ol>
+        <p>Undo last change restores the previous layout and any queues the action replaced.</p>
+        <p lang="vi">Bấm Undo last change để khôi phục mặt bằng và các giá trị Trial WIP vừa bị thay thế.</p>
+      </details>
+      <div id="caseColumns"></div>
+      <div id="caseGrid"></div>
+      <p id="caseResult" class="result" role="status"></p>
+      <p>Bars compare values within each row. Shorter aisles cut travel. Smaller queues cut waiting only if the line sustains the same rate. Check for starvation in a pilot.</p>
+    </div>
     <p id="signal"></p>
     <p>Enter average queue sizes before each operation, excluding items in transit and in process. Compare the original layout with your selected layout at the same throughput.</p>
     <div class="controls">

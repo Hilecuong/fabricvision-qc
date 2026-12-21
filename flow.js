@@ -4,6 +4,8 @@
 const originalRoute = [0, 5, 1, 8, 3, 2, 6];
 const uRoute = [0, 1, 2, 5, 8, 7, 6];
 const queues = [12, 32, 16, 8, 12];
+const caseNames = ["Original Layout", "U-shaped Layout", "U-shaped Layout · 25% less WIP"];
+const reduced = wip => wip.map(n => n * .75);
 const changes = [];
 let route = originalRoute;
 let selectedBay = null;
@@ -45,11 +47,27 @@ function resetFlow() {
   route = originalRoute;
 }
 
-function updateLayout(path, undo = false) {
-  if (!undo && path.some((bay,i) => bay !== route[i])) changes.push(route);
+function showLayout(path, wip) {
   route = path;
+  if (wip) wip.forEach((n,i) => $("trial"+i).value = n);
   selectedBay = null;
   render();
+}
+
+function updateLayout(path, wip) {
+  const previous = read("trial", operations.length);
+  const moved = path.some((bay,i) => bay !== route[i]);
+  const changedQueues = wip && wip.some((n,i) => n !== previous[i]);
+  // A preset can replace both the route and all five queues in one click.
+  if (moved || changedQueues) {
+    changes.push({path: route, wip: changedQueues ? previous : null});
+  }
+  showLayout(path, wip);
+}
+
+function undoLayout() {
+  const previous = changes.pop();
+  if (previous) showLayout(previous.path, previous.wip);
 }
 
 function pickBay(bay) {
@@ -77,19 +95,25 @@ function initFlow() {
   $("original").onclick = () => updateLayout(originalRoute);
   $("uLine").onclick = () => updateLayout(uRoute);
   $("shortest").onclick = () => updateLayout(shortestLayout(route));
-  $("backMove").onclick = () => updateLayout(changes.pop(), true);
+  $("backMove").onclick = $("undoCase").onclick = undoLayout;
   $("flow").innerHTML = operations.map((op,i) => `<article>
     <h3>${i+1}. ${op}</h3><p class="process"></p>
     <label>Current WIP<input id="wip${i}" type="number" min="0" max="10000" value="${queues[i]}"></label>
-    <label>Trial WIP<input id="trial${i}" type="number" min="0" max="10000" value="${queues[i]}"></label>
+    <label>Trial WIP<input id="trial${i}" type="number" min="0" max="10000" step="0.25" value="${queues[i]}"></label>
     <p class="queue-time"></p></article>`).join("");
-  function copy(factor) {
-    if (document.querySelector("#flow input[id^=wip]:invalid")) return;
-    queues.forEach((_, i) => $("trial"+i).value = Math.round(value("wip"+i) * factor));
-    render();
+  $("matchQueues").onclick = () => updateLayout(route, read("wip",5));
+  $("reduceQueues").onclick = () => updateLayout(route, reduced(read("wip",5)));
+  for (const id of ["caseSteps","caseColumns"]) {
+    caseNames.forEach((name,i) => {
+      const button = document.createElement("button");
+      button.textContent = id === "caseSteps" ? (i * 20) + "s · " + name : name;
+      button.onclick = () => {
+        const plan = flowModel(calculate()).cases[i];
+        updateLayout(plan.path, plan.wip);
+      };
+      $(id).append(button);
+    });
   }
-  $("matchQueues").onclick = () => copy(1);
-  $("reduceQueues").onclick = () => copy(.75);
 }
 
 function flowModel(state) {
@@ -104,9 +128,42 @@ function flowModel(state) {
     const lead = throughput ? wait + transport + process : null;
     return {path, wip, meters, travel:meters*trips, transport, wait, lead, share:lead ? process/lead : null};
   }
-  return {pitch, trips, throughput, process,
-    base:scenario(originalRoute, read("wip",5)),
+  const current = read("wip",5);
+  const base = scenario(originalRoute,current);
+  return {pitch, trips, throughput, process, base,
+    cases:[base, scenario(uRoute,current), scenario(uRoute,reduced(current))],
     trial:scenario(route, read("trial",5))};
+}
+
+function caseRows({cases, throughput}) {
+  return [
+    ["Material travel · m/bundle", ...cases.map(p => p.meters)],
+    ["Transport · s/bundle", ...cases.map(p => p.transport * 60)],
+    ["Waiting · min/piece", ...cases.map(p => p.wait)],
+    ["Manufacturing lead time · min/piece", ...cases.map(p => p.lead)],
+    ["Queued WIP · pcs", ...cases.map(p => sum(p.wip))],
+    ["Gross throughput · pcs/h", ...cases.map(() => throughput)]
+  ];
+}
+
+function renderCase(model) {
+  const {cases, trial, throughput} = model;
+  const [base,u,lean] = cases;
+  for (const id of ["caseSteps","caseColumns"]) {
+    cases.forEach((p,i) => {
+      const active = p.path.join() === trial.path.join() && p.wip.join() === trial.wip.join();
+      $(id).children[i].setAttribute("aria-pressed", String(active));
+    });
+  }
+  $("caseGrid").innerHTML = caseRows(model).map(([name,...values]) => {
+    const max = Math.max(...values);
+    return `<b>${name}</b>` + values.map(n =>
+      `<span>${n === null ? "N/A" : fmt(n,2)}<i style="width:${max ? percent(n/max) : "0%"}"></i></span>`
+    ).join("");
+  }).join("");
+  $("caseResult").textContent = throughput ?
+    `Layout saves ${fmt((base.transport-u.transport)*60,2)} s per bundle. Reducing queues saves another ${fmt(u.wait-lean.wait,2)} min per piece. Total lead time saved: ${fmt(base.lead-lean.lead,2)} min per piece.` :
+    "Zero output. Waiting and lead time cannot be estimated.";
 }
 
 function drawFloor({pitch, base, trial, trips}) {
@@ -136,7 +193,7 @@ function drawFloor({pitch, base, trial, trips}) {
     button.innerHTML = "<span>Bay " + (bay+1) + "</span>" + (i < 0 ? "Vacant" :
       (i > 0 && i < 6 ? i + ". " : "") + names[i]);
   });
-  $("backMove").disabled = !changes.length;
+  $("backMove").disabled = $("undoCase").disabled = !changes.length;
   $("moveHint").textContent = selectedBay === null ? "Follow steps 1–5. Select a station to move it." :
     "Move " + names[route.indexOf(selectedBay)] + " to another bay, or select it again to cancel.";
   $("layoutName").textContent = route.join() === originalRoute.join() ? "Original layout" :
@@ -156,8 +213,9 @@ function renderFlow(state) {
   const model = flowModel(state);
   const {base, trial, throughput, process} = model;
   drawFloor(model);
+  renderCase(model);
   $("signal").textContent = "Order: " + fmt(state.target) + " good pcs → shift plan → cut release. " +
-    "Observed flow: " + fmt(throughput,3) + " pcs/h. " +
+    "Simulated gross flow (good + failed) ÷ 8 h: " + fmt(throughput,3) + " pcs/h. " +
     (throughput > state.line.capacity ? "Above modeled capacity. Verify inputs before using this estimate." : "");
   document.querySelectorAll("#flow article").forEach((node,i) => {
     const peak = trial.wip[i] > 0 && trial.wip[i] === Math.max(...trial.wip);
@@ -167,7 +225,7 @@ function renderFlow(state) {
       fmt(trial.wip[i]/throughput*60,2) + " min wait" + (peak ? " · longest" : "") : "Wait unknown";
   });
   $("timeline").replaceChildren();
-  $("queueHint").textContent = "Queued pieces: " + fmt(sum(base.wip)) + " → " + fmt(sum(trial.wip)) +
+  $("queueHint").textContent = "Queued pieces: " + fmt(sum(base.wip),2) + " → " + fmt(sum(trial.wip),2) +
     ". Operations follow sewing order even when bays move.";
   if (!throughput) {
     $("leadDelta").textContent = "Enter inspected pieces in Hourly output or Failed units to estimate lead time.";
@@ -188,7 +246,8 @@ function renderFlow(state) {
 }
 
 function flowSheets(state) {
-  const {base,trial,process,pitch,trips,throughput} = flowModel(state);
+  const model = flowModel(state);
+  const {base,trial,process,pitch,trips,throughput} = model;
   const names = ["Cut input", ...operations, "Finish"];
   return {
     Layout: [
@@ -206,7 +265,9 @@ function flowSheets(state) {
       ["Queue (min)",base.wait ?? "N/A",trial.wait ?? "N/A"],["Travel (min)",base.transport,trial.transport],
       ["Process (min)",process,process],["Lead time (min)",base.lead ?? "N/A",trial.lead ?? "N/A"],
       ["Processing share (%)",throughput ? base.share*100 : "N/A",throughput ? trial.share*100 : "N/A"],
-      ["Steady flow assumed. Simulation only."]
+      ["Steady flow assumed. Simulation only."],
+      ["Case study", ...caseNames],
+      ...caseRows(model).map(row => row.map(n => n ?? "N/A"))
     ]
   };
 }

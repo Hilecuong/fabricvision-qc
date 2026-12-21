@@ -126,6 +126,9 @@ function render() {
   $("error").textContent = bad ? "Check the highlighted input. Figures are paused until all entries are valid." : "";
   $("export").disabled = !!bad;
   $("flowExport").disabled = !!bad;
+  $("caseGrid").hidden = !!bad;
+  if (bad) $("caseResult").textContent = "Correct the highlighted input to compare scenarios.";
+  document.querySelectorAll("#caseSteps button, #caseColumns button").forEach(button => button.disabled = !!bad);
   $("staffExport").disabled = !!bad;
   renderStaffing(bad ? null : read("cycle",5));
   $("sendQuality").disabled = !!bad;
@@ -133,7 +136,7 @@ function render() {
   for (const id of ["original","uLine","shortest","matchQueues","reduceQueues"]) $(id).disabled = !!bad;
   $("undo").disabled = !!bad || !historyStack.length;
   if (bad) {
-    $("backMove").disabled = true;
+    $("backMove").disabled = $("undoCase").disabled = true;
     $("moveHint").textContent = "Correct the highlighted input to refresh the flow diagram.";
     $("tryMove").disabled = true;
     $("recommend").textContent = "Check inputs before comparing options.";

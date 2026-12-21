@@ -25,6 +25,8 @@ Run `python tests/replay.py` to check the published totals against the eight seg
 
 ## Sewing line simulations
 
+[Compare three layouts and queue settings in 60 seconds](https://hilecuong.github.io/fabricvision-qc/production.html#caseStudy). Open **Quick guide** for English and Vietnamese instructions. The first comparison isolates travel time. The second changes only the queues. Use **Undo last change** to restore the preceding trial. Export Excel includes the comparison in the VSM sheet.
+
 The examples below use simulated counts and costs. Each link opens a specific decision.
 
 | Question | Try this |
@@ -104,6 +106,7 @@ The changeover calculations live in `changeover.js`. Run `node --test tests/chan
 ```sh
 node tests/review.cjs
 node tests/production.cjs
+node --test tests/flow.test.cjs
 node tests/staffing.cjs
 node tests/quality.cjs
 node tests/improvement.cjs

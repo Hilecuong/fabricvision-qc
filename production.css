@@ -134,6 +134,14 @@ section{scroll-margin-top:12px}
 #timeline p{font-variant-numeric:tabular-nums}
 #original,#uLine,#backMove,#matchQueues{background:white;border-color:#9cb6aa;color:var(--green)}
 #layout,#vsm{scroll-margin-top:12px}
+#caseColumns,#caseGrid:not([hidden]){display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+#caseGrid b{grid-column:1/-1;font-size:14px;margin-top:6px}
+#caseGrid span{text-align:center;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+#caseGrid i{display:block;height:7px;background:#4779ac;border-radius:4px;margin-top:3px}
+#caseGrid span:nth-child(4n) i{background:var(--green)}
+#caseGrid span:nth-child(4n+2) i{background:#df9b50}
+#caseColumns button,#caseSteps button{white-space:normal;overflow-wrap:anywhere;padding:8px;font-size:14px}
+#caseColumns button[aria-pressed=false],#caseSteps button[aria-pressed=false]{background:white;color:var(--green);border-color:#afc8ba}
 @media(max-width:930px){.floor-grid{grid-template-columns:1fr}#flow{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:520px){
  #floor button{font-size:13px;overflow-wrap:anywhere;margin:4px 4% 20px 14%}
