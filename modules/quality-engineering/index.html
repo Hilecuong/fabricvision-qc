@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quality investigation · FabricVision</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="quality.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<header>
+<nav><a href="../../index.html">FabricVision / Home</a><a href="../../quality.html#ncr">Open NCR &amp; CAPA ↗</a></nav>
+<div class="hero">
+<small>QUALITY ENGINEERING &nbsp; / &nbsp; SIMULATED CASE</small>
+<h1>Which risk should we address first?</h1>
+<p>Lot L08 crossed the control limit. Investigate the signal before deciding what to do with the lot.</p>
+</div>
+</header>
+<main>
+<div class="bar"><strong>Lot L08 · 24 NG / 300 inspected</strong><div><button id="undo">Undo</button> <button id="reset">Reset</button> <button class="primary" id="print">Print A3</button></div></div>
+<div role="status" id="notice"></div>
+<section class="split">
+<div><small>01 &nbsp; / &nbsp; PROCESS SIGNAL</small><h2>Defective units by lot</h2>
+<svg id="chart" viewBox="0 0 600 183" role="img" aria-label="p-chart for twelve lots. L08 exceeds its upper control limit."></svg>
+<div class="key">● Observed &nbsp; <b>– – Control limits</b> &nbsp; <em>― Prior average</em></div></div>
+<div class="tint"><label>Inspect a chart point<select id="lot"></select></label>
+<strong class="large" id="rate"></strong><div id="reading"></div>
+<p>Prior period · 300 NG in 10,000 inspections. Limits adjust for lot size. The investigation below stays on L08.</p></div>
+</section>
+<section>
+<small>02 &nbsp; / &nbsp; FAILURE MODE &amp; EFFECTS ANALYSIS</small>
+<h2>Compare inspection risks</h2>
+<p>Choose a scenario to edit. The 24 failures have no recorded breakdown by cause.</p>
+<div id="risks"></div>
+<div class="grid" id="ratings"></div>
+<div class="bar"><strong id="rpn"></strong><button class="primary" id="try">Try better detection · D = 2</button></div>
+<p id="warning"></p>
+<p>RPN = severity × occurrence × detection difficulty. Rate each from 1 to 10. Better inspection does not change severity. A lower projected score still needs verification.</p>
+</section>
+<section>
+<small>03 &nbsp; / &nbsp; CAUSE ANALYSIS</small>
+<h2 id="subject"></h2>
+<div id="fish"></div>
+<div class="tint" id="clue"></div>
+<h3>5 Whys</h3><p>Trace one possible cause. Stop when you can support it with evidence.</p>
+<div id="why"></div>
+<label>Evidence for this cause<textarea id="evidence" maxlength="300" placeholder="Record the observation or test that supports your explanation"></textarea></label>
+<button id="confirm">Confirm cause</button> <strong id="cause"></strong>
+</section>
+<section><small>04 &nbsp; / &nbsp; CORRECTIVE ACTION</small><h2>Check the outcome</h2>
+<div class="pair" id="actions"></div>
+<button class="primary" id="verify">Verify action</button> <strong id="status"></strong>
+<p>Manual review in this tab only. Record any formal decision separately in NCR &amp; CAPA.</p>
+</section>
+<section><small>05 &nbsp; / &nbsp; INTERNAL FAILURE COST</small><h2>What does L08 cost?</h2>
+<p>Assign each failed piece once. Enter the net loss for each scrapped piece, excluding repair labor.</p>
+<div id="costs" class="grid"></div>
+<div class="tint" id="total"></div>
+</section>
+</main>
+<article id="report"></article>
+</body></html>
