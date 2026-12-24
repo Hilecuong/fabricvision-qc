@@ -81,6 +81,11 @@ function render(){
   filtered=QC.filter(records,f);
   for(const b of $("chips").children)b.setAttribute("aria-pressed",b.textContent===f.lot.trim().toUpperCase());
   const s=QC.summary(filtered);
+  const singleLot = s.total > 0 && filtered.every(r=>r.lot===filtered[0].lot && r.date===filtered[0].date);
+  $("send-spc").disabled = !singleLot || !!f.sample || !!f.qc;
+  $("spc-hint").textContent = $("send-spc").disabled
+    ? "For SPC, select one lot and date. Clear sample and QC decision filters."
+    : "Preview counts for this selection as a new chart point. Only compare similar inspection conditions.";
   const metrics=[["Reviewed",s.total],["NG",s.failed],["NG rate",s.total?s.rate.toFixed(1)+"%":"—"],["Flagged but OK",s.disagree]];
   $("metrics").replaceChildren(...metrics.map(([label,value])=>{
     const d=el("div",label);d.append(el("b",value));return d;
@@ -229,6 +234,13 @@ function preview(rows,source){
   for(const node of Object.values(controls.controls))node.oninput=check;
   check();
 }
+$("send-spc").onclick=()=>{
+  try {
+    const {total,failed}=QC.summary(filtered);
+    sessionStorage.setItem("fv:qc:point",JSON.stringify([total,failed]));
+    location.assign("../../quality.html#from-register");
+  } catch {notice("Session storage unavailable. Enter the counts manually in Quality control.",true)}
+};
 const demo=[
   ["2026-06-01","L08","A","M001","OK","","Yes","0.08"],
   ["2026-06-01","L08","A","M002","NG","Hole","Yes","0.08"],
@@ -283,4 +295,18 @@ $("file").onchange=$("json").onchange=async e=>{
     "Saved in this browser on this site only. Back up before switching devices or clearing site data.";
   $("storage").classList.toggle("warn",repo.temporary);
   $("workspace").hidden=false;
+  if(location.hash==="#from-inspection"){
+    try {
+      history.replaceState(null,"",location.pathname);
+      const key="fv:inspection:preview";
+      const rows=JSON.parse(sessionStorage.getItem(key));
+      sessionStorage.removeItem(key);
+      if(!Array.isArray(rows)||rows.length<2) throw Error();
+      preview(rows.map((cells,i)=>({cells,line:i+1})),"Demo");
+      const lot=$("body").querySelector('[name="lot"]');
+      lot.value="DEMO-01";
+      $("body").querySelector('[name="shift"]').value="A";
+      lot.dispatchEvent(new Event("input"));
+    } catch {notice("Preview expired. Send the reviews again or import a CSV.",true)}
+  }
 })().catch(e=>{$("storage").textContent="Could not open the register. "+e.message;$("storage").className="warn"});

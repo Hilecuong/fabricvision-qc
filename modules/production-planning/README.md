@@ -4,7 +4,7 @@ This FabricVision exercise asks whether changing the sewing sequence can avoid o
 
 ## Launch and integration
 
-Open index.html here directly or serve the repository root with `python -m http.server 8713 --bind 127.0.0.1` and visit [the planner](http://127.0.0.1:8713/modules/production-planning/). Keep ../../xlsx.js in place. After review, the integration branch can add a link to `modules/production-planning/index.html` from production.html next to Next shift. No build or database is needed.
+Open index.html here directly or serve the repository root with `python -m http.server 8713 --bind 127.0.0.1` and visit [the planner](http://127.0.0.1:8713/modules/production-planning/). Keep ../../xlsx.js in place. The production dashboard links here. No build or database is needed.
 
 ## Model
 

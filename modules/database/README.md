@@ -1,6 +1,6 @@
 # QC Records · Database & Traceability
 
-A local inspection register for FabricVision. Run `node tests/database/server.cjs` at the worktree root and open [QC Records](http://127.0.0.1:8714/modules/database/). Ctrl+C stops the local server. For integration, place a link to `modules/database/index.html` next to **Download review CSV** on the home page. The module depends on the existing ../../xlsx.js writer. It does not change the inspection page or read its browser storage.
+A local inspection register for FabricVision. Run `node tests/database/server.cjs` at the worktree root and open [QC Records](http://127.0.0.1:8714/modules/database/). Ctrl+C stops the local server. The review page sends a one-time preview via session storage. Confirm the import to save records. SPC receives only counts.
 
 ## What persists
 

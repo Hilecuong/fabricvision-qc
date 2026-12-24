@@ -153,6 +153,7 @@ function renderShift() {
   el("ok-count").textContent = passed;
   el("ng-count").textContent = failed;
   el("download").disabled = reviews.size === 0;
+  el("to-register").disabled = reviews.size === 0;
   renderPareto(defects, failed);
 }
 
@@ -218,8 +219,7 @@ function renderPareto(defects, failed) {
   }
 }
 
-function downloadReviews() {
-  const escape = value => '"' + String(value).replaceAll('"', '""') + '"';
+function reviewRows() {
   const rows = [["Sample", "Dataset image", "QC decision", "QC defect type", "Confidence threshold", "Model decision", "Dataset label", "Model vs QC"]];
   for (const item of data.samples) {
     const review = reviews.get(item.id);
@@ -227,6 +227,20 @@ function downloadReviews() {
     rows.push([sampleNames.get(item.id), item.sourceName, review.decision, review.defect, review.threshold,
       review.flagged ? "Flag for review" : "No defect flagged", item.truth, comparison(review)]);
   }
+  return rows;
+}
+el("to-register").onclick = () => {
+  try {
+    sessionStorage.setItem("fv:inspection:preview", JSON.stringify(reviewRows()));
+    location.assign("modules/database/index.html#from-inspection");
+  } catch {
+    el("transfer-error").hidden = false;
+    el("transfer-error").textContent = "Session storage unavailable. Download the review CSV and import it in QC records.";
+  }
+};
+function downloadReviews() {
+  const rows = reviewRows();
+  const escape = value => '"' + String(value).replaceAll('"', '""') + '"';
   const url = URL.createObjectURL(new Blob(
     ["\uFEFF" + rows.map(row => row.map(escape).join(",")).join("\r\n")], {type: "text/csv;charset=utf-8"}
   ));

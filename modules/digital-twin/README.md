@@ -4,7 +4,7 @@ A five-station experiment for testing a change before a sewing-line trial. The f
 
 ## Run and verify
 
-Open index.html here directly, or run `python -m http.server 8712 --bind 127.0.0.1` at the repository root and visit [the module](http://127.0.0.1:8712/modules/digital-twin/). The existing ../../xlsx.js supplies Excel export. Keep the directory structure on GitHub Pages. After integration, add a link to `modules/digital-twin/index.html` on the production page.
+Open index.html here directly, or run `python -m http.server 8712 --bind 127.0.0.1` at the repository root and visit [the module](http://127.0.0.1:8712/modules/digital-twin/). The existing ../../xlsx.js supplies Excel export. Keep the directory structure on GitHub Pages. The production dashboard links here.
 
 From the root with Node 22+ run these commands. Stop any manual server on 8712 first. The UI test starts its own server and requires Playwright with Chromium or CHROME_PATH pointing to Chrome. Set NODE_PATH if Playwright is installed outside the project. FV_SHOTS selects the screenshot and PDF directory, otherwise the test uses a temporary directory.
 

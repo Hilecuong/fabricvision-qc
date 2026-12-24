@@ -14,8 +14,8 @@ async function serve(run){
     res.setHeader("Content-Type",({".html":"text/html",".js":"text/javascript",".css":"text/css",".jpg":"image/jpeg",".onnx":"application/octet-stream"})[path.extname(full)]||"application/octet-stream");
     fs.createReadStream(full).pipe(res);
   });
-  await new Promise((resolve,reject)=>server.once("error",reject).listen(8711,"127.0.0.1",resolve));
-  try {await run("http://127.0.0.1:8711")} finally {server.closeAllConnections();server.close()}
+  await new Promise((resolve,reject)=>server.once("error",reject).listen(require.main===module ? Number(process.env.PORT || 8711) : 0,"127.0.0.1",resolve));
+  try {await run("http://127.0.0.1:"+server.address().port)} finally {server.closeAllConnections();server.close()}
 }
 module.exports=serve;
 if(require.main===module)serve(base=>{

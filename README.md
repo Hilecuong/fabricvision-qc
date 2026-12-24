@@ -8,6 +8,22 @@ When I inspected cables, I used production records to trace defects back to a lo
 
 The three samples use saved predictions. The browser camera runs a hole detector locally. The separate Windows app uses Python and Streamlit for inspection by lot, product and shift.
 
+## Follow a shift
+
+Choose **Send to QC records** in Shift review. Check the date, lot and shift before importing. The register keeps decisions in this browser. Export a JSON backup to preserve corrections across devices.
+
+Filter the register to one lot and date, then choose **Preview lot in SPC**. Only the two counts travel to the chart. Confirm the samples are comparable before adding a point. A handful of selected demo images cannot estimate a factory defect rate. The five L08 examples in the register are independent of the 300-piece L08 investigation.
+
+Open **Explore 5 engineering tools** on the [home page](https://hilecuong.github.io/fabricvision-qc/) for these exercises.
+
+| Question | Tool |
+| --- | --- |
+| Can I count a tracked hole once as it crosses the line? | [Camera lab](modules/computer-vision/README.md) |
+| Which decisions changed and why? | [QC history and corrections](modules/database/README.md) |
+| What evidence would justify closing an action? | [Quality investigation](modules/quality-engineering/README.md) |
+| Where does work build up on the line? | [Digital twin](modules/digital-twin/README.md) |
+| Which orders run late under each schedule? | [Gantt planner](modules/production-planning/README.md) |
+
 ## What I measured
 
 The public camera screens for holes. The separate V83 research prototype also tracks possible oil stains. I replayed eight segments from three [TSFabrics sequences by Ni et al.](https://doi.org/10.6084/m9.figshare.29573381.v1) and compared V83 with V80.

@@ -20,7 +20,7 @@ node tests/quality-engineering/ui.cjs
 node tests/quality-engineering/server.cjs
 ```
 
-Open http://127.0.0.1:8715/modules/quality-engineering/ . For integration, add a relative link to modules/quality-engineering/index.html next to Quality control in the root navigation.
+Open http://127.0.0.1:8715/modules/quality-engineering/ . Open Explore 5 engineering tools on the home page to find this case.
 
 ## Demo trong một phút
 

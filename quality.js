@@ -324,3 +324,18 @@ const due = new Date();
 due.setDate(due.getDate()+7);
 el("due").defaultValue = [due.getFullYear(),String(due.getMonth()+1).padStart(2,"0"),String(due.getDate()).padStart(2,"0")].join("-");
 refresh();
+if (location.hash === "#from-register") {
+  try {
+    history.replaceState(null,"",location.pathname);
+    const key = "fv:qc:point";
+    const [n,ng] = JSON.parse(sessionStorage.getItem(key));
+    sessionStorage.removeItem(key);
+    if (!Number.isInteger(n) || n < 1 || n > 160000 || !Number.isInteger(ng) || ng < 0 || ng > n) throw Error();
+    el("addLot").click();
+    el("size").value = el("failed").max = n;
+    el("failed").value = ng;
+    el("reading").textContent = "QC records preview · "+ng+" / "+n+" NG. Confirm comparable sampling before adding a new point. This chart assigns its own lot number.";
+  } catch {
+    el("notice").textContent = "No pending counts. Return to QC records to preview a lot.";
+  }
+}

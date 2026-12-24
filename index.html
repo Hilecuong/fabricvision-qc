@@ -160,6 +160,12 @@ footer { display: flex; justify-content: space-between; gap: 1rem; border-top: 1
 .demo-links .camera-action { padding:6px 12px; font-size:15px; white-space:normal }
 .demo-links a:first-child { background:var(--lime); color:#102d27 }
 .demo-links a:hover { text-decoration:underline }
+.modules { margin-top:14px; color:#e2f6d1 }
+.modules summary { cursor:pointer; font-weight:650; width:fit-content }
+.modules a { display:block; padding:8px 0; text-decoration:none; border-bottom:1px solid #ffffff30 }
+.modules a:hover { text-decoration:underline }
+.modules span { color:#d5e2df; font-weight:400 }
+.review-actions { display:flex; gap:8px; flex-wrap:wrap }
 .author span { display:inline-block; max-width:235px; white-space:normal }
 @media(max-width:560px) { .demo-links a { flex:1 1 135px; text-align:center } }
 </style>
@@ -189,6 +195,14 @@ footer { display: flex; justify-content: space-between; gap: 1rem; border-top: 1
             <a class="camera-action" href="quality.html">SPC, NCR &amp; CAPA</a>
             <a class="camera-action" href="improvement.html">OEE &amp; Kaizen</a>
           </div>
+          <details class="modules">
+            <summary>Explore 5 engineering tools</summary>
+            <a href="modules/computer-vision/index.html"><strong>Camera lab</strong> <span>· Track holes crossing a line</span></a>
+            <a href="modules/database/index.html"><strong>QC records</strong> <span>· Trace decisions by lot and shift</span></a>
+            <a href="modules/quality-engineering/index.html"><strong>Quality investigation</strong> <span>· Investigate a signal and print an A3</span></a>
+            <a href="modules/digital-twin/index.html"><strong>Digital twin</strong> <span>· Balance a simulated sewing line</span></a>
+            <a href="modules/production-planning/index.html"><strong>Production planning</strong> <span>· Schedule orders on a Gantt chart</span></a>
+          </details>
         </div>
         <p class="author">Le Kha Cuong<br><span>Hanoi University of Science and Technology</span></p>
       </div>
@@ -247,8 +261,12 @@ footer { display: flex; justify-content: space-between; gap: 1rem; border-top: 1
         <div class="section-head">
           <div><h2 id="shift-title">Demo shift review</h2>
             <p>Recheck a sample to change its decision. Download the log before refreshing this page.</p></div>
-          <button type="button" class="export" id="download" disabled>Download review CSV</button>
+          <div class="review-actions">
+            <button type="button" class="export" id="to-register" disabled>Send to QC records</button>
+            <button type="button" class="export" id="download" disabled>Download review CSV</button>
+          </div>
         </div>
+        <p id="transfer-error" role="status" hidden></p>
         <dl class="metrics review-metrics">
           <div><dt>Samples reviewed</dt><dd id="reviewed-count">0 / 3</dd></div>
           <div><dt>Passed QC</dt><dd id="ok-count">0</dd></div>
@@ -339,6 +357,6 @@ footer { display: flex; justify-content: space-between; gap: 1rem; border-top: 1
 <script src="samples.js"></script>
   <script src="xlsx.js"></script>
   <script src="pareto-workbook.js"></script>
-  <script src="inspection.js"></script>
+  <script src="inspection.js?v=5"></script>
 </body>
 </html>

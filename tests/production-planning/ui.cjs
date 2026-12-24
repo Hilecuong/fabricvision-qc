@@ -19,7 +19,7 @@ async function verify(){
   console.log(dir);
   const browser=await chromium.launch({executablePath:process.env.CHROME_PATH});
   try{
-    const url="http://127.0.0.1:8713/modules/production-planning/";
+    const url="http://127.0.0.1:"+server.address().port+"/modules/production-planning/";
     const errors=[];
     for(const zone of ["Asia/Ho_Chi_Minh","America/New_York"]){
       const page=await browser.newPage({timezoneId:zone});
@@ -81,4 +81,4 @@ async function verify(){
     console.log("PASS scheduling, time zones, CRUD, validation, Gantt, OT, undo, export, responsive");
   }finally{await browser.close()}
 }
-server.listen(8713,"127.0.0.1",()=>verify().catch(e=>{console.error(e);process.exitCode=1}).finally(()=>server.close()));
+server.listen(0,"127.0.0.1",()=>verify().catch(e=>{console.error(e);process.exitCode=1}).finally(()=>server.close()));

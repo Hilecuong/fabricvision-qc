@@ -9,7 +9,7 @@ node tests/computer-vision/server.cjs
 
 Use Ctrl+C to stop the loopback server. No packages are needed for this command. Opening index.html directly only supports the scripted replay. Live and file modes need HTTPS or localhost, a modern browser with workers and OffscreenCanvas, and network access for ONNX Runtime Web 1.20.1 from jsDelivr. The model comes from ../../fabricvision.onnx. Video pixels stay local. No camera opens until requested. No audio is requested or played. Closing the tab, switching sources or hiding the tab stops inspection.
 
-Integration after approval: link to `modules/computer-vision/index.html` alongside the existing camera link. Keep the original live.html, model and [notices](../../webcam-notices.txt) intact. Test the deployed origin separately. The worker uses up to four WASM threads with cross-origin isolation and one otherwise. A static deployment without COOP/COEP must be assessed in single-thread mode.
+The live camera page links to the lab. The original detector and [notices](../../webcam-notices.txt) remain in place. The worker uses up to four WASM threads with cross-origin isolation and one otherwise. A static deployment without COOP/COEP must be assessed in single-thread mode.
 
 ## What is counted
 

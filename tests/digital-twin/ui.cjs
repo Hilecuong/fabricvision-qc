@@ -23,7 +23,7 @@ async function run(){
     page.setDefaultTimeout(4500);
     page.on("pageerror",e=>errors.push(e.message));
     page.on("response",r=>{if(r.status()>=400)errors.push(r.url())});
-    await page.goto("http://127.0.0.1:8712/modules/digital-twin/");
+    await page.goto("http://127.0.0.1:"+server.address().port+"/modules/digital-twin/");
     const click=id=>page.click("#"+id);
     const text=id=>page.innerText("#"+id);
     assert.equal(await page.getAttribute("nav a","href"),"../../index.html");
@@ -79,4 +79,4 @@ async function run(){
     console.log("PASS scenarios, clock, undo, validation, exports, reset, 5 viewports");
   }finally{await browser.close()}
 }
-server.listen(8712,"127.0.0.1",()=>run().catch(e=>{console.error(e);process.exitCode=1}).finally(()=>server.close()));
+server.listen(0,"127.0.0.1",()=>run().catch(e=>{console.error(e);process.exitCode=1}).finally(()=>server.close()));
