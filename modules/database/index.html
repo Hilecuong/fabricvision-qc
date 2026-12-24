@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QC records · FabricVision</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header><div class="wrap">
+<nav><a href="../../index.html">← Back to FabricVision</a><b>Fabric<span>Vision</span></b></nav>
+<small>QUALITY CONTROL &nbsp; / &nbsp; TRACEABILITY</small>
+<h1>QC records</h1>
+<p>Find a lot, check the inspector’s decision and trace every correction.</p>
+</div></header>
+<main class="wrap">
+<p id="storage" role="status">Opening local records…</p>
+<div id="workspace" hidden>
+<div class="tools">
+<button class="primary" id="new">+ New review</button>
+<button id="import">Import Excel / CSV</button><input id="file" type="file" accept=".xlsx,.csv" hidden>
+<button id="demo">Load demo lots</button>
+<button id="template">Excel template</button>
+</div>
+<p id="notice" role="status"></p>
+<section>
+<div class="row"><h2>Trace a lot</h2><button id="reset">Clear filters</button></div>
+<div id="filters" class="grid">
+<label>Lot code<input id="lot" list="lots" placeholder="Exact lot, e.g. L08"></label><datalist id="lots"></datalist>
+<label>Sample or product<input id="sample" placeholder="Search by ID"></label>
+<label>Inspection date<input type="date" id="date"></label>
+<label>Shift<select id="shift"></select></label>
+<label>QC decision<select id="qc"><option value="">All decisions</option><option>OK</option><option>NG</option></select></label>
+</div>
+<div id="chips" class="tools"></div>
+<div id="metrics" aria-live="polite"></div>
+</section>
+<div class="layout">
+<section>
+<div class="row"><h2>Inspection register</h2><span id="total"></span></div>
+<p>Choose a sample to view the audit trail. Model flags and QC decisions are separate.</p>
+<div id="register"></div>
+<div class="row" id="pager" hidden><button id="prev">Previous</button><span id="page"></span><button id="next">Next</button></div>
+<div class="tools"><button id="csv">Export CSV</button><button id="excel">Export Excel</button></div>
+<p>Exports use the current filters across all pages. Excel includes the change history.</p>
+</section>
+<aside>
+<section id="detail" tabindex="-1"></section>
+<section><h2>Defect Pareto</h2><p>One defect per current NG decision in the filtered records.</p><div id="pareto"></div></section>
+</aside>
+</div>
+<section>
+<h2>Backup &amp; recovery</h2>
+<p>Back up all records and their history before switching browsers or clearing site data. Restoring a JSON backup replaces this register after confirmation. Keep personal information out of the demo.</p>
+<div class="tools"><button id="backup">Back up all (JSON)</button><button id="restore">Restore backup</button><input id="json" type="file" accept=".json" hidden><button id="clear" class="danger">Clear register</button></div>
+<details><summary>Import guide and limits</summary>
+<p>Use the first worksheet of an .xlsx file or a UTF-8 comma-separated CSV. The home page’s Download review CSV works here. Add missing lot, date and shift at preview. Keep codes in text cells to preserve leading zeros. Use YYYY-MM-DD dates and thresholds between 0 and 1. Paste values only.</p>
+<p>One record per inspection date, lot, shift and sample. Matching rows are skipped. Conflicting rows must be corrected before import. Each file can contain up to 5,000 reviews and 4 MiB. The register holds 5,000 reviews. CSV and Excel import current decisions only. Use JSON for complete history.</p>
+<p>NG rate = current NG decisions divided by reviews. “Flagged but OK” is a disagreement with the inspector, not a verified model error. Demo records are simulated and included in totals when visible.</p>
+</details>
+</section>
+</div>
+</main>
+<dialog id="editor" aria-labelledby="title"><form id="form">
+<h2 id="title"></h2><div id="body"></div>
+<p id="error" role="alert"></p><div class="tools"><button class="primary" id="save">Save</button><button id="cancel" type="button">Cancel</button></div>
+</form></dialog>
+<script src="../../xlsx.js"></script><script src="records.js"></script><script src="excel.js"></script>
+<script src="storage.js"></script><script src="app.js"></script>
+</body></html>

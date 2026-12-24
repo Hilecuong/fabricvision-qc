@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Camera Lab · FabricVision</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header><div class="wrap">
+<nav><a href="../../index.html">← Back to FabricVision</a><b>Fabric<span>Vision</span></b></nav>
+<small>CAMERA LAB &nbsp; / &nbsp; HOLE TRACKING</small>
+<h1>Count crossings on moving fabric</h1>
+<p>Follow each suspected hole across the line. Repeated boxes on the same track count once.</p>
+</div></header>
+<main class="wrap">
+<div class="tools" id="sources">
+<button id="demo">Sample replay</button>
+<button id="camera">Start camera</button>
+<button id="browse">Open local video</button><input type="file" accept="video/*" hidden id="file">
+<button id="stop">Stop</button>
+</div>
+<div class="layout">
+<section>
+<div class="row"><h2 id="mode">Sample replay</h2><b id="elapsed"></b></div>
+<div id="preview">
+<video id="video" playsinline muted></video>
+<canvas id="overlay" width="960" height="540" aria-label="Tracking overlay with a vertical counting line"></canvas>
+</div>
+<p id="status" role="status"></p>
+<div class="tools">
+<button id="play" class="primary">Play</button><button id="step">Next frame</button>
+<button id="reset">Reset</button>
+<label>Direction <select id="direction"><option value="1">Left → right</option><option value="-1">Right → left</option></select></label>
+</div>
+<div id="options" hidden>
+<label>Confidence <input type="range" min=".05" max=".95" value=".08" step=".01" id="cut"> <output id="threshold">0.08</output></label>
+<label><input type="checkbox" id="zoom"> Center 2×</label>
+<p>Changing the direction, confidence or crop starts a new count.</p>
+</div>
+</section>
+<aside>
+<section>
+<h2>Inspection count</h2>
+<div class="count"><strong id="count">0</strong> crossings</div>
+<div class="row"><span>Boxes across frames</span><b id="boxes">0</b></div>
+<div class="row"><span>Confirmed in view</span><b id="active">0</b></div>
+<p>Three sightings confirm a track. The center must clear the shaded band in the selected direction.</p>
+</section>
+<section>
+<h2>Latest crossings</h2>
+<p id="empty">No crossings yet.</p>
+<table id="events" hidden><thead><tr><th>Track</th><th>Time</th><th>Score</th></tr></thead><tbody></tbody></table>
+<p>Last 10 events. A crossing is a review prompt, not a rejected garment.</p>
+</section>
+</aside>
+</div>
+<section id="performance">
+<h2>Playback and inference</h2>
+<div class="stats">
+<div>Video FPS<b id="fps">—</b></div><div>AI updates / s<b id="rate">—</b></div>
+<div>P50 delay<b id="median">—</b></div><div>P95 delay<b id="tail">—</b></div><div>Samples<b id="n">0</b></div>
+</div>
+<p id="target"></p>
+<p>Delay runs from frame capture to drawing the result, excluding model load and camera hardware latency. It uses the latest 120 updates.</p>
+</section>
+<section>
+<h2>How to try it</h2>
+<p>Play the simulated pass to see two crossings, one brief false box and a short detection gap. Dashed boxes are unconfirmed. The sample uses scripted boxes and does not measure model accuracy.</p>
+<p>For live inspection, open this page on HTTPS or localhost. Fill the frame with evenly lit fabric, hold the camera still and move slowly across the center. Set the direction first. Frames and files stay in this browser. The runtime loads from jsDelivr.</p>
+<p>Tracks expire after 0.9 seconds without a match. Fast motion, long gaps or overlapping holes can change counts. Check suspected defects manually. <a href="../../webcam-notices.txt">Model and runtime credits</a></p>
+</section>
+</main>
+<script src="tracking.js"></script><script src="app.js"></script>
+</body></html>

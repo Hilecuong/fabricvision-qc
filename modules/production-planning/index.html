@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Production planning · FabricVision</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header><div class="wrap">
+<nav><a href="../../index.html">← Back to FabricVision</a><b>Fabric<span>Vision</span></b></nav>
+<div class="row"><h1>Production planning</h1><small>SIMULATED ORDERS</small></div>
+<p>Can two sewing lines meet the deadlines? Try due date first, then see what overtime buys.</p>
+</div></header>
+<main class="wrap">
+<div class="tools">
+<div id="rules" role="group" aria-label="Sequencing rule"></div>
+<button id="ot" aria-pressed="false">Allow overtime</button>
+<button id="settings">Shift &amp; lines</button>
+<button id="undo">Undo</button><button id="reset">Reset</button>
+</div>
+<div class="metrics" id="metrics" aria-live="polite"></div>
+<section>
+<div class="row"><h2>Line schedule</h2>
+<div class="tools"><button id="prev" aria-label="Previous day">←</button><select aria-label="Schedule day" id="day"></select><button id="next" aria-label="Next day">→</button></div>
+</div>
+<p id="shift"></p>
+<p class="hint">Swipe the timeline to see later hours →</p>
+<div class="scroll" tabindex="0" aria-label="Gantt chart. Scroll horizontally on small screens."><div id="gantt"></div></div>
+<p id="daily"></p>
+<div class="key"><span class="tee">Tee</span><span class="polo">Polo</span><span class="setup">Changeover</span><span class="break">Break</span><span class="extra">Overtime</span><span class="deadline">Selected deadline</span></div>
+<div id="detail"></div>
+<p id="impact"></p>
+</section>
+<section>
+<div class="row"><h2>Orders</h2><button id="add" class="primary">+ Add order</button></div>
+<p>Select an order to trace its timing. D1 means the first working day.</p>
+<div id="orders"></div>
+</section>
+<section>
+<h2>Compare sequencing rules</h2><p id="compareNote"></p>
+<div id="comparison"></div>
+<details><summary>How the schedule works</summary>
+<p>Input order follows the order list. Due date first sorts by deadline, release and ID. Group by style takes the earliest due match for a current line style first. Each rule assigns the earliest feasible finish, then lower OT cost, shorter setup and line A in that order. A reserved order may leave idle time. These rules do not guarantee the best schedule.</p>
+<p>Good pieces ÷ first-pass yield (FPY) gives the planned gross pieces. Round up, then round sewing time up to whole minutes. No scrap recovery or random variation is modeled. A line keeps its style overnight. Setup starts only after material release. Orders can span breaks and days but cannot switch lines.</p>
+<p>Days repeat the same shift, including weekends. No night shift or shipping time. Overtime uses the available extension immediately after the shift, even for nonurgent work. Cost covers only occupied extra minutes × crew × hourly pay ÷ 60, rounded per order. Confirm staffing and approval before use.</p>
+<p>Late minutes count calendar time past each deadline, including nights. Unscheduled orders count against delivery performance but have no finish or late minutes. The planning horizon is 30 days. Settings stay in this tab until reload.</p>
+</details>
+<div class="tools"><button id="csv">Download CSV</button><button id="excel">Excel workbook</button><button id="print">Print / PDF</button></div>
+</section>
+<footer>FabricVision · Planning exercise using simulated data. Validate rates, yield and staffing on the line.</footer>
+</main>
+<dialog aria-labelledby="dialogTitle" id="editor"><form id="form">
+<h2 id="dialogTitle"></h2><div id="inputs"></div>
+<p role="alert" id="error"></p><div class="tools"><button class="primary">Save changes</button><button id="cancel" type="button">Cancel</button></div>
+</form></dialog>
+<script src="../../xlsx.js"></script><script src="schedule.js"></script><script src="app.js"></script>
+</body></html>
