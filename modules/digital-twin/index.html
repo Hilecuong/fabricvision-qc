@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FabricVision – Sewing Line Digital Twin</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header><div class="wrap">
+<nav><a href="../../index.html">← Back to FabricVision</a><b>Fabric<span>Vision</span></b></nav>
+<small>INDUSTRIAL ENGINEERING &nbsp; / &nbsp; SIMULATION</small>
+<h1>Sewing Line Digital Twin</h1>
+<p>Where does work pile up? Run a shift, then compare the same order with a different task assignment.</p>
+</div></header>
+<main class="wrap">
+<div class="toolbar">
+<label>Scenario <select id="scenario"></select></label>
+<button id="edit">Edit assumptions</button>
+<a href="#balance">Compare lines ↓</a>
+</div>
+<form hidden id="settings" class="panel">
+<h2>Shift assumptions</h2><div id="fields" class="grid"></div>
+<h3>Standard seconds per piece</h3><div id="cycles" class="grid"></div>
+<div id="checks" class="toolbar"></div>
+<p>B normally operates Collar. If B is absent, F can take Shoulder and A can cover Collar at 80% pace. F cannot prepare collars.</p>
+<p role="alert" id="error"></p>
+<button class="primary">Restart with settings</button> <button type="button" id="cancel">Cancel</button>
+</form>
+<section class="panel">
+<div class="row"><h2 id="title">Original line</h2><strong id="clock"></strong></div>
+<div class="toolbar" id="controls">
+<button class="primary" id="play">Start simulation</button><button id="step">Next event</button>
+<button id="finish">Run full shift</button><button id="reset">Reset</button>
+<label>Speed <select id="speed"><option>1</option><option>5</option><option>10</option><option>50</option><option selected>100</option></select> ×</label>
+</div>
+<div id="kpis" class="grid"></div>
+<div class="row caption"><span id="input"></span><span id="goods"></span></div>
+<div id="line"></div>
+<div id="legend"></div>
+<p id="note"></p>
+</section>
+<section id="balance" class="panel">
+<small>METHOD STUDY</small>
+<div class="row"><h2>Can we move preparation?</h2><button id="optimize">Optimize line balance</button></div>
+<p id="reason" aria-live="polite"></p>
+<div id="delta" class="grid"></div>
+<div id="suggestion" hidden>
+<div class="toolbar"><button id="apply" class="primary">Apply recommendation</button><button id="undo">Undo</button></div>
+<p>Check operator skill, jig access, handling and comfort on the floor before a trial. Both simulations start empty and share the same disruption schedule.</p>
+</div>
+<div class="split"><div><h3>Yamazumi · seconds per piece</h3><div id="bars"></div>
+<p>Orange exceeds takt. Stripes show transferred work. ◆ marks the limiting cycle. Dashed line shows takt when demand is positive.</p></div>
+<div><h3>Same elapsed time · original vs proposed</h3><div id="compare"></div></div></div>
+</section>
+<section class="panel"><h2>Shift performance</h2>
+<p><b class="green">━ Original</b> &nbsp; <b class="rust">┄ Proposed</b> &nbsp; · Net minutes along the bottom</p>
+<div class="split"><div><h3>Output · pieces</h3><div id="outputChart"></div></div><div><h3>WIP · pieces</h3><div id="wipChart"></div></div></div>
+<h3>Station utilization · selected line</h3><div id="util"></div>
+<details><summary>Engineering assumptions and definitions</summary>
+<p id="assumptions"></p>
+<p>One operator per staffed station. Processing follows FIFO with blocking after service. Material enters only when Shoulder is free. Transfers are instantaneous. All times use the net shift clock with breaks removed. Collar downtime is centered in that shift. No scrap or rework.</p>
+<p>SMV is the sum of assumed standard seconds divided by 60. Takt is net seconds divided by demand. Balance efficiency compares effective work with five limiting cycles on a staffed line. Utilization includes machine stops in scheduled time.</p>
+<p>Lead and waiting times use completed pieces only. Waiting includes blocked time after sewing. Average WIP includes unfinished pieces. Little’s law is a steady-state check, so start-up and unfinished inventory can cause a gap. A dash means the metric is undefined.</p>
+</details>
+</section>
+<section class="panel"><h2>Export this comparison</h2>
+<p id="disclaimer">Simulated production scenario. Results require validation on an actual production line.</p>
+<div class="toolbar"><button id="summary">Shift CSV</button><button id="stations">Stations CSV</button><button id="report">Before / after CSV</button><button id="excel">Excel workbook</button><button id="print">Print / PDF</button></div>
+</section>
+</main>
+<script src="../../xlsx.js"></script><script src="simulation.js"></script><script src="report.js"></script><script src="app.js"></script>
+</body></html>
