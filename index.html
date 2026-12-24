@@ -155,64 +155,51 @@ footer { display: flex; justify-content: space-between; gap: 1rem; border-top: 1
 .camera-action{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;border-radius:6px;background:#164e3e;color:white;font-weight:700;text-decoration:none;white-space:nowrap}.camera-action:hover,.camera-action:focus-visible{background:#10372c;text-decoration:underline}</style>
   
   
-<style>
-.demo-links { display:flex; flex-wrap:wrap; gap:8px; margin-top:18px }
-.demo-links .camera-action { padding:6px 12px; font-size:15px; white-space:normal }
-.demo-links a:first-child { background:var(--lime); color:#102d27 }
-.demo-links a:hover { text-decoration:underline }
-.modules { margin-top:14px; color:#e2f6d1 }
-.modules summary { cursor:pointer; font-weight:650; width:fit-content }
-.modules a { display:block; padding:8px 0; text-decoration:none; border-bottom:1px solid #ffffff30 }
-.modules a:hover { text-decoration:underline }
-.modules span { color:#d5e2df; font-weight:400 }
-.review-actions { display:flex; gap:8px; flex-wrap:wrap }
-.author span { display:inline-block; max-width:235px; white-space:normal }
-@media(max-width:560px) { .demo-links a { flex:1 1 135px; text-align:center } }
-</style>
+<link rel="stylesheet" href="portfolio.css?v=6">
 </head>
-<body>
+<body id="top">
   <header class="mast">
-    <nav class="wrap" aria-label="Main navigation"><a href="live.html">Live camera</a>
-      <a class="brand" href="#">Fabric<span>Vision</span></a>
+    <nav class="wrap" aria-label="Main navigation">
+      <a class="brand" href="#top"><svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.7" aria-hidden="true"><path d="M2 13 13 2M2 21 21 2M6 25 25 6M14 25 25 14M3 6 22 25M10 3 25 18M3 14 14 25"/></svg>Fabric<span>Vision</span></a>
       <div class="nav-links">
         <a class="nav-link" href="#inspection">Inspection</a>
         <a class="nav-link" href="#shift">Shift review</a>
+        <a class="nav-link" href="#tools">IE tools</a>
         <a class="nav-link" href="#results">Model results</a>
         <a class="nav-link" href="#video-study">Video study</a>
       </div>
+      <a class="live-link" href="live.html"><svg width="19" height="18" viewBox="0 0 20 18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="1" y="4" width="12" height="10" rx="2"/><path d="M13 7 19 4V14L13 11Z"/></svg>Live camera</a>
     </nav>
   </header>
   <main>
     <section class="hero">
       <div class="wrap intro">
         <div>
-          <p class="eyebrow">Industrial Engineering Portfolio</p>
+          <p class="eyebrow">Industrial engineering portfolio</p>
           <h1>Fabric inspection</h1>
-          <p class="subhead">Review a flagged sample, then try planning a shift on a simulated sewing line.</p>
-          <div class="demo-links">
-            <a class="camera-action" href="production.html">Production dashboard</a>
-            <a class="camera-action" href="production.html#layout">Layout &amp; VSM</a>
-            <a class="camera-action" href="quality.html">SPC, NCR &amp; CAPA</a>
-            <a class="camera-action" href="improvement.html">OEE &amp; Kaizen</a>
+          <p class="subhead">Can you spot a false alarm? Check two AI predictions, decide which fabric passes and see your shift report.</p>
+          <div class="start-row">
+            <button id="start-tour">Start 60-second demo <span aria-hidden="true">→</span></button>
+            <a href="#inspection" id="free-mode">Inspect on your own</a>
           </div>
-          <details class="modules">
-            <summary>Explore 5 engineering tools</summary>
-            <a href="modules/computer-vision/index.html"><strong>Camera lab</strong> <span>· Track holes crossing a line</span></a>
-            <a href="modules/database/index.html"><strong>QC records</strong> <span>· Trace decisions by lot and shift</span></a>
-            <a href="modules/quality-engineering/index.html"><strong>Quality investigation</strong> <span>· Investigate a signal and print an A3</span></a>
-            <a href="modules/digital-twin/index.html"><strong>Digital twin</strong> <span>· Balance a simulated sewing line</span></a>
-            <a href="modules/production-planning/index.html"><strong>Production planning</strong> <span>· Schedule orders on a Gantt chart</span></a>
-          </details>
+          <p class="author">Le Kha Cuong <span>Hanoi University of Science and Technology</span></p>
         </div>
-        <p class="author">Le Kha Cuong<br><span>Hanoi University of Science and Technology</span></p>
+        <figure class="swatch" aria-label="Sample A detail with a saved YOLO prediction">
+          <div class="crop"><div class="texture"><div id="preview-box"></div></div></div>
+          <figcaption><strong>Sample A</strong><span>Woven fabric &nbsp; / &nbsp; YOLOv8n</span></figcaption>
+        </figure>
       </div>
     </section>
     <div class="wrap content">
       <section id="inspection" aria-labelledby="demo-title">
         <div class="section-head">
           <div><h2 id="demo-title">Inspect a fabric sample</h2>
-          <p>Pick a sample, change the threshold, then record OK or NG. Your shift review updates below.</p></div>
-          <a class="camera-action" href="live.html">Open live camera &#8594;</a>
+          <p>Use the saved predictions below. No camera or sign-in needed.</p></div>
+          <a class="camera-action" href="live.html">Open live camera &#8599;</a>
+        </div>
+        <div id="tour" hidden>
+          <div><strong id="step"></strong><p id="instruction" role="status"></p></div>
+          <button id="exit-tour">Exit guide</button>
         </div>
         <div class="inspector">
           <div class="viewer">
@@ -251,6 +238,7 @@ footer { display: flex; justify-content: space-between; gap: 1rem; border-top: 1
                 <button id="ng" type="button" aria-pressed="false">NG · Fail</button>
               </div>
               <p id="review" role="status"></p>
+              <button id="next-tour" hidden></button>
               <details id="reference"><summary>Reveal dataset label</summary><p id="truth"></p></details>
             </div>
           </aside>
@@ -266,6 +254,7 @@ footer { display: flex; justify-content: space-between; gap: 1rem; border-top: 1
             <button type="button" class="export" id="download" disabled>Download review CSV</button>
           </div>
         </div>
+        <div id="takeaway" hidden><strong>03 / 03 &nbsp; Demo complete</strong><p id="outcome"></p><a href="#tools">Explore factory tools ↓</a> &nbsp; <a href="#inspection">Review another sample ↑</a></div>
         <p id="transfer-error" role="status" hidden></p>
         <dl class="metrics review-metrics">
           <div><dt>Samples reviewed</dt><dd id="reviewed-count">0 / 3</dd></div>
@@ -303,6 +292,24 @@ footer { display: flex; justify-content: space-between; gap: 1rem; border-top: 1
             </div>
           </div>
         </div>
+      </section>
+      <section id="tools" aria-label="Engineering tools">
+        <h2>Factory tools</h2>
+        <p>Plan a shift, compare layouts or investigate a quality issue using simulated data.</p>
+          <div class="demo-links">
+            <a class="camera-action" href="production.html">Production dashboard</a>
+            <a class="camera-action" href="production.html#layout">Layout &amp; VSM</a>
+            <a class="camera-action" href="quality.html">SPC, NCR &amp; CAPA</a>
+            <a class="camera-action" href="improvement.html">OEE &amp; Kaizen</a>
+          </div>
+          <details class="modules">
+            <summary>Explore 5 engineering tools</summary>
+            <a href="modules/computer-vision/index.html"><strong>Camera lab</strong> <span>· Track holes crossing a line</span></a>
+            <a href="modules/database/index.html"><strong>QC records</strong> <span>· Trace decisions by lot and shift</span></a>
+            <a href="modules/quality-engineering/index.html"><strong>Quality investigation</strong> <span>· Investigate a signal and print an A3</span></a>
+            <a href="modules/digital-twin/index.html"><strong>Digital twin</strong> <span>· Balance a simulated sewing line</span></a>
+            <a href="modules/production-planning/index.html"><strong>Production planning</strong> <span>· Schedule orders on a Gantt chart</span></a>
+          </details>
       </section>
       <section id="results" class="results" aria-labelledby="hole-validation-title"><h2 id="hole-validation-title">Demo model · Hole screening</h2>
         <p>Held-out FabriD subset, 237 images. Confidence 0.08, up to three hole boxes per image.</p>
@@ -353,10 +360,12 @@ footer { display: flex; justify-content: space-between; gap: 1rem; border-top: 1
       </section>
     </div>
   </main>
+  <a href="#top" class="back-top">↑ Back to top</a>
   <footer class="wrap"><span>FabricVision · Independent portfolio project</span><span>Images: Sabbir Ahmed et al., <a href="https://data.mendeley.com/datasets/vncdwps24r/5">FabriD v5</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></span></footer>
 <script src="samples.js"></script>
   <script src="xlsx.js"></script>
   <script src="pareto-workbook.js"></script>
-  <script src="inspection.js?v=5"></script>
+  <script src="inspection.js?v=6"></script>
+  <script src="guide.js?v=6"></script>
 </body>
 </html>

@@ -4,7 +4,9 @@
 
 When I inspected cables, I used production records to trace defects back to a lot. I built FabricVision to explore how an inspector could review a flagged piece of fabric and follow up on recurring problems.
 
-**Start with Sample C.** At a confidence threshold of 0.08 the model flags a spot on clean fabric. Select **OK** and check the shift log. The inspector’s decision and the model flag are stored separately. Try Sample A next and record a hole as **NG** to see the Pareto chart.
+**Start 60-second demo** takes you through two saved predictions at a threshold of 0.25. On Sample A, choose **Hole** and **NG · Fail**. Move to Sample C and choose **OK · Pass** to override a false alarm. Select **See shift report** to compare both decisions with the model flags.
+
+Prefer to explore? **Inspect on your own** opens the same controls without the guide. Change the confidence threshold, check a third sample or try the live camera. The standard starting threshold is 0.08.
 
 The three samples use saved predictions. The browser camera runs a hole detector locally. The separate Windows app uses Python and Streamlit for inspection by lot, product and shift.
 
@@ -14,7 +16,7 @@ Choose **Send to QC records** in Shift review. Check the date, lot and shift bef
 
 Filter the register to one lot and date, then choose **Preview lot in SPC**. Only the two counts travel to the chart. Confirm the samples are comparable before adding a point. A handful of selected demo images cannot estimate a factory defect rate. The five L08 examples in the register are independent of the 300-piece L08 investigation.
 
-Open **Explore 5 engineering tools** on the [home page](https://hilecuong.github.io/fabricvision-qc/) for these exercises.
+Choose **IE tools** on the [home page](https://hilecuong.github.io/fabricvision-qc/) and expand **Explore 5 engineering tools** for these exercises.
 
 | Question | Tool |
 | --- | --- |

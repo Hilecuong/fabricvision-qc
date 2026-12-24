@@ -91,6 +91,7 @@ function saveReview(decision) {
   });
   renderInspection();
   renderShift();
+  document.dispatchEvent(new Event("review-saved"));
 }
 
 function comparison(review) {
