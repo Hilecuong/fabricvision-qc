@@ -17,6 +17,7 @@
     el("inspection").classList.remove("guided");
   }
   function open(index) {
+    if (index === 0) new Image().src = examples[1].image;
     step = index;
     el("tour").hidden = false;
     el("inspection").classList.add("guided");

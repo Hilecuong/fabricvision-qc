@@ -187,10 +187,45 @@ function showPareto(rows,total) {
   draw("line",{x1:x0,x2:x1,y1:bottom-height*.8,y2:bottom-height*.8,stroke:"#67736c","stroke-dasharray":"5 4"});
   draw("polyline",{points:points.map(p=>p.slice(0,2).join(",")).join(" "),fill:"none",stroke:"#d87120","stroke-width":3});
   for(const [x,y,p] of points){draw("circle",{cx:x,cy:y,r:4,fill:"#d87120"});text(x,y-7,p+"%","middle","#8c4510");}
-  el("pareto-excel").onclick=()=>{
-    const url=URL.createObjectURL(workbookBytes(rows)),a=document.createElement("a");
-    a.href=url;a.download="FabricVision-QC-Pareto.xlsx";a.click();setTimeout(()=>URL.revokeObjectURL(url),3000);
-  };
+  el("pareto-excel").onclick = () => downloadPareto(rows);
+}
+
+// Keep the workbook templates off the initial inspection path. Retry only failed scripts.
+const exportsLoaded = new Map();
+function loadExportScript(src) {
+  if (!exportsLoaded.has(src)) {
+    exportsLoaded.set(src, new Promise((resolve, reject) => {
+      const script = document.createElement("script");
+      script.src = src;
+      script.onload = resolve;
+      script.onerror = () => {
+        exportsLoaded.delete(src);
+        script.remove();
+        reject(new Error("Export unavailable"));
+      };
+      document.head.append(script);
+    }));
+  }
+  return exportsLoaded.get(src);
+}
+async function downloadPareto(rows) {
+  const button = el("pareto-excel");
+  button.disabled = true;
+  button.textContent = "Preparing Excel…";
+  try {
+    await Promise.all(["xlsx.js","pareto-workbook.js"].map(loadExportScript));
+    const url = URL.createObjectURL(workbookBytes(rows));
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "FabricVision-QC-Pareto.xlsx";
+    a.click();
+    setTimeout(()=>URL.revokeObjectURL(url),3000);
+    button.textContent = "Download Pareto Excel (.xlsx)";
+  } catch {
+    button.textContent = "Excel unavailable · Retry";
+  } finally {
+    button.disabled = false;
+  }
 }
 
 function renderPareto(defects, failed) {
@@ -289,7 +324,12 @@ for (const item of data.samples) {
   button.className = "sample";
   button.type = "button";
   const thumbnail = document.createElement("img");
-  thumbnail.src = item.image;
+  thumbnail.src = item.thumbnail || item.image;
+  if (item.thumbnail) {
+    const prepare = () => {new Image().src = item.image};
+    button.addEventListener("pointerenter",prepare,{once:true});
+    button.addEventListener("focus",prepare,{once:true});
+  }
   thumbnail.alt = "";
   const caption = document.createElement("span");
   caption.className = "sample-caption";
