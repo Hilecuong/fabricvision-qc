@@ -1,8 +1,10 @@
-# FabricVision
+# FabricVision – AI-Assisted Quality Inspection & Production Optimization
 
 [Open the demo](https://hilecuong.github.io/fabricvision-qc/) · [Camera](https://hilecuong.github.io/fabricvision-qc/live.html) · [Video benchmark](video-benchmark.csv)
 
-When I inspected cables, I used production records to trace defects back to a lot. I built FabricVision to explore how an inspector could review a flagged piece of fabric and follow up on recurring problems.
+When I inspected cables, I used production records to trace defects back to a lot. I built FabricVision to explore how inspectors can check AI predictions and how production teams can reduce waiting time on a sewing line.
+
+Try the [layout case study](https://hilecuong.github.io/fabricvision-qc/production.html#layout). In the simulation, a U-shaped line reduces travel from 54 to 18 meters per bundle. Combining that layout with 25% less queued work in process cuts lead time from 70.98 to 53.66 minutes per piece compared with the original line.
 
 **Start 60-second demo** takes you through two saved predictions at a threshold of 0.25. On Sample A, choose **Hole** and **NG · Fail**. Move to Sample C and choose **OK · Pass** to override a false alarm. Select **See shift report** to compare both decisions with the model flags.
 
