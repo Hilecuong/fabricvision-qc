@@ -1,0 +1,263 @@
+"use strict";
+const $=id=>document.getElementById(id);
+const {example,stages,totals,waiting,late,order,size,step,allowed}=Bundles;
+const key="fv.bundle.demo.1";
+let state=example(), stored=null, selected="B003", review=null;
+const current=()=>state.rows.find(b=>b.id===selected);
+const clock=t=>[Math.floor(t/60),t%60].map(v=>String(v).padStart(2,"0")).join(":");
+const format=x=>x==null?"—":Number(x.toFixed(1)).toString();
+function warning(){
+  $("storage").textContent="Storage unavailable. Changes stay in this tab until reload.";
+}
+try {
+  stored=localStorage.getItem(key);
+  if(stored) state=JSON.parse(stored);
+} catch {warning()}
+function save(){
+  try {
+    if(stored!==localStorage.getItem(key)){location.reload();return}
+    const next=JSON.stringify(state);
+    localStorage.setItem(key,next);
+    stored=next;
+  } catch {warning()}
+  render();
+}
+window.addEventListener("storage",e=>{if(e.key===key) location.reload()});
+window.addEventListener("pageshow",e=>{if(e.persisted)location.reload()});
+function element(tag,text,style){
+  const node=document.createElement(tag);
+  node.textContent=text;
+  if(style)node.className=style;
+  return node;
+}
+function badge(b){
+  const delay=late(b,state.time);
+  return element("span",delay?"Delayed":b.status,"tag "+(b.ncr?"red":delay?"amber":""));
+}
+function openCard(id,focus=true){
+  selected=id;
+  history.replaceState(null,"","#"+id);
+  render();
+  if(focus) $("card").focus({preventScroll:true});
+  if(focus)$("card").scrollIntoView({block:"nearest"});
+}
+function register(){
+  const rows=$("rows"), filter=$("filter").value;
+  rows.replaceChildren();
+  for(const b of state.rows){
+    if(filter!=="All bundles"&&!(filter==="Delayed"?late(b,state.time):filter==="Quality hold"?b.ncr:b.status===filter))continue;
+    const tr=rows.insertRow();
+    if(selected===b.id)tr.className="active";
+    tr.insertCell().append(element("button",b.id));
+    tr.insertCell().textContent=stages[b.stage];
+    tr.insertCell().textContent=b.status==="Waiting"?waiting(b,state.time)+" min":"—";
+    tr.insertCell().append(badge(b));
+    tr.onclick=()=>openCard(b.id);
+  }
+  if(!rows.children.length){
+    const cell=rows.insertRow().insertCell();
+    cell.colSpan=4;cell.textContent="No matching bundles. Try All bundles.";
+  }
+}
+function qrText(id){
+  const url=new URL("./",location.href);
+  url.hash=id;
+  return url.href;
+}
+function label(id){
+  const code=qrcode(0,"M");
+  code.addData(qrText(id));
+  code.make();
+  return code.createSvgTag(4,16);
+}
+function controls(b){
+  const panel=$("action");
+  const title=b.ncr?b.ncr+" · "+b.status:stages[b.stage]+" · "+b.status;
+  panel.replaceChildren(element("b",title));
+  if(b.ncr)panel.append(element("p","Transfer locked until QC passes reinspection."));
+  if(b.status==="Completed"){panel.append(element("p","Packed and complete."));return}
+  const actions=allowed(b);
+  const buttons=element("div","");
+  const options=element("select","");
+  if(actions.includes("Hold")||b.ncr){
+    const repairs=actions.includes("Rework");
+    options.setAttribute("aria-label",repairs?"Corrective action":"Defect");
+    for(const item of repairs?["Replaced affected pieces","Repaired affected pieces"]:["Hole","Stain","Other"])
+      options.add(new Option(item,item));
+    if(b.ncr&&!repairs) options.value=b.events.find(e=>e.ncr===b.ncr).note.split(" · ")[0];
+    panel.append(options);
+  }
+  const labels={Pass:"OK · Pass",Hold:"NG · Hold",Rework:"Record rework",Release:"Recheck OK · Release","Fail again":"Still NG",Receive:"Confirm receipt",Send:"Send to "+stages[b.stage+1],Finish:b.stage===5?"Complete packing":"Finish "+stages[b.stage]};
+  function commit(action,note){
+    if(b!==current()||state.time>=1439)return;
+    step(b,state.time+1,action,note);
+    state.time++;
+    if(b.id==="B003")review=null;
+    save();
+  }
+  if(actions.includes("Hold")&&b.id==="B003"&&b.stage===0){
+    if(review){
+      const {decision,defect,sample,threshold,flagged}=review;
+      const note=[defect||"OK",sample,"threshold "+threshold,flagged?"AI flagged":"No flag"].join(" · ");
+      panel.append(element("p",note));
+      const apply=element("button","Apply "+decision+" to B003","primary");
+      apply.onclick=()=>commit(decision==="NG"?"Hold":"Pass",note);
+      panel.append(apply);
+    }
+    const link=element("a","Review a fabric sample →");
+    link.href="../../index.html#inspection";
+    panel.append(element("p","Use a demo decision below or link a saved inspection."),link);
+  }
+  for(const action of actions){
+    const button=element("button",labels[action],["Hold","Fail again"].includes(action)?"warn":"primary");
+    button.onclick=()=>commit(action,["Hold","Rework","Fail again"].includes(action)?options.value:"");
+    buttons.append(button);
+  }
+  panel.append(buttons);
+  if(state.time>=1439){
+    panel.querySelectorAll("button").forEach(btn=>btn.disabled=true);
+    panel.append(element("p","Shift ended. Export and reset the demo."));
+  }
+}
+function render(){
+  $("clock").textContent=clock(state.time);
+  $("advance").disabled=state.time>=1439;
+  const m=totals(state);
+  $("metrics").replaceChildren();
+  for(const [title,value] of [["Packed · pcs",m.done],["WIP · pcs",m.wip],["Quality holds",m.held],["Delayed ≥ 30 min",m.delayed],["Fabric first pass",format(m.yield)+"%"]]){
+    const box=element("div",title);
+    box.append(element("strong",value));
+    $("metrics").append(box);
+  }
+  $("more").textContent="Average lead time "+format(m.lead)+" min · Throughput "+format(m.rate)+" pcs/h · On time "+format(m.onTime)+"%";
+  register();
+  const b=current();
+  $("selected").textContent=b.id+" · "+size+" pcs";
+  $("badge").replaceChildren(badge(b));
+  $("qr").innerHTML=label(b.id);
+  $("route").replaceChildren(...stages.map((s,i)=>element("span",s,i<b.stage||b.status==="Completed"?"past":i===b.stage?"current":"")));
+  controls(b);
+  $("history").replaceChildren(...b.events.slice().reverse().map(e=>{
+    const item=element("li","");
+    const text=element("div",stages[e.stage]+" · "+e.action);
+    text.append(element("p",[e.ncr,e.note].filter(Boolean).join(" · ")));
+    item.append(element("time",clock(e.time)),text);
+    return item;
+  }));
+  const demo=state.rows[2];
+  $("tip").textContent=demo.ncr?"B003 is locked. Record rework, then recheck before release.":demo.stage===0&&demo.status==="Processing"?"Choose NG · Hold on B003 to open a report and block transfer.":demo.status==="Ready"?"Send B003 to the next station, then confirm receipt.":"Check the time-stamped handoff in B003’s history.";
+}
+
+function lookup(value){
+  const id=String(value).trim().split("#").pop().toUpperCase();
+  if(!state.rows.some(b=>b.id===id)||!(value.trim().toUpperCase()===id||value===qrText(id)))return false;
+  $("filter").selectedIndex=0;
+  $("message").textContent="";
+  $("code").value="";
+  openCard(id);
+  return true;
+}
+$("lookup").onsubmit=e=>{
+  e.preventDefault();
+  if(!lookup($("code").value))$("message").textContent="Unknown bundle. Enter B001 to B040.";
+};
+$("filter").onchange=register;
+$("try").onclick=()=>lookup("B003");
+$("advance").onclick=()=>{state.time=Math.min(1439,state.time+15);save()};
+$("reset").onclick=()=>{
+  if(!confirm("Reset the 40 simulated bundles and their history in this browser?"))return;
+  state=example();review=null;lookup("B003");save();
+};
+$("qr").onclick=()=>{
+  $("big").innerHTML=label(selected);
+  $("labelId").textContent=selected;
+  $("label").showModal();
+};
+$("print").onclick=()=>window.print();
+document.querySelectorAll(".close").forEach(btn=>btn.onclick=()=>btn.closest("dialog").close());
+
+function download(name,blob){
+  const link=element("a","");
+  link.href=URL.createObjectURL(blob);
+  link.download=name;
+  link.click();
+  setTimeout(()=>URL.revokeObjectURL(link.href),30000);
+}
+function events(){
+  return [["Order","Lot","Bundle","Pieces","Time","Station","Action","Report","Note"],...state.rows.flatMap(b=>b.events.map(e=>[order,"L01",b.id,size,clock(e.time),stages[e.stage],e.action,e.ncr||"",e.note]))];
+}
+$("csv").onclick=()=>{
+  const rows=events().map(row=>row.map(v=>'"'+String(v).replaceAll('"','""')+'"').join(","));
+  download(order+".csv",new Blob(["\ufeff"+rows.join("\r\n")],{type:"text/csv;charset=utf-8"}));
+};
+$("excel").onclick=()=>{
+  const register=[["Order","Bundle","Lot","Size","Pieces","Station","Status","Waiting minutes","Open NCR"],...state.rows.map(b=>[order,b.id,"L01","M",size,stages[b.stage],b.status,waiting(b,state.time),b.ncr||""])];
+  download(order+".xlsx",snapshot({Register:register,History:events()}));
+};
+const reader=$("reader"),video=reader.querySelector("video"),canvas=document.createElement("canvas");
+const ctx=canvas.getContext("2d",{willReadFrequently:true});
+let stream,timer,session=0;
+function stop(){
+  session++;
+  clearInterval(timer);
+  stream?.getTracks().forEach(track=>track.stop());
+  video.srcObject=null;
+}
+reader.onclose=stop;
+window.addEventListener("pagehide",stop);
+document.addEventListener("visibilitychange",()=>{if(document.hidden&&reader.open&&stream){stop();reader.close()}});
+function decode(source,w,h){
+  if(!w||!h)return;
+  const scale=Math.min(1,960/Math.max(w,h));
+  canvas.width=Math.max(1,w*scale);canvas.height=Math.max(1,h*scale);
+  ctx.drawImage(source,0,0,canvas.width,canvas.height);
+  const result=jsQR(ctx.getImageData(0,0,canvas.width,canvas.height).data,canvas.width,canvas.height);
+  if(result&&lookup(result.data)){
+    stop();reader.close();return;
+  }
+  if(result||source!==video)$("feedback").textContent="No matching label. Try a clearer image or enter the bundle ID.";
+}
+$("scan").onclick=async()=>{
+  const turn=++session;
+  reader.showModal();
+  $("image").value="";
+  $("feedback").textContent="Point the camera at a FabricVision label.";
+  try{
+    if(!window.jsQR)await new Promise((resolve,reject)=>{
+      const script=document.createElement("script");
+      script.src="vendor/jsQR.js";script.onload=resolve;script.onerror=reject;
+      document.head.append(script);
+    });
+    if(turn!==session)return;
+    const cam=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:"environment"}},audio:false});
+    if(turn!==session||!reader.open){cam.getTracks().forEach(t=>t.stop());return}
+    video.srcObject=stream=cam;
+    timer=setInterval(()=>{if(video.readyState>=2)decode(video,video.videoWidth,video.videoHeight)},220);
+  }catch{$("feedback").textContent="Camera unavailable. Choose a label image or close and type an ID."}
+};
+$("image").onchange=async e=>{
+  const file=e.target.files[0];
+  if(!file)return;
+  const turn=session;
+  try{
+    const bitmap=await createImageBitmap(file);
+    if(turn===session&&reader.open)decode(bitmap,bitmap.width,bitmap.height);
+    bitmap.close();
+  }catch{$("feedback").textContent="Could not read the image. Try PNG or JPEG."}
+};
+if(location.hash==="#review"){
+  try{
+    const r=JSON.parse(sessionStorage.getItem("fv.review.bundle"));
+    sessionStorage.removeItem("fv.review.bundle");
+    if(r&&["OK","NG"].includes(r.decision)&&/^Sample [A-Z]$/.test(r.sample)&&/^[01]\.\d\d$/.test(r.threshold)&&/^[A-Za-z -]{0,50}$/.test(r.defect))review=r;
+  }catch{warning()}
+  if(!review||state.rows[2].stage!==0||state.rows[2].status!=="Processing"){
+    $("message").textContent="B003 needs a fresh fabric check. Reset the demo and save a new review.";
+    review=null;
+  }
+  openCard("B003");
+}else{
+  const hash=location.hash.slice(1);
+  if(!hash||!lookup(hash))render();
+}
+window.addEventListener("hashchange",()=>lookup(location.hash.slice(1)));

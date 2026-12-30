@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bundle tracking · FabricVision</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="vendor/qrcode.js"></script>
+<script defer src="../../xlsx.js"></script>
+<script defer src="flow.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<header><nav><a class="brand" href="../../index.html">Fabric<span>Vision</span></a><a href="../../index.html#inspection">Inspection</a><a href="../database/index.html">QC records</a><a href="../production-planning/">Planning</a></nav>
+<div class="top"><div><small>WO-2027-001　 /　 LOT L01</small><h1>Bundle tracking</h1>
+<p>Sportswear tee　·　Size M　·　40 bundles of 25 pieces</p></div>
+<div class="clock">Demo clock <b id="clock"></b><button id="advance">+15 min</button></div></div></header>
+<main>
+<section id="tutorial"><div><b>Try a quality hold</b><p id="tip">Open B003, report a hole and see why the bundle cannot move to Cutting.</p></div><button id="try">Try B003 →</button></section>
+<div id="metrics"></div>
+<details><summary>How the measures work</summary>
+<p>WIP counts all unfinished pieces, including holds. A delay starts 30 minutes after dispatch without receipt. Fabric first-pass yield counts bundles passing the first fabric check divided by those checked. Rechecks do not change it.</p>
+<p>Lead time runs from first receipt to packing completion. Throughput uses completed pieces since the earliest receipt. On-time completion counts finished bundles packed by 16:00 divided by finished bundles. The simulation advances one minute per action or 15 minutes manually.</p><b id="more"></b></details>
+<p id="storage" role="alert"></p>
+<div class="grid">
+<section class="panel list">
+<div class="line"><h2>Bundle register</h2><button class="primary" id="scan">Scan QR</button></div>
+<form id="lookup"><input id="code" aria-label="Bundle ID" placeholder="Enter ID, e.g. B003" maxlength="180" required><button>Find</button>
+<select id="filter" aria-label="Filter bundles"><option>All bundles</option><option>Delayed</option><option>Quality hold</option><option>Waiting</option><option>Processing</option><option>Ready</option><option>Completed</option></select></form>
+<div id="message" role="status"></div>
+<div class="scroll"><table><thead><tr><th>Bundle</th><th>Station</th><th>Wait</th><th>Status</th></tr></thead><tbody id="rows"></tbody></table></div>
+<div class="exports"><button id="excel">Excel ↓</button><button id="csv">Event CSV ↓</button><button id="reset">Reset demo</button></div>
+</section>
+<section class="panel card" id="card" tabindex="-1">
+<div class="line"><div><small>Digital bundle card</small><h2 id="selected"></h2><span id="badge"></span></div><button id="qr" aria-label="Enlarge and print QR label"></button></div>
+<div id="route"></div>
+<div id="action"></div>
+<h3>Movement &amp; QC history</h3><ol id="history"></ol>
+</section></div>
+<footer>Simulated order · Saved in this browser only. QR labels identify a bundle. Scanning on another device opens that device’s demo history.</footer>
+</main>
+<dialog id="reader"><div class="line"><h2>Scan a bundle</h2><button class="close">Close</button></div>
+<video playsinline muted autoplay></video><p id="feedback" role="status">Point the camera at a FabricVision label.</p>
+<label>Or choose a QR image<input type="file" id="image" accept="image/png,image/jpeg,image/webp"></label>
+<p>Images stay in your browser. Scanning only opens a card.</p></dialog>
+<dialog id="label"><div class="line"><h2>FabricVision</h2><button class="close">Close</button></div><div id="big"></div><h2 id="labelId"></h2><p>WO-2027-001 · L01 · Sportswear tee · M · 25 pcs</p><button id="print">Print label</button></dialog>
+</body></html>

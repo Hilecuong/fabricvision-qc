@@ -18,12 +18,21 @@ Choose **Send to QC records** in Shift review. Check the date, lot and shift bef
 
 Filter the register to one lot and date, then choose **Preview lot in SPC**. Only the two counts travel to the chart. Confirm the samples are comparable before adding a point. A handful of selected demo images cannot estimate a factory defect rate. The five L08 examples in the register are independent of the 300-piece L08 investigation.
 
-Choose **IE tools** on the [home page](https://hilecuong.github.io/fabricvision-qc/) and expand **Explore 5 engineering tools** for these exercises.
+## Follow one bundle
+
+Open [B003](https://hilecuong.github.io/fabricvision-qc/modules/bundles/#B003) and choose **NG · Hold**. The card opens a bundle-specific NCR and blocks transfer. Record rework, pass reinspection and send the bundle to Cutting. Advance the clock twice before confirming receipt to see a 30-minute delay. The first-pass yield still reflects the failed check.
+
+Alternatively, save a decision on Sample A and use **Link this check to demo bundle B003**. Confirm the decision on the card. Reset the bundle demo first if B003 has already been inspected.
+
+The order is simulated. Each QR label links to an ID, with no inspection data in the URL. Scanning a label opens the local record without moving the bundle. History and NCRs stay in this browser, separate from the SPC examples. Download the Excel workbook for the full register and event history.
+
+Choose **IE tools** on the [home page](https://hilecuong.github.io/fabricvision-qc/) and expand **Explore 6 engineering tools** for these exercises.
 
 | Question | Tool |
 | --- | --- |
 | Can I count a tracked hole once as it crosses the line? | [Camera lab](modules/computer-vision/README.md) |
 | Which decisions changed and why? | [QC history and corrections](modules/database/README.md) |
+| Which bundles are waiting for receipt or reinspection? | [Bundle tracking](https://hilecuong.github.io/fabricvision-qc/modules/bundles/) |
 | What evidence would justify closing an action? | [Quality investigation](modules/quality-engineering/README.md) |
 | Where does work build up on the line? | [Digital twin](modules/digital-twin/README.md) |
 | Which orders run late under each schedule? | [Gantt planner](modules/production-planning/README.md) |

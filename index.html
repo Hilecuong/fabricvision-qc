@@ -7,7 +7,7 @@
   <link rel="preload" as="image" href="samples/hole.jpg" fetchpriority="high">
   <link rel="preload" as="style" href="portfolio.css?v=8">
   <script defer src="samples.js?v=7"></script>
-  <script defer src="inspection.js?v=7"></script>
+  <script defer src="inspection.js?v=8"></script>
   <script defer src="guide.js?v=7"></script>
   <meta name="description" content="Review AI-flagged fabric samples, trace QC decisions and compare simulated sewing line layouts in Le Kha Cuong’s industrial engineering portfolio.">
   <meta property="og:title" content="FabricVision – AI-Assisted Quality Inspection &amp; Production Optimization">
@@ -172,6 +172,7 @@ footer { display: flex; justify-content: space-between; gap: 1rem; border-top: 1
       <div class="nav-links">
         <a class="nav-link" href="#inspection">Inspection</a>
         <a class="nav-link" href="#shift">Shift review</a>
+        <a class="nav-link" href="modules/bundles/">Track bundles</a>
         <a class="nav-link" href="#tools">IE tools</a>
         <a class="nav-link" href="#results">Model results</a>
         <a class="nav-link" href="#video-study">Video study</a>
@@ -246,6 +247,7 @@ footer { display: flex; justify-content: space-between; gap: 1rem; border-top: 1
                 <button id="ng" type="button" aria-pressed="false">NG · Fail</button>
               </div>
               <p id="review" role="status"></p>
+              <a id="bundle-link" href="modules/bundles/#review" hidden>Link this check to demo bundle B003 →</a>
               <button id="next-tour" hidden></button>
               <details id="reference"><summary>Reveal dataset label</summary><p id="truth"></p></details>
             </div>
@@ -311,9 +313,10 @@ footer { display: flex; justify-content: space-between; gap: 1rem; border-top: 1
             <a class="camera-action" href="improvement.html">OEE &amp; Kaizen</a>
           </div>
           <details class="modules">
-            <summary>Explore 5 engineering tools</summary>
+            <summary>Explore 6 engineering tools</summary>
             <a href="modules/computer-vision/index.html"><strong>Camera lab</strong> <span>· Track holes crossing a line</span></a>
             <a href="modules/database/index.html"><strong>QC records</strong> <span>· Trace decisions by lot and shift</span></a>
+            <a href="modules/bundles/"><strong>Bundle tracking</strong> <span>· Scan QR labels, hold and release bundles</span></a>
             <a href="modules/quality-engineering/index.html"><strong>Quality investigation</strong> <span>· Investigate a signal and print an A3</span></a>
             <a href="modules/digital-twin/index.html"><strong>Digital twin</strong> <span>· Balance a simulated sewing line</span></a>
             <a href="modules/production-planning/index.html"><strong>Production planning</strong> <span>· Schedule orders on a Gantt chart</span></a>

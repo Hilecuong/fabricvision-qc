@@ -12,7 +12,7 @@ async function test(base) {
     await page.goto(base+"/");
     const tools=page.locator(".modules a");
     await page.click(".modules summary");
-    assert.equal(await tools.count(),5);
+    assert.equal(await tools.count(),6);
     const links=await tools.evaluateAll(nodes=>nodes.map(a=>a.href));
     for(const url of links){
       assert.ok(url.startsWith(base+"/modules/"));
@@ -51,7 +51,7 @@ async function test(base) {
     await page.click("#try");
     assert.match(await page.textContent("#rpn"),/160.*80/);
     assert.deepEqual(errors,[]);
-    console.log("PASS: five tools, responsive pages, review to register to SPC, L08 unchanged, FMEA",base);
+    console.log("PASS: six tools, responsive pages, review to register to SPC, L08 unchanged, FMEA",base);
   } finally {await browser.close()}
 }
 (process.argv[2]?test(process.argv[2]):serve(test)).catch(e=>{console.error(e);process.exitCode=1});

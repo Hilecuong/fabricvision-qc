@@ -50,6 +50,7 @@ function renderInspection() {
   el("ok").setAttribute("aria-pressed", String(review?.decision === "OK"));
   el("ng").setAttribute("aria-pressed", String(review?.decision === "NG"));
   el("review").textContent = review ? "Saved " + review.decision + " at threshold " + review.threshold + "." : "Awaiting your QC decision.";
+  el("bundle-link").hidden = !review;
 }
 
 function showDefectError(show) {
@@ -356,6 +357,16 @@ el("false-value").textContent = pct(baseline.clean_flags / baseline.clean);
 el("miss-value").textContent = baseline.defective - baseline.defect_flags;
 el("recall-count").textContent = baseline.defect_flags + " of " + baseline.defective;
 el("false-count").textContent = baseline.clean_flags + " of " + baseline.clean;
+el("bundle-link").onclick = event => {
+  try {
+    sessionStorage.setItem("fv.review.bundle", JSON.stringify({
+      ...reviews.get(sample.id), sample: sampleNames.get(sample.id)
+    }));
+  } catch {
+    event.preventDefault();
+    el("review").textContent = "Storage unavailable. Open Track bundles and record the decision manually.";
+  }
+};
 el("ok").addEventListener("click", () => saveReview("OK"));
 el("ng").addEventListener("click", () => saveReview("NG"));
 defectType.addEventListener("change", () => showDefectError(false));
