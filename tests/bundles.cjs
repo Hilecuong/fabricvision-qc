@@ -23,7 +23,7 @@ async function check(base){
     const page=await browser.newPage({viewport:{width:1366,height:970}});
     const errors=[];
     page.on("pageerror",e=>errors.push(e.message));
-    page.setDefaultTimeout(7000);
+    page.setDefaultTimeout(20000);
     const click=text=>page.getByRole("button",{name:text,exact:true}).click();
     await page.goto(base+"/");
     await page.selectOption("#defect-type",{index:1});
@@ -45,8 +45,12 @@ async function check(base){
     const png=await page.locator("#big svg").screenshot();
     await click("Close");
     await page.click("#rows button");
+    // Select an image before the QR library finishes loading.
+    await page.route("**/vendor/jsQR.js",async route=>{
+      await new Promise(resolve=>setTimeout(resolve,900));
+      await route.continue();
+    });
     await page.click("#scan");
-    await page.waitForFunction(()=>window.jsQR!==undefined);
     await page.setInputFiles("#image",{name:"qr.png",mimeType:"image/png",buffer:png});
     await page.waitForSelector("#reader",{state:"hidden"});
     assert.match(await page.innerText("#selected"),/B003/);

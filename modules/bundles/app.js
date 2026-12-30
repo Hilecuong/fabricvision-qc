@@ -196,7 +196,18 @@ $("excel").onclick=()=>{
 };
 const reader=$("reader"),video=reader.querySelector("video"),canvas=document.createElement("canvas");
 const ctx=canvas.getContext("2d",{willReadFrequently:true});
-let stream,timer,session=0;
+let stream,timer,decoder,session=0;
+function loadDecoder(){
+  if(window.jsQR)return Promise.resolve();
+  if(!decoder)decoder=new Promise((resolve,reject)=>{
+    const script=document.createElement("script");
+    script.src="vendor/jsQR.js";
+    script.onload=resolve;
+    script.onerror=()=>{decoder=null;script.remove();reject(new Error("QR decoder unavailable"))};
+    document.head.append(script);
+  });
+  return decoder;
+}
 function stop(){
   session++;
   clearInterval(timer);
@@ -205,7 +216,7 @@ function stop(){
 }
 reader.onclose=stop;
 window.addEventListener("pagehide",stop);
-document.addEventListener("visibilitychange",()=>{if(document.hidden&&reader.open&&stream){stop();reader.close()}});
+document.addEventListener("visibilitychange",()=>{if(document.hidden&&reader.open)stop()});
 function decode(source,w,h){
   if(!w||!h)return;
   const scale=Math.min(1,960/Math.max(w,h));
@@ -223,27 +234,32 @@ $("scan").onclick=async()=>{
   $("image").value="";
   $("feedback").textContent="Point the camera at a FabricVision label.";
   try{
-    if(!window.jsQR)await new Promise((resolve,reject)=>{
-      const script=document.createElement("script");
-      script.src="vendor/jsQR.js";script.onload=resolve;script.onerror=reject;
-      document.head.append(script);
-    });
+    await loadDecoder();
     if(turn!==session)return;
     const cam=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:"environment"}},audio:false});
     if(turn!==session||!reader.open){cam.getTracks().forEach(t=>t.stop());return}
     video.srcObject=stream=cam;
     timer=setInterval(()=>{if(video.readyState>=2)decode(video,video.videoWidth,video.videoHeight)},220);
-  }catch{$("feedback").textContent="Camera unavailable. Choose a label image or close and type an ID."}
+  }catch{
+    if(turn===session)$("feedback").textContent=window.jsQR
+      ?"Camera unavailable. Choose a label image or close and type an ID."
+      :"Scanner unavailable. Close and retry or enter a bundle ID.";
+  }
 };
 $("image").onchange=async e=>{
   const file=e.target.files[0];
   if(!file)return;
+  stop();
   const turn=session;
+  $("feedback").textContent="Reading label…";
   try{
+    await loadDecoder();
+    if(turn!==session||!reader.open)return;
     const bitmap=await createImageBitmap(file);
-    if(turn===session&&reader.open)decode(bitmap,bitmap.width,bitmap.height);
-    bitmap.close();
-  }catch{$("feedback").textContent="Could not read the image. Try PNG or JPEG."}
+    try{
+      if(turn===session&&reader.open)decode(bitmap,bitmap.width,bitmap.height);
+    }finally{bitmap.close()}
+  }catch{if(turn===session)$("feedback").textContent="Could not read the image. Try PNG or JPEG."}
 };
 if(location.hash==="#review"){
   try{
