@@ -1,0 +1,435 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Crect width='28' height='28' rx='5' fill='%23102d27'/%3E%3Cpath stroke='%23ccf58a' stroke-width='2.7' d='M2 13 13 2M2 21 21 2M6 25 25 6M14 25 25 14M3 6 22 25M10 3 25 18M3 14 14 25'/%3E%3C/svg%3E">
+  <link rel="preload" as="image" href="samples/hole.jpg" media="(min-width: 851px)" fetchpriority="high">
+  <meta name="description" content="Review AI-flagged fabric samples, trace QC decisions and compare simulated sewing line layouts in Le Kha Cuong’s industrial engineering portfolio.">
+  <meta property="og:title" content="FabricVision – AI-Assisted Quality Inspection &amp; Production Optimization">
+  <meta property="og:description" content="Try a 60-second fabric inspection, then compare sewing line layouts, work in process and lead time.">
+  <meta name="theme-color" content="#102d27">
+  <title>FabricVision – AI-Assisted Quality Inspection &amp; Production Optimization</title>
+<link rel="stylesheet" href="locale.css">
+
+  <style>:root {
+  color-scheme: light;
+  --ink: #142c25;
+  --muted: #4d625a;
+  --line: #d8e2dc;
+  --paper: #f5f8f4;
+  --green: #164e3e;
+  --lime: #ccf58a;
+  font: 16px/1.55 "Segoe UI", Arial, sans-serif;
+  scroll-behavior: smooth;
+}
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); }
+button, input, select { font: inherit; }
+button { cursor: pointer; }
+button:disabled { cursor: default; opacity: .55; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid #338867; outline-offset: 4px; }
+[hidden] { display: none !important; }
+.wrap { width: min(1120px, 100% - 64px); margin: 0 auto; }
+.mast, .hero { background: #102d27; color: #fff; }
+.mast { border-bottom: 1px solid #36574c; }
+nav { min-height: 62px; display: flex; align-items: center; justify-content: space-between; }
+.brand { text-decoration: none; font-weight: 800; letter-spacing: -.05em; font-size: 1.35rem; }
+.brand span { color: var(--lime); }
+.nav-links { display: flex; flex-wrap: wrap; gap: .35rem 1.15rem; justify-content: end; }
+.nav-link { color: #d9ebdf; font-weight: 600; font-size: .94rem; }
+.intro { padding: 43px 0 54px; display: flex; justify-content: space-between; align-items: end; gap: 2rem; }
+.eyebrow { margin: 0 0 .35rem; color: var(--lime); letter-spacing: .045em; font-weight: 650; }
+h1 { font-size: clamp(2.6rem, 6vw, 5.1rem); margin: 0; line-height: 1.05; letter-spacing: -.065em; font-weight: 780; }
+.subhead { color: #d9ebdf; max-width: 610px; margin: .8rem 0 0; font-size: 1.1rem; }
+.author { margin: 0 0 .1rem; flex-shrink: 0; font-weight: 650; }
+.author span { color: #b8d0c4; font-weight: 400; font-size: .9rem; }
+.content { padding: 30px 0 44px; }
+.section-head { display: flex; justify-content: space-between; align-items: end; gap: 1rem; margin-bottom: 15px; }
+h2 { font-size: clamp(1.55rem, 3.2vw, 2.2rem); letter-spacing: -.035em; line-height: 1.2; margin: 0; }
+.section-head p, .capacity p, .demo-note { color: var(--muted); margin: .3rem 0 0; }
+.tag { font-size: .88rem; color: var(--green); background: #e1efdf; border-radius: 4px; padding: 5px 10px; white-space: nowrap; }
+.inspector { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(285px, 1fr); border: 1px solid var(--line); border-radius: 11px; overflow: hidden; background: white; }
+.viewer { display: flex; flex-direction: column; min-width: 0; }
+.viewer-head, .line { display: flex; align-items: center; justify-content: space-between; gap: .7rem; }
+.viewer-head { min-height: 50px; padding: 9px 16px; }
+#box-count { color: var(--muted); font-size: .88rem; flex-shrink: 0; }
+.image-stage { flex: 1; display: grid; place-items: center; padding: 14px; background: #172722; min-height: 340px; }
+.image-frame { position: relative; width: min(100%, 520px, calc(var(--aspect, .5625) * 390px)); line-height: 0; }
+.image-frame img { display: block; width: 100%; height: auto; }
+.overlay { position: absolute; inset: 0; pointer-events: none; }
+.box { position: absolute; border: 2px solid #deff86; box-shadow: 0 0 0 1px #13241b; }
+.box span { position: absolute; left: -2px; bottom: 100%; background: #deff86; color: #192915; font-size: 13px; font-weight: 750; line-height: 1.35; padding: 1px 5px; white-space: nowrap; }
+.box.top span { bottom: auto; top: 0; }
+.samples { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; padding: 9px; }
+.sample { border: 1px solid var(--line); border-radius: 5px; padding: 7px 8px; min-height: 48px; background: white; color: var(--ink); font-size: .88rem; line-height: 1.24; display: flex; align-items: center; gap: 7px; text-align: left; }
+.sample img { width: 31px; height: 31px; border-radius: 3px; object-fit: cover; }
+.sample-caption { display: grid; gap: 2px; }
+.sample-state { color: var(--muted); font-size: .875rem; font-weight: 600; }
+.sample-state[data-decision="OK"] { color: #245140; }
+.sample-state[data-decision="NG"] { color: #793818; }
+.sample[aria-pressed="true"] { border-color: var(--green); background: #e6f4de; font-weight: 700; }
+.controls { border-left: 1px solid var(--line); }
+.control-block { padding: 16px 20px; border-bottom: 1px solid var(--line); }
+.control-block:last-child { border-bottom: 0; }
+.line label, h3 { font-weight: 735; }
+output { background: #e6f4de; padding: 2px 8px; border-radius: 4px; font-weight: 750; font-variant-numeric: tabular-nums; }
+input[type="range"] { width: 100%; margin: 10px 0 1px; accent-color: #236748; }
+.scale { font-size: .88rem; color: var(--muted); }
+h3 { margin: 0 0 .45rem; line-height: 1.3; font-size: 1.07rem; }
+#decision { display: inline-block; border-radius: 4px; font-weight: 700; padding: 3px 9px; background: #e4f0e9; color: #245140; }
+#decision.flagged { color: #743512; background: #ffe9d6; }
+#detections { margin: .45rem 0; padding: 0; list-style: none; color: var(--muted); }
+.toggle { display: flex; align-items: center; gap: .42rem; }
+input[type="checkbox"] { width: 17px; height: 17px; accent-color: #236748; }
+.actions { display: flex; gap: 9px; }
+.actions button { min-width: 75px; border: 1px solid #a8bcb0; color: var(--green); border-radius: 4px; background: white; font-weight: 700; padding: 5px 12px; }
+.actions button[aria-pressed="true"] { background: var(--green); border-color: var(--green); color: white; }
+.actions #ng[aria-pressed="true"] { background: #793818; border-color: #793818; }
+.qc p { margin: .5rem 0; color: var(--muted); font-size: .9rem; }
+.defect-control { margin-bottom: .7rem; }
+.defect-control > label { display: block; margin: 0 0 .25rem; font-size: .9rem; font-weight: 650; }
+.select-field { position: relative; }
+.select-field::after { content: ""; position: absolute; right: 14px; top: calc(50% - 5px); width: 7px; height: 7px; border-right: 2px solid var(--green); border-bottom: 2px solid var(--green); transform: rotate(45deg); pointer-events: none; }
+.defect-control select { appearance: none; width: 100%; border: 1px solid #a8bcb0; border-radius: 4px; padding: 5px 30px 5px 8px; background: white; color: var(--ink); }
+.defect-control select[aria-invalid="true"] { border-color: #9a431b; }
+.qc .field-error { color: #793818; }
+summary { cursor: pointer; font-weight: 650; }
+.demo-note { margin: 7px 0 0; font-size: .93rem; }
+.export { background: white; color: var(--green); border: 1px solid #8aa798; border-radius: 5px; padding: .5rem .85rem; font-weight: 700; white-space: nowrap; }
+.export:not(:disabled):hover { background: #e6f4de; }
+.shift, .results { padding-top: 35px; }
+.metrics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border: 1px solid var(--line); background: white; border-radius: 10px; overflow: hidden; }
+.metrics div { display: grid; gap: .2rem; padding: 18px 20px; border-right: 1px solid var(--line); }
+.metrics div:last-child { border: 0; }
+.metrics strong { line-height: 1.15; color: var(--green); font-size: clamp(1.65rem, 4vw, 2.6rem); letter-spacing: -.04em; }
+.metrics span { font-weight: 650; }
+.metrics small, .note { color: var(--muted); font-size: .9rem; }
+.review-metrics { margin: 0 0 14px; }
+.review-metrics dt { font-weight: 650; }
+.review-metrics dd { grid-row: 1; margin: 0; line-height: 1.15; color: var(--green); font-size: 1.95rem; font-weight: 760; letter-spacing: -.035em; }
+.shift-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 4fr); gap: 14px; }
+.shift-panel { min-width: 0; padding: 17px 18px; background: white; border: 1px solid var(--line); border-radius: 9px; }
+.shift-panel p { margin: 0 0 .5rem; }
+.shift-panel th, .shift-panel td { padding-right: 9px; vertical-align: top; font-size: .91rem; }
+.shift-panel th:last-child, .shift-panel td:last-child { padding-right: 0; }
+.shift-panel tbody :last-child > td { border-bottom: 0; }
+.shift-panel .pareto-empty { margin: 1rem 0 0; color: var(--muted); }
+.chart-key { display: flex; flex-wrap: wrap; gap: .25rem .8rem; color: var(--muted); font-size: .88rem; }
+.chart-key span::before { display: inline-block; width: 12px; margin-right: 5px; padding-bottom: 3px; border-top: 3px solid #277054; content: ""; }
+.chart-key span + span::before { border-top: 2px dashed #985021; }
+.pareto-bar { position: relative; min-width: 45px; height: 7px; margin-top: 2px; background: #e4eee6; border-radius: 2px; overflow: hidden; }
+.pareto-bar::before { display: block; width: var(--value); height: 100%; background: #277054; content: ""; }
+.pareto-bar.cumulative::before { background: #65977b; }
+.pareto-bar.cumulative::after { position: absolute; left: 80%; top: 0; height: 100%; border-left: 2px dashed #985021; content: ""; }
+.capacity { margin-top: 18px; padding: 20px; border-radius: 10px; background: #eaf1e8; }
+.scenario { display: flex; flex-wrap: wrap; gap: 12px 24px; margin: 13px 0 8px; }
+.scenario label { display: grid; gap: 3px; }
+.scenario input { width: 110px; border: 1px solid #a8bcb0; border-radius: 4px; background: white; padding: 4px 7px; }
+.capacity-table { overflow-x: auto; }
+.exceptions { margin: 0 0 14px; border-left: 4px solid var(--green); }
+.exceptions button { margin: 4px 8px 0 0; white-space: normal; text-align: left; }
+.exceptions button:hover { text-decoration: underline; }
+#budget-result { color: var(--ink); margin: 12px 0; }
+.within-budget { background: #d7e9cf; font-weight: 600; }
+table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; text-align: left; }
+td, th { border-bottom: 1px solid #c7d5cb; padding: 6px 12px 6px 0; }
+footer { display: flex; justify-content: space-between; gap: 1rem; border-top: 1px solid var(--line); padding: 16px 0 24px; font-size: .88rem; color: var(--muted); }
+@media (max-width: 780px) {
+  .wrap { width: calc(100% - 32px); }
+  .intro { align-items: start; flex-direction: column; gap: 1rem; padding: 30px 0; }
+  .inspector { grid-template-columns: 1fr; }
+  .controls { border-left: 0; border-top: 1px solid var(--line); }
+  .image-stage { min-height: 0; }
+  .section-head { align-items: start; flex-direction: column; gap: .5rem; }
+  .shift-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 500px) {
+  .samples { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .metrics { grid-template-columns: 1fr; }
+  .metrics div { border-right: 0; border-bottom: 1px solid var(--line); }
+  nav { gap: .6rem; flex-wrap: wrap; padding: .8rem 0; }
+  .nav-links { width: 100%; justify-content: start; }
+  .nav-links { gap: .15rem .6rem; }
+  footer { flex-direction: column; align-items: start; gap: .2rem; }
+  .viewer-head { align-items: start; }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root { scroll-behavior: auto; }
+}
+.camera-action{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;border-radius:6px;background:#164e3e;color:white;font-weight:700;text-decoration:none;white-space:nowrap}.camera-action:hover,.camera-action:focus-visible{background:#10372c;text-decoration:underline}</style>
+
+
+<link rel="stylesheet" href="portfolio.css">
+</head>
+<body id="top">
+  <header class="mast">
+    <nav class="wrap" aria-label="Main navigation">
+      <a class="brand" href="#top"><svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.7" aria-hidden="true"><path d="M2 13 13 2M2 21 21 2M6 25 25 6M14 25 25 14M3 6 22 25M10 3 25 18M3 14 14 25"/></svg>Fabric<span>Vision</span></a>
+      <div class="nav-links">
+        <a class="nav-link" href="#dashboard">Dashboard</a>
+        <a class="nav-link" href="#inspection">Inspection</a>
+        <a class="nav-link" href="#shift">Shift review</a>
+        <a class="nav-link" href="modules/bundles/">Track bundles</a>
+        <a class="nav-link" href="#tools">IE tools</a>
+      </div>
+      <a class="live-link" href="live.html"><svg width="19" height="18" viewBox="0 0 20 18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="1" y="4" width="12" height="10" rx="2"/><path d="M13 7 19 4V14L13 11Z"/></svg>Live camera</a>
+    <select translate="no" id="locale" aria-label="Language / Ngôn ngữ"><option value="en" lang="en">English</option><option value="vi" lang="vi">Tiếng Việt</option></select></nav>
+  </header>
+  <main>
+    <section class="hero">
+      <div class="wrap intro">
+        <div>
+          <p class="eyebrow">Industrial engineering portfolio</p>
+          <h1>AI-Assisted Quality Inspection &amp; Production Optimization</h1>
+          <p class="subhead">Review two fabric samples and spot a false alarm. Then explore how a new sewing line layout changes travel distance and lead time.</p>
+          <div class="start-row">
+            <button id="start-tour">Start 60-second demo <span aria-hidden="true">→</span></button>
+            <a href="#inspection" id="free-mode">Inspect on your own</a>
+          </div>
+          <p class="author">Le Kha Cuong <span>Hanoi University of Science and Technology</span></p>
+        </div>
+        <figure class="swatch" aria-label="Sample A detail with a saved YOLO prediction">
+          <div class="crop"><div class="texture"><div id="preview-box"></div></div></div>
+          <figcaption><strong>Sample A</strong><span>Woven fabric &nbsp; / &nbsp; YOLOv8n</span></figcaption>
+        </figure>
+      </div>
+    </section>
+    <section class="wrap" id="dashboard" aria-labelledby="dashboard-title">
+      <div class="hub-head">
+        <h2 id="dashboard-title">Explore FabricVision</h2>
+        <p>Three demos · No sign-in required</p>
+      </div>
+      <div class="hub-grid">
+        <article>
+          <div class="hub-title">
+            <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 11V5h7m10 0h7v6m0 10v6h-7m-10 0H4v-6M3 16h26"/><rect x="11" y="10" width="10" height="12" rx="2"/></svg>
+            <h3>Computer Vision</h3>
+          </div>
+          <p>Check a YOLO prediction and decide whether the fabric passes QC.</p>
+          <a class="hub-go" href="#inspection">Inspect a sample</a>
+          <details><summary>Camera and test results</summary>
+            <a href="live.html">Live camera</a>
+            <a href="modules/computer-vision/index.html">Camera lab · Count crossings</a>
+            <a href="#results">Model results</a>
+            <a href="#video-study">Video study</a>
+          </details>
+        </article>
+        <article>
+          <div class="hub-title">
+            <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="5" width="9" height="8" rx="2"/><rect x="19" y="19" width="9" height="8" rx="2"/><path d="M18 9h6v5m-10 9H8v-5m-3 3 3-3 3 3m10-10 3 3 3-3"/></svg>
+            <h3>Industrial Engineering</h3>
+          </div>
+          <p>Compare three layouts and see how travel and waiting affect lead time.</p>
+          <a class="hub-go" href="production.html#caseStudy">Compare layouts</a>
+          <details><summary>Planning and improvement</summary>
+            <a href="production.html">Production dashboard</a>
+            <a href="production.html#vsm">Value stream map</a>
+            <a href="modules/production-planning/index.html">Gantt planner</a>
+            <a href="modules/digital-twin/index.html">Digital twin</a>
+            <a href="improvement.html">OEE &amp; Kaizen</a>
+          </details>
+        </article>
+        <article>
+          <div class="hub-title">
+            <svg viewBox="0 0 32 32" aria-hidden="true"><path d="m4 10 12-6 12 6v13l-12 6-12-6Zm0 0 12 6 12-6M16 16v13M10 7l12 6v5"/></svg>
+            <h3>Factory Operations</h3>
+          </div>
+          <p>Resolve a QC hold and follow bundle B001 from inspection to cutting.</p>
+          <a class="hub-go" href="modules/operations/">Try a sample shift</a>
+          <details><summary>Bundle tracking and quality</summary>
+            <a href="modules/bundles/">Bundle tracking</a>
+            <a href="#shift">Shift review</a>
+            <a href="modules/database/index.html">QC records</a>
+            <a href="quality.html">SPC, NCR &amp; CAPA</a>
+            <a href="modules/quality-engineering/index.html">Quality investigation</a>
+          </details>
+        </article>
+      </div>
+    </section>
+    <div class="wrap content">
+      <section id="inspection" aria-labelledby="demo-title">
+        <div class="section-head">
+          <div><h2 id="demo-title">Inspect a fabric sample</h2>
+          <p>Use the saved predictions below. No camera or sign-in needed.</p></div>
+          <a class="camera-action" href="live.html">Open live camera &#8599;</a>
+        </div>
+        <div id="tour" hidden>
+          <div><strong id="step"></strong><p id="instruction" role="status"></p></div>
+          <button id="exit-tour">Exit guide</button>
+        </div>
+        <div class="inspector">
+          <div class="viewer">
+            <div class="viewer-head"><strong id="sample-name">Sample A</strong><span id="box-count"></span></div>
+            <div class="image-stage">
+              <div class="image-frame">
+                <img id="sample-image" decoding="async" fetchpriority="low" src="samples/hole.jpg" width="360" height="640" alt="Fabric inspection sample">
+                <div class="overlay" id="boxes" aria-hidden="true"></div>
+              </div>
+            </div>
+            <div id="samples" class="samples" role="group" aria-label="Inspection samples"></div>
+          </div>
+          <aside class="controls" aria-label="Inspection controls">
+            <div class="control-block">
+              <div class="line"><label for="threshold">Confidence threshold</label><output id="threshold-value" for="threshold">0.08</output></div>
+              <input id="threshold" type="range" min="5" max="95" value="8" step="1">
+              <div class="line scale"><span>0.05 · flag more</span><span>0.95 · flag less</span></div>
+            </div>
+            <div class="control-block verdict">
+              <h3>Model decision</h3>
+              <div id="decision" role="status"></div>
+              <ul id="detections" aria-label="Detected defect classes"></ul>
+              <label class="toggle"><input id="overlay" type="checkbox" checked> Show detection boxes</label>
+            </div>
+            <div class="control-block qc">
+              <h3>Your QC decision</h3>
+              <div class="defect-control">
+                <label for="defect-type">Defect type for NG</label>
+                <div class="select-field"><select id="defect-type" aria-describedby="defect-error">
+                  <option value="">Choose a type</option>
+                </select></div>
+                <p id="defect-error" class="field-error" role="alert" hidden>Choose a defect type before saving NG.</p>
+              </div>
+              <div class="actions" role="group" aria-label="Record QC decision">
+                <button id="ok" type="button" aria-pressed="false">OK · Pass</button>
+                <button id="ng" type="button" aria-pressed="false">NG · Fail</button>
+              </div>
+              <p id="review" role="status"></p>
+              <a id="bundle-link" href="modules/bundles/#review" hidden>Link this check to demo bundle B003 →</a>
+              <button id="next-tour" hidden></button>
+              <details id="reference"><summary>Reveal dataset label</summary><p id="truth"></p></details>
+            </div>
+          </aside>
+        </div>
+        <p class="demo-note">Demo uses held-out FabriD images and their saved YOLOv8n hole predictions.</p>
+      </section>
+      <section id="shift" class="shift" aria-labelledby="shift-title">
+        <div class="section-head">
+          <div><h2 id="shift-title">Demo shift review</h2>
+            <p>Recheck a sample to change its decision. Download the log before refreshing this page.</p></div>
+          <div class="review-actions">
+            <button type="button" class="export" id="to-register" disabled>Send to QC records</button>
+            <button type="button" class="export" id="download" disabled>Download review CSV</button>
+          </div>
+        </div>
+        <div id="takeaway" hidden><strong>03 / 03 &nbsp; Demo complete</strong><p id="outcome"></p><a href="#tools">Explore factory tools ↓</a> &nbsp; <a href="#inspection">Review another sample ↑</a></div>
+        <p id="transfer-error" role="status" hidden></p>
+        <dl class="metrics review-metrics">
+          <div><dt>Samples reviewed</dt><dd id="reviewed-count">0 / 3</dd></div>
+          <div><dt>Passed QC</dt><dd id="ok-count">0</dd></div>
+          <div><dt>Failed QC</dt><dd id="ng-count">0</dd></div>
+        </dl>
+        <div class="shift-panel exceptions">
+          <h3>Where did QC and the model disagree?</h3>
+          <p id="comparison" role="status">Save a QC decision to compare it with the model flag.</p>
+          <div id="rechecks"></div>
+        </div>
+        <div class="shift-grid">
+          <div class="shift-panel">
+            <h3>Review log</h3>
+            <p class="note">Model flags are recorded at the threshold used when you save.</p>
+            <div class="capacity-table">
+              <table aria-label="Review log">
+                <thead><tr><th scope="col">Sample</th><th scope="col">QC decision</th><th scope="col">Defect type</th><th scope="col">Model flag</th><th scope="col">Threshold</th></tr></thead>
+                <tbody id="review-log"></tbody>
+              </table>
+            </div>
+          </div>
+          <div class="shift-panel">
+            <h3>Defect Pareto</h3>
+            <p class="note">Uses the defect type recorded for each NG decision in this demo.</p>
+            <p id="pareto-empty" class="pareto-empty">Record an NG decision to see the defect breakdown.</p>
+            <div id="pareto-chart" class="pareto-chart" hidden>
+              <svg id="pareto-plot" viewBox="0 0 480 242" style="width:100%;height:auto" role="img" aria-label="Defect counts and cumulative percentage; details in the table below"></svg><p style="font-size:.9rem"><b style="color:#4472c4">■ NG count</b> · <b style="color:#a65114">● Cumulative %</b> · Dashed line: 80%</p><button id="pareto-excel" class="export" type="button">Download Pareto Excel (.xlsx)</button>
+              <div class="capacity-table">
+                <table aria-label="Defect Pareto">
+                  <thead><tr><th scope="col">Defect type</th><th scope="col">Count</th><th scope="col">Share</th><th scope="col">Cumulative</th></tr></thead>
+                  <tbody id="pareto-rows"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section id="tools" aria-label="Engineering tools">
+        <h2>Factory tools</h2>
+        <p>Plan a shift, compare layouts or investigate a quality issue using simulated data.</p>
+          <div class="demo-links">
+            <a class="camera-action" href="modules/operations/index.html">Factory Operations</a>
+            <a class="camera-action" href="production.html">Production dashboard</a>
+            <a class="camera-action" href="production.html#layout">Layout &amp; VSM</a>
+            <a class="camera-action" href="quality.html">SPC, NCR &amp; CAPA</a>
+            <a class="camera-action" href="improvement.html">OEE &amp; Kaizen</a>
+          </div>
+          <details class="modules">
+            <summary>Explore 6 engineering tools</summary>
+            <a href="modules/computer-vision/index.html"><strong>Camera lab</strong> <span>· Track holes crossing a line</span></a>
+            <a href="modules/database/index.html"><strong>QC records</strong> <span>· Trace decisions by lot and shift</span></a>
+            <a href="modules/bundles/"><strong>Bundle tracking</strong> <span>· Scan QR labels, hold and release bundles</span></a>
+            <a href="modules/quality-engineering/index.html"><strong>Quality investigation</strong> <span>· Investigate a signal and print an A3</span></a>
+            <a href="modules/digital-twin/index.html"><strong>Digital twin</strong> <span>· Balance a simulated sewing line</span></a>
+            <a href="modules/production-planning/index.html"><strong>Production planning</strong> <span>· Schedule orders on a Gantt chart</span></a>
+          </details>
+      </section>
+      <section id="results" class="results" aria-labelledby="hole-validation-title"><h2 id="hole-validation-title">Demo model · Hole screening</h2>
+        <p>Held-out FabriD subset, 237 images. Confidence 0.08, up to three hole boxes per image.</p>
+        <dl class="metrics review-metrics" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))"><div><dt>Small holes localized</dt><dd>59 / 99</dd></div>
+        <div><dt>Clean images sent for review</dt><dd>13 / 138</dd></div></dl>
+      </section>
+      <section id="video-study" class="results" aria-labelledby="study-title">
+        <div class="section-head"><div>
+          <h2 id="study-title">Video inspection study</h2>
+          <p>V84 evaluation · A separate local prototype (V83) reviewed 3,686 frames from eight recorded segments. These figures apply to video replay only.</p>
+        </div></div>
+        <div class="metrics">
+          <div><strong>97.71%</strong><span>Hole precision</span><small>256 of 262 boxes matched a labeled hole</small></div>
+          <div><strong>95.17%</strong><span>Hole recall</span><small>256 of 269 labeled regions found</small></div>
+          <div><strong>2 / 3,425</strong><span>Clean frames flagged</span><small>Full replay across three sequences</small></div>
+        </div>
+        <p><strong>Impact on QC workload.</strong> With simulated frame drops, V83 flagged 8 of 859 clean frames for review. V80 flagged none. The browser demo keeps its existing hole detector while oil detection remains experimental.</p>
+        <details><summary>Test method and limitations</summary>
+          <p>Each prediction can match one reference region of the same class at IoU ≥ 0.50. One physical hole can appear in several frames. Webcam performance and oil detection on independent footage remain unverified.</p>
+          <p>The frame drop test retained 926 frames. Both versions reached 94.03% hole precision and 91.30% hole recall. Oil alerts increased the review workload.</p>
+        </details>
+        <p class="note"><a href="video-benchmark.csv" download>Download benchmark CSV</a> · <a href="https://doi.org/10.6084/m9.figshare.29573381.v1">TSFabrics dataset, Ni et al.</a></p>
+      </section>
+      <section id="archive" class="results" aria-labelledby="results-title">
+        <div class="section-head"><div><h2 id="results-title">Archived multi-class evaluation</h2>
+          <p>Original checkpoint · 475 FabriD v5 test images at 0.05 · <a href="model-comparison.json">Comparison counts</a></p></div></div>
+        <div class="metrics">
+          <div><strong id="recall-value"></strong><span>Defective images flagged</span><small id="recall-count">of 337</small></div>
+          <div><strong id="false-value"></strong><span>Clean images flagged</span><small id="false-count">of 138</small></div>
+          <div><strong id="miss-value"></strong><span>Defective images missed</span><small>of 337 defective images</small></div>
+        </div>
+        <div class="capacity" id="review-time">
+          <div><h3>How much rechecking could a shift need?</h3>
+            <p>Illustrative estimates from the 473-image validation split. These projections use the original multi-class model.</p></div>
+          <div class="scenario">
+            <label>Units per shift<input id="volume" type="number" min="1" max="100000" step="1" value="900"></label>
+            <label>Assumed defect rate (%)<input id="rate" type="number" min="0" max="100" step="0.1" value="3"></label>
+            <label>Seconds per recheck<input id="seconds" type="number" min="1" max="600" step="1" value="30"></label>
+            <label>Available review minutes<input id="budget" type="number" min="0" max="1440" step="1" value="30"></label>
+          </div>
+          <p id="budget-result" role="status"></p>
+          <div class="capacity-table"><table>
+            <thead><tr><th>Threshold</th><th>Rechecks</th><th>Recheck minutes</th><th>Defective units that may pass</th></tr></thead>
+            <tbody id="projections"></tbody>
+          </table></div>
+          <p class="note">Assumes one image per unit. This is a planning scenario and has not been measured on a production line.</p>
+        </div>
+      </section>
+    </div>
+  </main>
+  <a href="#top" class="back-top">↑ Back to top</a>
+  <footer class="wrap"><span>FabricVision · Independent portfolio project</span><span>Images: Sabbir Ahmed et al., <a href="https://data.mendeley.com/datasets/vncdwps24r/5">FabriD v5</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></span></footer>
+<!-- dashboard scripts -->
+<script>
+if ("serviceWorker" in navigator && location.protocol === "https:") {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./dashboard-sw.js").catch(()=>{});
+  }, {once:true});
+}
+</script>
+</body>
+</html>

@@ -179,3 +179,11 @@ I retained the original checkpoint for screening. The candidate avoided three un
 - [Small-defect review results](review-budget-results.json). On the previously inspected FabriD test split, a second pass on flagged images localized 356/749 small defects versus 329/749 for the baseline. It added 182 proposed boxes; review time still needs to be measured.
 - [Missing-yarn experiment](yarn-review-results.json). A rotated second pass raised small missing-yarn matches from 4/33 to 6/33, while missing-yarn boxes on clean images rose from 51 to 145. The live demo uses the original model.
 - FabriD v5 sample images and annotations: Sabbir Ahmed et al., [dataset and license](https://data.mendeley.com/datasets/vncdwps24r/5). Video credits accompany the Windows demo. See [webcam and model notices](webcam-notices.txt).
+
+### Dashboard delivery
+
+Edit `_dashboard/home.html` and the source CSS/JS files, then run `node _dashboard/build.cjs`. Commit the generated index.html with the source changes. Use `node _dashboard/build.cjs --check` to check for drift. The static build keeps CSS order and runs the original scripts in sequence after the markup. Only the three inspection images are requested separately on first load.
+
+On HTTPS the service worker keeps the public home page and three sample images for return visits, refreshing them in the background. Reload for updates. Staff pages, Supabase, exports, camera and other tools are outside that cache. Offline coverage is limited to the home page and those images.
+
+Run `node tests/dashboard-speed.cjs` for fresh mobile contexts or `node tests/dashboard-cache.cjs` for return and offline checks. FV_PAGES=1 targets the public site. FV_THROTTLE=1 adds 100 ms latency, 4 Mbps download and 4x CPU slowdown in the speed test. Ready measures navigation to two animation frames after DOMContentLoaded. DNS is included. The test verifies all three links and starts the tour.
