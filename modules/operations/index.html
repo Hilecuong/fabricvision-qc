@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Factory Operations v2 · FabricVision</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="../bundles/staff-config.js"></script>
+<script defer src="../bundles/vendor/qrcode.js"></script>
+<script defer src="../../xlsx.js"></script>
+<script defer src="metrics.js"></script><script defer src="app.js"></script>
+</head><body>
+<header><a href="../bundles/">← Fabric<span>Vision</span></a><button id="lang">VI</button><button id="out" hidden data-t="Sign out"></button></header>
+<main>
+<div id="intro"><div><small data-t="Production floor"></small><h1 data-t="Factory Operations"></h1></div><p id="sync"></p></div>
+<section id="welcome">
+<div><small data-t="Interactive demo"></small><h2 data-t="Follow a bundle from QC to cutting"></h2>
+<p data-t="Open a hold, check the defect and release the bundle. Try it here without a staff account."></p>
+<button id="demo" data-t="Try a sample shift →"></button></div>
+</section>
+<form id="login"><h2 data-t="Staff sign in"></h2><label>Email<input id="email" type="email" required autocomplete="username"></label>
+<label><span data-t="Password"></span><input type="password" id="password" required autocomplete="current-password"></label>
+<button data-t="Sign in"></button></form>
+<p id="notice" role="status"></p>
+<div id="panel" hidden>
+<nav><select id="shift" aria-label="Shift / Ca"></select><select id="lot" aria-label="Lot / Lô"></select>
+<button id="mode"></button><button id="refresh" data-t="Refresh"></button></nav>
+<p id="hint" hidden></p><h2 id="scope"></h2>
+<section id="dashboard">
+<div id="stats"></div>
+<h2 data-t="Andon alerts"></h2><div id="alerts"></div>
+</section>
+<section id="worker"><label for="bundle" data-t="Bundle"></label><select id="bundle" aria-label="Bundle / Bó"></select></section>
+<article id="detail" hidden>
+<h2 id="title"></h2><div id="actions"></div>
+<details id="history"><summary data-t="QR and history"></summary>
+<div id="qr"></div><ol id="events"></ol></details>
+</article>
+<section id="report"><h2 data-t="Reasons for holds · Pareto"></h2><div id="pareto"></div>
+<nav><button id="excel">Excel</button><button id="pdf" data-t="Print / PDF"></button></nav>
+<p id="definitions"></p><div id="ledger"></div></section>
+</div></main></body></html>

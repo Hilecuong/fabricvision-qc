@@ -84,6 +84,7 @@ window.FV_VI = {
   "· Track holes crossing a line": "· Đếm lỗ qua vạch",
   "QC records": "Sổ kiểm hàng",
   "· Trace decisions by lot and shift": "· Tra cứu theo lô và ca",
+  "Factory Operations": "Vận hành nhà máy",
   "Bundle tracking": "Theo dõi bó hàng",
   "· Scan QR labels, hold and release bundles": "· Quét QR, giữ và chuyển bó",
   "Quality investigation": "Điều tra lỗi",

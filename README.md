@@ -24,6 +24,8 @@ Filter the register to one lot and date, then choose **Preview lot in SPC**. Onl
 
 ## Follow one bundle
 
+[Factory Operations](https://hilecuong.github.io/fabricvision-qc/modules/operations/) offers a local sample shift and a separate staff workflow for assigned shifts. Choose **Try a sample shift → B001 → Recheck → Release**. The hold remains in first-pass yield and the defect report after the bundle moves to Cutting. It does not import the seeded staff demo, shared rooms or browser records. See the [setup, security model, metric definitions and tests](server/operations.md).
+
 The [staff shift log](https://hilecuong.github.io/fabricvision-qc/modules/bundles/staff.html?lang=en) requires an assigned account. Each phone checks the server every 2.5 seconds while the page is visible. A supervisor can close the browser without ending a shift. See [roles and setup](server/README.md). The public QR demo below works without an account.
 
 [Theo dõi bó hàng bằng tiếng Việt](https://hilecuong.github.io/fabricvision-qc/modules/bundles/?lang=vi) · Máy thứ nhất chọn **Mở ca chung → Mời bằng QR**. Máy khác dùng camera điện thoại quét mã mời, mở liên kết và bấm **Vào ca chung**. Sau đó dùng **Quét tem QR** trên trang để mở bó hàng. Kiểm tra đúng mã và số lượng trước khi bấm **Xác nhận đã nhận**. Giữ trang máy chủ mở và xuất báo cáo trước khi kết thúc ca. Mở ca mới sẽ dùng 40 bó mẫu riêng.
