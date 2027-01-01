@@ -88,3 +88,21 @@ dialog p,video{margin:10px 0}
 .attention{color:#924009;font-weight:600}
 @media(max-width:960px){#queue{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:650px){#queue{grid-template-columns:repeat(2,1fr)}.station{padding:9px}.priority button{margin-left:0}}
+#language{background:#ccf58a;color:#102d27;border:none}
+.quick{display:none}
+html[lang=vi] .quick{display:flex;gap:10px;margin-top:14px}
+.quick button{font-size:16px;flex:1}
+html[lang=vi] :is(h1,h2,.brand){letter-spacing:-.015em}
+html[lang=vi] :is(button,select,input){min-height:44px}
+html[lang=vi] #action button{flex:1 1 auto;font-size:16px}
+html[lang=vi] #route{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;font-size:14px}
+html[lang=vi] nav{gap:12px}
+@media(max-width:650px){
+  #language{order:-1}
+  nav .brand{width:auto;order:-2}
+  html[lang=vi] nav a:not(.brand){width:29%;text-align:center}
+  html[lang=vi] #card{scroll-margin:8px}
+  html[lang=vi] #metrics{grid-template-columns:repeat(2,1fr)}
+  html[lang=vi] .exports button{font-size:13px;padding:6px}
+  html[lang=vi] #code{font-size:16px}
+}

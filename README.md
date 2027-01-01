@@ -20,6 +20,8 @@ Filter the register to one lot and date, then choose **Preview lot in SPC**. Onl
 
 ## Follow one bundle
 
+[Theo dõi bó hàng bằng tiếng Việt](https://hilecuong.github.io/fabricvision-qc/modules/bundles/?lang=vi) · Chọn **Quét mã QR** hoặc nhập mã bó. Kiểm tra đúng mã và số lượng trước khi bấm **Xác nhận đã nhận**. Đổi ngôn ngữ trên thanh đầu trang để giữ nguyên lịch sử. Đây là bản mô phỏng, dữ liệu chỉ lưu trong trình duyệt trên từng thiết bị.
+
 Open [B003](https://hilecuong.github.io/fabricvision-qc/modules/bundles/#B003) and choose **NG · Hold**. The card opens a bundle-specific NCR and blocks transfer. Record rework, pass reinspection and send the bundle to Cutting. Advance the clock twice before confirming receipt to see a 30-minute delay. The first-pass yield still reflects the failed check.
 
 Alternatively, save a decision on Sample A and use **Link this check to demo bundle B003**. Confirm the decision on the card. Reset the bundle demo first if B003 has already been inspected.

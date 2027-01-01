@@ -4,18 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Bundle tracking · FabricVision</title>
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="style.css?v=4">
 <script defer src="vendor/qrcode.js"></script>
 <script defer src="../../xlsx.js"></script>
 <script defer src="flow.js?v=3"></script>
-<script defer src="app.js?v=3"></script>
+<script defer src="language.js?v=4"></script>
+<script defer src="app.js?v=4"></script>
 </head>
 <body>
-<header><nav><a class="brand" href="../../index.html">Fabric<span>Vision</span></a><a href="../../index.html#inspection">Inspection</a><a href="../database/index.html">QC records</a><a href="../production-planning/">Planning</a></nav>
+<header><nav><a class="brand" href="../../index.html">Fabric<span>Vision</span></a><a href="../../index.html#inspection">Inspection</a><a href="../database/index.html">QC records</a><a href="../production-planning/">Planning</a><button id="language">Tiếng Việt</button></nav>
 <div class="top"><div><small>WO-2027-001　 /　 LOT L01</small><h1>Bundle tracking</h1>
 <p>Sportswear tee　·　Size M　·　40 bundles of 25 pieces</p></div>
 <div class="clock">Demo clock <b id="clock"></b><button id="advance">+15 min</button></div></div></header>
 <main>
+<div class="quick"><button class="primary" id="quick-scan">Quét tem QR</button><button id="quick-entry">Nhập mã bó</button></div>
 <section id="tutorial"><div><b>Try a quality hold</b><p id="tip">Open B003, report a hole and see why the bundle cannot move to Cutting.</p></div><button id="try">Try B003 →</button></section>
 <div id="metrics"></div>
 <div class="line priority"><span id="priority" aria-live="polite"></span><a href="#handoffs">Compare stations ↓</a></div>

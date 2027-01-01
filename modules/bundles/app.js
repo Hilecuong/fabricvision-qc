@@ -5,9 +5,10 @@ const key="fv.bundle.demo.1";
 let state=example(), stored=null, selected="B003", review=null;
 const current=()=>state.rows.find(b=>b.id===selected);
 const clock=t=>[Math.floor(t/60),t%60].map(v=>String(v).padStart(2,"0")).join(":");
-const format=x=>x==null?"—":Number(x.toFixed(1)).toString();
+const unit=()=>vi?" phút":" min";
+const format=x=>x==null?"—":Number(x.toFixed(1)).toLocaleString(vi?"vi-VN":"en-US");
 function warning(){
-  $("storage").textContent="Storage unavailable. Changes stay in this tab until reload.";
+  $("storage").textContent=t("Storage unavailable. Changes stay in this tab until reload.");
 }
 try {
   stored=localStorage.getItem(key);
@@ -26,7 +27,7 @@ window.addEventListener("storage",e=>{if(e.key===key) location.reload()});
 window.addEventListener("pageshow",e=>{if(e.persisted)location.reload()});
 function element(tag,text,style){
   const node=document.createElement(tag);
-  node.textContent=text;
+  node.textContent=t(text);
   if(style)node.className=style;
   return node;
 }
@@ -51,19 +52,20 @@ function register(){
     const tr=rows.insertRow();
     if(selected===b.id)tr.className="active";
     tr.insertCell().append(element("button",b.id));
-    tr.insertCell().textContent=stages[b.stage];
-    tr.insertCell().textContent=b.status==="Waiting"?waiting(b,state.time)+" min":"—";
+    tr.insertCell().textContent=t(stages[b.stage]);
+    tr.insertCell().textContent=b.status==="Waiting"?waiting(b,state.time)+unit():"—";
     tr.insertCell().append(badge(b));
     tr.onclick=()=>openCard(b.id);
   }
   if(!rows.children.length){
     const cell=rows.insertRow().insertCell();
-    cell.colSpan=4;cell.textContent="No matching bundles. Try All bundles.";
+    cell.colSpan=4;cell.textContent=t("No matching bundles. Try All bundles.");
   }
 }
 function qrText(id){
   const url=new URL("./",location.href);
   url.hash=id;
+  if(vi)url.searchParams.set("lang","vi");
   return url.href;
 }
 function label(id){
@@ -74,22 +76,22 @@ function label(id){
 }
 function controls(b){
   const panel=$("action");
-  const title=b.ncr?b.ncr+" · "+b.status:stages[b.stage]+" · "+b.status;
+  const title=(b.ncr||t(stages[b.stage]))+" · "+t(b.status);
   panel.replaceChildren(element("b",title));
-  if(b.ncr)panel.append(element("p","Transfer locked until QC passes reinspection."));
-  if(b.status==="Completed"){panel.append(element("p","Packed and complete."));return}
+  if(b.ncr)panel.append(element("p",t("Transfer locked until QC passes reinspection.")));
+  if(b.status==="Completed"){panel.append(element("p",t("Packed and complete.")));return}
   const actions=allowed(b);
   const buttons=element("div","");
   const options=element("select","");
   if(actions.includes("Hold")||b.ncr){
     const repairs=actions.includes("Rework");
-    options.setAttribute("aria-label",repairs?"Corrective action":"Defect");
+    options.setAttribute("aria-label",t(repairs?"Corrective action":"Defect"));
     for(const item of repairs?["Replaced affected pieces","Repaired affected pieces"]:["Hole","Stain","Other"])
-      options.add(new Option(item,item));
+      options.add(new Option(t(item),item));
     if(b.ncr&&!repairs) options.value=b.events.find(e=>e.ncr===b.ncr).note.split(" · ")[0];
     panel.append(options);
   }
-  const labels={Pass:"OK · Pass",Hold:"NG · Hold",Rework:"Record rework",Release:"Recheck OK · Release","Fail again":"Still NG",Receive:"Confirm receipt",Send:"Send to "+stages[b.stage+1],Finish:b.stage===5?"Complete packing":"Finish "+stages[b.stage]};
+  const labels={Pass:"OK · Pass",Hold:"NG · Hold",Rework:"Record rework",Release:t("Recheck OK · Release"),"Fail again":"Still NG",Receive:"Confirm receipt",Send:(vi?"Chuyển sang ":"Send to ")+t(stages[b.stage+1]),Finish:b.stage===5?"Complete packing":(vi?"Đã làm xong khâu ":"Finish ")+t(stages[b.stage])};
   function commit(action,note){
     if(b!==current()||state.time>=1439)return;
     step(b,state.time+1,action,note);
@@ -101,14 +103,14 @@ function controls(b){
     if(review){
       const {decision,defect,sample,threshold,flagged}=review;
       const note=[defect||"OK",sample,"threshold "+threshold,flagged?"AI flagged":"No flag"].join(" · ");
-      panel.append(element("p",note));
-      const apply=element("button","Apply "+decision+" to B003","primary");
+      panel.append(element("p",noteText(note)));
+      const apply=element("button",vi?"Ghi "+decision+" cho B003":"Apply "+decision+" to B003","primary");
       apply.onclick=()=>commit(decision==="NG"?"Hold":"Pass",note);
       panel.append(apply);
     }
-    const link=element("a","Review a fabric sample →");
+    const link=element("a",t("Review a fabric sample →"));
     link.href="../../index.html#inspection";
-    panel.append(element("p","Use a demo decision below or link a saved inspection."),link);
+    panel.append(element("p",t("Use a demo decision below or link a saved inspection.")),link);
   }
   for(const action of actions){
     const button=element("button",labels[action],["Hold","Fail again"].includes(action)?"warn":"primary");
@@ -118,7 +120,7 @@ function controls(b){
   panel.append(buttons);
   if(state.time>=1439){
     panel.querySelectorAll("button").forEach(btn=>btn.disabled=true);
-    panel.append(element("p","Shift ended. Export and reset the demo."));
+    panel.append(element("p",t("Shift ended. Export and reset the demo.")));
   }
 }
 function handoffs(trips){
@@ -126,10 +128,10 @@ function handoffs(trips){
   const oldest=stations.flatMap(s=>s.open).sort((a,b)=>a.sent-b.sent||a.id.localeCompare(b.id))[0];
   $("priority").replaceChildren();
   if(oldest){
-    const button=element("button",oldest.id+" → "+stages[oldest.to]+" · "+oldest.minutes+" min");
+    const button=element("button",oldest.id+" → "+t(stages[oldest.to])+" · "+oldest.minutes+unit());
     button.onclick=()=>lookup(oldest.id);
-    $("priority").append("Longest wait ",button);
-  }else $("priority").textContent="All dispatched bundles received";
+    $("priority").append(vi?"Chờ lâu nhất ":"Longest wait ",button);
+  }else $("priority").textContent=t("All dispatched bundles received");
   const peak=Math.max(1,...stations.map(s=>s.open.length));
   $("queue").replaceChildren(...stations.map(s=>{
     const button=element("button","","station");
@@ -143,9 +145,9 @@ function handoffs(trips){
     fill.append(overdue);
     track.append(fill);
     button.append(element("b",s.name),track,
-      element("span",s.open.length+" waiting · "+s.delayed+" delayed",s.delayed?"attention":""),
-      element("span",s.open.length?"Open "+s.open[0].id+" →":"Queue clear"),
-      element("span",s.count?"Avg. "+format(s.mean)+" min · "+s.lateReceipts+"/"+s.count+" late receipts":"No receipts yet","summary"));
+      element("span",s.open.length+(vi?" bó chờ · ":" waiting · ")+s.delayed+(vi?" bó trễ":" delayed"),s.delayed?"attention":""),
+      element("span",s.open.length?(vi?"Mở ":"Open ")+s.open[0].id+" →":"Queue clear"),
+      element("span",s.count?(vi?"TB ":"Avg. ")+format(s.mean)+unit()+" · "+s.lateReceipts+"/"+s.count+(vi?" lượt nhận trễ":" late receipts"):"No receipts yet","summary"));
     return button;
   }));
 }
@@ -159,32 +161,32 @@ function render(){
     box.append(element("strong",value));
     $("metrics").append(box);
   }
-  $("more").textContent="Average lead time "+format(m.lead)+" min · Throughput "+format(m.rate)+" pcs/h · On time "+format(m.onTime)+"%";
+  $("more").textContent=vi?`Hoàn thành trung bình ${format(m.lead)} phút · Năng suất ${format(m.rate)} chiếc/giờ · Đúng hạn ${format(m.onTime)}%`:"Average lead time "+format(m.lead)+" min · Throughput "+format(m.rate)+" pcs/h · On time "+format(m.onTime)+"%";
   register();
   const trips=Bundles.transfers(state);
   handoffs(trips);
   const b=current();
-  $("selected").textContent=b.id+" · "+size+" pcs";
+  $("selected").textContent=b.id+" · "+size+(vi?" chiếc":" pcs");
   $("badge").replaceChildren(badge(b));
   $("qr").innerHTML=label(b.id);
   $("route").replaceChildren(...stages.map((s,i)=>element("span",s,i<b.stage||b.status==="Completed"?"past":i===b.stage?"current":"")));
   controls(b);
   $("history").replaceChildren(...b.events.slice().reverse().map(e=>{
     const item=element("li","");
-    const text=element("div",stages[e.stage]+" · "+e.action);
+    const text=element("div",t(stages[e.stage])+" · "+t(e.action));
     const trip=e.action==="Receive"&&trips.find(t=>t.id===b.id&&t.to===e.stage&&t.received===e.time);
-    const duration=trip&&("From "+stages[trip.from]+" · "+trip.minutes+" min"+(trip.delayed?" · Late receipt":""));
-    text.append(element("p",[e.ncr,e.note,duration].filter(Boolean).join(" · "),trip?.delayed?"attention":""));
+    const duration=trip&&((vi?"Từ ":"From ")+t(stages[trip.from])+" · "+trip.minutes+unit()+(trip.delayed?(vi?" · Nhận trễ":" · Late receipt"):""));
+    text.append(element("p",[e.ncr,noteText(e.note),duration].filter(Boolean).join(" · "),trip?.delayed?"attention":""));
     item.append(element("time",clock(e.time)),text);
     return item;
   }));
   const demo=state.rows[2];
-  $("tip").textContent=demo.ncr?"B003 is locked. Record rework, then recheck before release.":demo.stage===0&&demo.status==="Processing"?"Choose NG · Hold on B003 to open a report and block transfer.":demo.status==="Ready"?"Send B003 to the next station, then confirm receipt.":"Check the time-stamped handoff in B003’s history.";
+  $("tip").textContent=demo.ncr?t("B003 is locked. Record rework, then recheck before release."):demo.stage===0&&demo.status==="Processing"?t("Choose NG · Hold on B003 to open a report and block transfer."):demo.status==="Ready"?t("Send B003 to the next station, then confirm receipt."):t("Check the time-stamped handoff in B003’s history.");
 }
 
 function lookup(value){
   const id=String(value).trim().split("#").pop().toUpperCase();
-  if(!state.rows.some(b=>b.id===id)||!(value.trim().toUpperCase()===id||value===qrText(id)))return false;
+  if(!state.rows.some(b=>b.id===id)||!(value.trim().toUpperCase()===id||value===qrText(id)||value===new URL("./#"+id,location.href).href||value===new URL("./?lang=vi#"+id,location.href).href))return false;
   $("filter").selectedIndex=0;
   $("message").textContent="";
   $("code").value="";
@@ -193,13 +195,19 @@ function lookup(value){
 }
 $("lookup").onsubmit=e=>{
   e.preventDefault();
-  if(!lookup($("code").value))$("message").textContent="Unknown bundle. Enter B001 to B040.";
+  if(!lookup($("code").value))$("message").textContent=t("Unknown bundle. Enter B001 to B040.");
 };
 $("filter").onchange=register;
+$("quick-scan").onclick=()=>$("scan").click();
+$("quick-entry").onclick=()=>{
+  $("code").focus();
+  $("code").select();
+  $("lookup").scrollIntoView({block:"center"});
+};
 $("try").onclick=()=>lookup("B003");
 $("advance").onclick=()=>{state.time=Math.min(1439,state.time+15);save()};
 $("reset").onclick=()=>{
-  if(!confirm("Reset the 40 simulated bundles and their history in this browser?"))return;
+  if(!confirm(t("Reset the 40 simulated bundles and their history in this browser?")))return;
   state=example();review=null;lookup("B003");save();
 };
 $("qr").onclick=()=>{
@@ -221,19 +229,22 @@ function events(){
   return [["Order","Lot","Bundle","Pieces","Time","Station","Action","Report","Note"],...state.rows.flatMap(b=>b.events.map(e=>[order,"L01",b.id,size,clock(e.time),stages[e.stage],e.action,e.ncr||"",e.note]))];
 }
 function transferRows(){
-  return [["Order","Bundle","From","To","Sent","Received","Minutes","Status","Delay 30+ min","As of"],
+  return [["Order","Bundle","From","To","Sent",vi?"Giờ nhận":"Received","Minutes","Status","Delay 30+ min","As of"],
     ...Bundles.transfers(state).map(t=>[order,t.id,stages[t.from],stages[t.to],clock(t.sent),
       t.received==null?"":clock(t.received),t.minutes,t.received==null?"Waiting":"Received",t.delayed?"Yes":"No",clock(state.time)])];
 }
+function translatedRows(table){
+  return vi?table.map(row=>row.map(v=>typeof v==="string"?noteText(v):v)):table;
+}
 function csv(name,table){
-  const rows=table.map(row=>row.map(v=>'"'+String(v).replaceAll('"','""')+'"').join(","));
+  const rows=translatedRows(table).map(row=>row.map(v=>'"'+String(v).replaceAll('"','""')+'"').join(","));
   download(name+".csv",new Blob(["\ufeff"+rows.join("\r\n")],{type:"text/csv;charset=utf-8"}));
 }
 $("csv").onclick=()=>csv(order,events());
 $("trips").onclick=()=>csv(order+"-transfers",transferRows());
 $("excel").onclick=()=>{
   const register=[["Order","Bundle","Lot","Size","Pieces","Station","Status","Waiting minutes","Open NCR"],...state.rows.map(b=>[order,b.id,"L01","M",size,stages[b.stage],b.status,waiting(b,state.time),b.ncr||""])];
-  download(order+".xlsx",snapshot({Register:register,History:events(),Transfers:transferRows()}));
+  download(order+".xlsx",snapshot({[t("Register")]:translatedRows(register),[t("History")]:translatedRows(events()),[t("Transfers")]:translatedRows(transferRows())}));
 };
 const reader=$("reader"),video=reader.querySelector("video"),canvas=document.createElement("canvas");
 const ctx=canvas.getContext("2d",{willReadFrequently:true});
@@ -267,13 +278,13 @@ function decode(source,w,h){
   if(result&&lookup(result.data)){
     stop();reader.close();return;
   }
-  if(result||source!==video)$("feedback").textContent="No matching label. Try a clearer image or enter the bundle ID.";
+  if(result||source!==video)$("feedback").textContent=t("No matching label. Try a clearer image or enter the bundle ID.");
 }
 $("scan").onclick=async()=>{
   const turn=++session;
   reader.showModal();
   $("image").value="";
-  $("feedback").textContent="Point the camera at a FabricVision label.";
+  $("feedback").textContent=t("Point the camera at a FabricVision label.");
   try{
     await loadDecoder();
     if(turn!==session)return;
@@ -283,8 +294,8 @@ $("scan").onclick=async()=>{
     timer=setInterval(()=>{if(video.readyState>=2)decode(video,video.videoWidth,video.videoHeight)},220);
   }catch{
     if(turn===session)$("feedback").textContent=window.jsQR
-      ?"Camera unavailable. Choose a label image or close and type an ID."
-      :"Scanner unavailable. Close and retry or enter a bundle ID.";
+      ?t("Camera unavailable. Choose a label image or close and type an ID.")
+      :t("Scanner unavailable. Close and retry or enter a bundle ID.");
   }
 };
 $("image").onchange=async e=>{
@@ -292,7 +303,7 @@ $("image").onchange=async e=>{
   if(!file)return;
   stop();
   const turn=session;
-  $("feedback").textContent="Reading label…";
+  $("feedback").textContent=t("Reading label…");
   try{
     await loadDecoder();
     if(turn!==session||!reader.open)return;
@@ -300,7 +311,20 @@ $("image").onchange=async e=>{
     try{
       if(turn===session&&reader.open)decode(bitmap,bitmap.width,bitmap.height);
     }finally{bitmap.close()}
-  }catch{if(turn===session)$("feedback").textContent="Could not read the image. Try PNG or JPEG."}
+  }catch{if(turn===session)$("feedback").textContent=t("Could not read the image. Try PNG or JPEG.")}
+};
+$("language").onclick=()=>{
+  const choice=$("action").querySelector("select")?.value;
+  vi=!vi;
+  try{localStorage.setItem(languageKey,vi?"vi":"en")}catch{}
+  const url=new URL(location.href);
+  url.searchParams.set("lang",vi?"vi":"en");
+  history.replaceState(null,"",url);
+  $("message").textContent="";
+  translatePage();
+  render();
+  if(choice)$("action").querySelector("select").value=choice;
+  if($("storage").textContent)warning();
 };
 if(location.hash==="#review"){
   try{
@@ -309,7 +333,7 @@ if(location.hash==="#review"){
     if(r&&["OK","NG"].includes(r.decision)&&/^Sample [A-Z]$/.test(r.sample)&&/^[01]\.\d\d$/.test(r.threshold)&&/^[A-Za-z -]{0,50}$/.test(r.defect))review=r;
   }catch{warning()}
   if(!review||state.rows[2].stage!==0||state.rows[2].status!=="Processing"){
-    $("message").textContent="B003 needs a fresh fabric check. Reset the demo and save a new review.";
+    $("message").textContent=t("B003 needs a fresh fabric check. Reset the demo and save a new review.");
     review=null;
   }
   openCard("B003");
