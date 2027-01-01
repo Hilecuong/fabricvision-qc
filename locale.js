@@ -22,6 +22,11 @@
     if(language!=="vi"||typeof source!=="string"||!/[A-Za-z]/.test(source))return source;
     const key=clean(source);
     let out=Object.hasOwn(words,key)?words[key]:null;
+    // The line report joins separate messages. Match each sentence independently.
+    if(out===null&&key.startsWith("Constraint · ")){
+      const sentences=key.split(/(?<=\.) (?=[A-Z])/);
+      if(sentences.length>1)out=sentences.map(translate).join(" ");
+    }
     if(out===null&&key.length<500){
       for(const [regex,translated] of templates){
         const fields=key.match(regex);
@@ -32,6 +37,8 @@
       }
     }
     if(out===null)out=fragment(key);
+    if(location.pathname.includes("/production-planning/"))
+      out=out.replace(/\bD(\d{1,2}) (?=\d\d:\d\d)/g,"ngày $1 ");
     return out===key?source:source.replace(/\S[\s\S]*\S|\S/,()=>out);
   }
   // Keep the original label per node. Redrawn charts and form controls can replace it at any time.

@@ -74,7 +74,7 @@ const vietnamese = {
   "Still NG": "Vẫn lỗi · Giữ lại",
   "Confirm receipt": "Xác nhận đã nhận",
   "Complete packing": "Đóng gói xong",
-  "Review a fabric sample →": "Kiểm ảnh vải mẫu (tiếng Anh) →",
+  "Review a fabric sample →": "Kiểm tra mẫu vải →",
   "Use a demo decision below or link a saved inspection.": "Chọn kết quả kiểm bên dưới hoặc lấy kết quả từ trang kiểm vải.",
   "Shift ended. Export and reset the demo.": "Hết ca. Hãy tải báo cáo rồi đặt lại bản thử.",
   "All dispatched bundles received": "Đã nhận đủ các bó đã chuyển",
