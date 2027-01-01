@@ -52,6 +52,8 @@ function translate(){
  set("lang",vietnamese?"EN":"VI");
 }
 translate();
+$("welcome").hidden=false;
+$("login").hidden=false;
 if(!config?.url||!config?.key){
  $("login").hidden=true;set("notice",t("Unavailable"));
 }

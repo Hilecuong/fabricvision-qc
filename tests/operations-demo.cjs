@@ -13,6 +13,7 @@ async function test(base){
    const fits=async()=>assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),String(width));
    await p.goto(base+"/?lang="+lang,{waitUntil:"domcontentloaded"});
    await p.locator('a[href="modules/operations/"]').click();
+   await p.waitForLoadState("domcontentloaded");
    await p.waitForSelector("#demo");
    assert.equal(await p.getAttribute("html","lang"),lang);
    await fits();
