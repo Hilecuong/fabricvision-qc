@@ -14,7 +14,7 @@ async function test(base){
       p.setDefaultTimeout(12000);
       p.on("pageerror",e=>errors.push(e.message));
       // Substitute only the identity provider and HTTP transport. Execute the real SQL.
-      await p.route("**/staff-config.js",r=>r.fulfill({contentType:"application/javascript",body:"window.FV_STAFF={url:location.origin,key:'test'}"}));
+      await p.route(/\/staff-config\.js(\?.*)?$/,r=>r.fulfill({contentType:"application/javascript",body:"window.FV_STAFF={url:location.origin,key:'test'}"}));
       await p.route("**/auth/v1/**",r=>r.fulfill({json:{access_token:String(user)}}));
       await p.route("**/rest/v1/rpc/fv_shift",async r=>{
         const {op,args}=r.request().postDataJSON();
