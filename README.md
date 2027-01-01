@@ -24,6 +24,8 @@ Filter the register to one lot and date, then choose **Preview lot in SPC**. Onl
 
 ## Follow one bundle
 
+For a separate server-backed workflow, see [staff shifts and access control](server/README.md). The staff sign-in link appears after a Supabase project is configured. The public demo below continues to work without an account.
+
 [Theo dõi bó hàng bằng tiếng Việt](https://hilecuong.github.io/fabricvision-qc/modules/bundles/?lang=vi) · Máy thứ nhất chọn **Mở ca chung → Mời bằng QR**. Máy khác dùng camera điện thoại quét mã mời, mở liên kết và bấm **Vào ca chung**. Sau đó dùng **Quét tem QR** trên trang để mở bó hàng. Kiểm tra đúng mã và số lượng trước khi bấm **Xác nhận đã nhận**. Giữ trang máy chủ mở và xuất báo cáo trước khi kết thúc ca. Mở ca mới sẽ dùng 40 bó mẫu riêng.
 
 Open [B003](https://hilecuong.github.io/fabricvision-qc/modules/bundles/#B003) and choose **NG · Hold**. The card opens a bundle-specific NCR and blocks transfer. Record rework, pass reinspection and send the bundle to Cutting. Advance the clock twice before confirming receipt to see a 30-minute delay. The first-pass yield still reflects the failed check.

@@ -1,0 +1,21 @@
+[hidden]{display:none!important}
+main,.top,nav{max-width:800px}
+main{padding-bottom:50px}
+#notice{padding:12px 0;font-weight:600;color:#166145}
+#notice.error{color:#942c0d}
+#login{display:grid;gap:16px;max-width:430px;margin:16px auto}
+#login input,#grant input,#create input,#shift{display:block;width:100%;margin-top:5px}
+#grant label,#create label{flex:1 1 175px}
+input,select,button{font-size:16px;max-width:100%;min-height:44px}
+#shift{margin-bottom:8px}
+form,#rows,#waiting,#buttons{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0;align-items:end}
+#code{width:100px}
+#waiting button{background:#fdf3d5}
+#cardTitle{display:block;font-size:20px}
+#buttons button{flex:1}
+#rows button{flex:1 1 170px}
+#log{padding:0;list-style:none}
+#log li{padding:10px 0;border-bottom:1px solid #dfe9e4}
+#tag svg{width:min(250px,100%);height:auto}
+#admin{margin:0 0 12px}
+#identity{margin-top:10px}
