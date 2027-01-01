@@ -24,9 +24,9 @@ async function check(base){
     assert.equal(await page.locator("#rows button").count(),4);
     await click("Mở B003 →");
     await page.selectOption("#action select","Stain");
-    await click("English");
+    await page.selectOption("#locale","en");
     assert.equal(await page.inputValue("#action select"),"Stain");
-    await click("Tiếng Việt");
+    await page.selectOption("#locale","vi");
     await click("NG · Tạm giữ");
     await page.reload();
     assert.match(await page.innerText("#history"),/Vết bẩn/);
@@ -50,7 +50,7 @@ async function check(base){
       assert.equal(await file.failure(),null);
       if(process.env.FV_SHOTS)await file.saveAs(process.env.FV_SHOTS+"/vi-"+file.suggestedFilename());
     }
-    await click("English");
+    await page.selectOption("#locale","en");
     assert.match(await page.innerText("#history"),/Replaced affected pieces/);
     assert.deepEqual(errors,[]);
     console.log("PASS VI handoff, filters, recheck, QR, bilingual history, exports, four widths",base);

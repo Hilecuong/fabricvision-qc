@@ -4,6 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Production dashboard · FabricVision</title>
+<link rel="stylesheet" href="locale.css">
+<script defer src="vi.js"></script>
+<script defer src="locale.js"></script>
+
   <link rel="stylesheet" href="production.css">
 </head>
 <body>
@@ -17,7 +21,7 @@
     <a href="improvement.html">OEE &amp; Kaizen</a>
     <a href="modules/digital-twin/index.html">Digital twin</a>
     <a href="modules/production-planning/index.html">Gantt planner</a>
-  </nav>
+  <select translate="no" id="locale" aria-label="Language / Ngôn ngữ"><option value="en" lang="en">English</option><option value="vi" lang="vi">Tiếng Việt</option></select></nav>
   <div class="intro">
     <div><small>SIMULATION &nbsp; / &nbsp; T-SHIRT LINE 01</small>
       <h1>Production dashboard</h1>
@@ -186,17 +190,13 @@
       </div>
       <p>Choose a column to apply its route and replace Trial WIP. Current queues and shift inputs stay fixed.</p>
       <details class="case-guide">
-        <summary>Quick guide / Hướng dẫn nhanh</summary>
+        <summary>Quick guide</summary>
         <ol>
-          <li>Choose Original Layout. Note the distance per bundle and lead time per piece.
-            <p lang="vi">Chọn cột đầu. Xem quãng đường mỗi bó hàng và tổng thời gian của một sản phẩm.</p></li>
-          <li>Choose U-shaped Layout. The queues stay the same. Which time changes?
-            <p lang="vi">Chọn cột giữa. Lượng hàng chờ giữ nguyên. So sánh thời gian vận chuyển.</p></li>
-          <li>Choose 25% less WIP. Compare waiting time at the same throughput.
-            <p lang="vi">Chọn cột cuối. So sánh thời gian chờ với cùng sản lượng mỗi giờ.</p></li>
+          <li>Choose Original Layout. Note the distance per bundle and lead time per piece.</li>
+          <li>Choose U-shaped Layout. The queues stay the same. Which time changes?</li>
+          <li>Choose 25% less WIP. Compare waiting time at the same throughput.</li>
         </ol>
         <p>Undo last change restores the previous layout and any queues the action replaced.</p>
-        <p lang="vi">Bấm Undo last change để khôi phục mặt bằng và các giá trị Trial WIP vừa bị thay thế.</p>
       </details>
       <div id="caseColumns"></div>
       <div id="caseGrid"></div>

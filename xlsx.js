@@ -26,6 +26,7 @@ function zipWorkbook(files) {
   return new Blob([...parts,...directory,end.bytes],{type:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"});
 }
 function snapshot(tables) {
+  if(globalThis.FVRows) tables=Object.fromEntries(Object.entries(tables).map(([key,rows])=>[window.FVText(key),window.FVRows(rows)]));
   const base = "http://schemas.openxmlformats.org/";
   const main = base + "spreadsheetml/2006/main";
   const rel = base + "officeDocument/2006/relationships";

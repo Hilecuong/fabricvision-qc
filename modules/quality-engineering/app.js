@@ -129,9 +129,9 @@ function render() {
     btn.setAttribute("aria-pressed",i===selected);
     btn.querySelector("span").textContent="RPN "+p.before+" → "+p.after+(p.severe?" · High severity":"");
   });
-  for(const key of [...Object.keys(fields),...Object.keys(ratings),"evidence"]) el(key).value=r[key];
+  for(const key of [...Object.keys(fields),...Object.keys(ratings),"evidence"]) window.FVExample(el(key),r[key]);
   for(const key in costs) el(key).value=state.money[key];
-  r.whys.forEach((why,i)=>el("why"+i).value=why);
+  r.whys.forEach((why,i)=>window.FVExample(el("why"+i),why));
   write("rpn","Current RPN "+score.before+" → Projected "+score.after);
   write("warning",score.severe?"High severity (S ≥ 8). Escalate even when RPN is low.":"");
   write("subject",r.name+" · Explore possible causes");

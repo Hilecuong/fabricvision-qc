@@ -4,12 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Camera Lab · FabricVision</title>
+<link rel="stylesheet" href="../../locale.css">
+
+
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 <header><div class="wrap">
-<nav><a href="../../index.html">← Back to FabricVision</a><b>Fabric<span>Vision</span></b></nav>
+<nav><a href="../../index.html">← Back to FabricVision</a><b>Fabric<span>Vision</span></b><select translate="no" id="locale" aria-label="Language / Ngôn ngữ"><option value="en" lang="en">English</option><option value="vi" lang="vi">Tiếng Việt</option></select></nav>
 <small>CAMERA LAB &nbsp; / &nbsp; HOLE TRACKING</small>
 <h1>Count crossings on moving fabric</h1>
 <p>Follow each suspected hole across the line. Repeated boxes on the same track count once.</p>
@@ -72,5 +75,6 @@
 <p>Tracks expire after 0.9 seconds without a match. Fast motion, long gaps or overlapping holes can change counts. Check suspected defects manually. <a href="../../webcam-notices.txt">Model and runtime credits</a></p>
 </section>
 </main>
+<script src="../../vi.js"></script><script src="../../locale.js"></script>
 <script src="tracking.js"></script><script src="app.js"></script>
 </body></html>

@@ -18,7 +18,7 @@ function workbookBytes(rows) {
       const key = token.startsWith("0.") ? String(Math.round(Number(token)*10000)) : token;
       return substitute.has(key) ? ">" + substitute.get(key) + "<" : s;
     });
-    files[path] = xml;
+    files[path] = xml.replace(/>(Defect Pareto|NG count|Cumulative|Defect|Share)</g, (_,label)=>">"+window.FVText(label)+"<");
   }
   return zipWorkbook(files);
 }

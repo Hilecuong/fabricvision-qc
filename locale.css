@@ -1,0 +1,20 @@
+#locale{font:600 14px/1.4 "Segoe UI",Arial,sans-serif;background:#fff;color:#164e3e;min-height:40px;width:auto;max-width:100%;padding:8px 10px;border:1px solid #b2cdbf;border-radius:8px;cursor:pointer;flex:0 0 auto}
+.live-nav{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+html body header nav{flex-wrap:wrap;row-gap:10px}
+html[lang=vi] body :is(h1,h2,h3){letter-spacing:-.018em;line-height:1.22}
+html[lang=vi] body .nav-links{flex-wrap:wrap;gap:8px 14px}
+html[lang=vi] :is(button,summary,th,td,label){overflow-wrap:anywhere}
+html[lang=vi] body .mast nav{padding-block:12px}
+html[lang=vi] body .mast .nav-links{max-width:600px}
+@media(max-width:850px){
+  html body .mast nav .nav-links{width:100%;order:5}
+  html body .mast nav .brand{margin-right:auto}
+  html[lang=vi] body .mast .nav-links{display:flex;justify-content:flex-start;max-width:none}
+  html[lang=vi] body .mast .nav-link:nth-child(4){margin-left:0}
+}
+@media(max-width:600px){
+  html body nav #locale{font-size:14px;padding:6px}
+  html body .mast nav .live-link{order:4}
+  html body header nav{gap:10px}
+}
+@media print{#locale{display:none}}

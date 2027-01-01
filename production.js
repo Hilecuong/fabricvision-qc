@@ -182,7 +182,7 @@ function setCycles(times, action) {
   render();
 }
 
-for (const input of document.querySelectorAll("input, select")) {
+for (const input of document.querySelectorAll("input, select:not(#locale)")) {
   input.required = true;
   input.addEventListener("input", () => {
     if (["move","from","to"].includes(input.id) || input.id.startsWith("cycle")) {

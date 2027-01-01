@@ -50,7 +50,12 @@ async function test(page) {
   await page.click("#reset");
   assert.ok(await page.isDisabled("#undoCase"));
   await page.locator(".case-guide summary").click();
-  assert.ok(await page.locator('.case-guide [lang="vi"]').first().isVisible());
+  const guide=page.locator(".case-guide li").first();
+  assert.match(await guide.innerText(),/Choose Original Layout/);
+  await page.selectOption("#locale","vi");
+  assert.match(await guide.innerText(),/Chọn Bố trí ban đầu/);
+  assert.ok(await page.isDisabled("#undoCase"));
+  await page.selectOption("#locale","en");
   await page.locator(".case-guide summary").click();
   const bays = page.locator("#floor button");
   await bays.nth(5).click();

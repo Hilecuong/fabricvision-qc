@@ -239,7 +239,7 @@ function save(blob,ext){
   link.click();
   setTimeout(()=>URL.revokeObjectURL(link.href),2000);
 }
-$("csv").onclick=()=>save(new Blob([Planning.csv(Planning.sheet(plan))],{type:"text/csv;charset=utf-8"}),"csv");
+$("csv").onclick=()=>save(new Blob([Planning.csv(window.FVRows(Planning.sheet(plan)))],{type:"text/csv;charset=utf-8"}),"csv");
 $("excel").onclick=()=>{
   const c=state.config;
   save(snapshot({Orders:Planning.sheet(plan),Comparison:[["Rule","OT allowed","On time","Orders","Unscheduled","Late min","Setup min","OT min","OT VND"],

@@ -162,7 +162,7 @@ for(const node of document.querySelectorAll("[aria-label],[placeholder]")){
 }
 function translatePage(){
   document.documentElement.lang=vi?"vi":"en";
-  document.getElementById("language").textContent=vi?"English":"Tiếng Việt";
+  document.getElementById("locale").value=vi?"vi":"en";
   staticLabels.forEach(update=>update());
 }
 translatePage();

@@ -92,7 +92,7 @@ function draw(){
     ctx.fillStyle=color;ctx.fillRect(x,y,width,28*unit);
     ctx.fillStyle="#102d27";ctx.fillText(text,x+7*unit,y+21*unit);
   }
-  tag(direction()>0?"COUNT →":"← COUNT",w/2-52*unit,12*unit,"#ffffff");
+  tag(window.FVText(direction()>0?"COUNT →":"← COUNT"),w/2-52*unit,12*unit,"#ffffff");
   for(const t of visible){
     const {x,y,w:bw,h:bh,score}=t.box,color=t.counted?"#ccff77":t.hits<3?"#ffe4ac":"#ffffff";
     ctx.strokeStyle=color;ctx.lineWidth=3*unit;
@@ -291,6 +291,7 @@ $("file").onchange=e=>{
   e.target.value="";
   if(file)openSource(file);
 };
+document.getElementById("locale").addEventListener("change",draw);
 addEventListener("pagehide",()=>stop());
 document.addEventListener("visibilitychange",()=>{
   if(document.hidden && session)stop("Tab hidden. Inspection stopped.");

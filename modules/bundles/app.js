@@ -313,9 +313,9 @@ $("image").onchange=async e=>{
     }finally{bitmap.close()}
   }catch{if(turn===session)$("feedback").textContent=t("Could not read the image. Try PNG or JPEG.")}
 };
-$("language").onclick=()=>{
+$("locale").onchange=()=>{
   const choice=$("action").querySelector("select")?.value;
-  vi=!vi;
+  vi=$("locale").value==="vi";
   try{localStorage.setItem(languageKey,vi?"vi":"en")}catch{}
   const url=new URL(location.href);
   url.searchParams.set("lang",vi?"vi":"en");

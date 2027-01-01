@@ -215,7 +215,7 @@ async function downloadPareto(rows) {
   button.textContent = "Preparing Excel…";
   try {
     await Promise.all(["xlsx.js","pareto-workbook.js"].map(loadExportScript));
-    const url = URL.createObjectURL(workbookBytes(rows));
+    const url = URL.createObjectURL(workbookBytes(rows.map(([name,n])=>[window.FVText(name),n])));
     const a = document.createElement("a");
     a.href = url;
     a.download = "FabricVision-QC-Pareto.xlsx";
@@ -279,7 +279,7 @@ function downloadReviews() {
   const rows = reviewRows();
   const escape = value => '"' + String(value).replaceAll('"', '""') + '"';
   const url = URL.createObjectURL(new Blob(
-    ["\uFEFF" + rows.map(row => row.map(escape).join(",")).join("\r\n")], {type: "text/csv;charset=utf-8"}
+    ["\uFEFF" + window.FVRows(rows).map(row => row.map(escape).join(",")).join("\r\n")], {type: "text/csv;charset=utf-8"}
   ));
   const link = document.createElement("a");
   link.href = url;

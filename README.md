@@ -1,5 +1,9 @@
 # FabricVision – AI-Assisted Quality Inspection & Production Optimization
 
+[Tiếng Việt](https://hilecuong.github.io/fabricvision-qc/?lang=vi) · [English](https://hilecuong.github.io/fabricvision-qc/?lang=en)
+
+Choose a language in the top bar. The choice carries across all 11 pages in this browser. QC exports use localized headers and preserve the recorded values for reimport.
+
 [Open the demo](https://hilecuong.github.io/fabricvision-qc/) · [Camera](https://hilecuong.github.io/fabricvision-qc/live.html) · [Video benchmark](video-benchmark.csv)
 
 When I inspected cables, I used production records to trace defects back to a lot. I built FabricVision to explore how inspectors can check AI predictions and how production teams can reduce waiting time on a sewing line.

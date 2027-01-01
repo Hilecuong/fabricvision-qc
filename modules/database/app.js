@@ -261,7 +261,7 @@ function download(name,blob){
   setTimeout(()=>URL.revokeObjectURL(a.href),2000);
 }
 $("template").onclick=()=>download("QC-template.xlsx",snapshot({Records:[QC.columns]}));
-$("csv").onclick=()=>download("QC-records.csv",new Blob([QC.csv(QC.table(filtered))],{type:"text/csv;charset=utf-8"}));
+$("csv").onclick=()=>download("QC-records.csv",new Blob([QC.csv(window.FVRows(QC.table(filtered)))],{type:"text/csv;charset=utf-8"}));
 $("excel").onclick=()=>download("QC-records.xlsx",snapshot(QC.workbook(filtered)));
 function backupBlob(items){
   return new Blob([JSON.stringify({schemaVersion:1,records:items})],{type:"application/json"});

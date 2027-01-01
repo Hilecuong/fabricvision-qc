@@ -60,7 +60,7 @@ async function frame(session, token) {
   for(const b of kept) {
     const x=left+(b.x-dx)*sw/w,y=top+(b.y-dy)*sh/h;
     ctx.strokeRect(x,y,(b.right-b.x)*sw/w,(b.bottom-b.y)*sh/h);
-    ctx.fillText(names[b.cls]+" "+Math.round(100*b.score)+"%",Math.max(0,x),Math.max(18,y-3));
+    ctx.fillText(window.FVText(names[b.cls])+" "+Math.round(100*b.score)+"%",Math.max(0,x),Math.max(18,y-3));
   }
   byId("timing").textContent=Math.round(performance.now()-started)+" ms per detection update";
   byId("status").textContent="Live · "+kept.length+" suggested hole regions";

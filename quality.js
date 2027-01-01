@@ -195,8 +195,8 @@ el("lotForm").addEventListener("input", e => {if(e.target.id !== "lot") pendingL
 el("investigate").onclick = () => el("ncr").scrollIntoView();
 el("example").onclick = () => {
   el("defect").value = "Hole";
-  el("issue").value = "Sample case: holes along the collar seam on inspected pieces.";
-  el("hold").value = "Hold affected bundles and check adjacent bundles before release.";
+  window.FVExample(el("issue"),"Sample case: holes along the collar seam on inspected pieces.");
+  window.FVExample(el("hold"),"Hold affected bundles and check adjacent bundles before release.");
 };
 function fields(ids) {
   return Object.fromEntries(ids.map(id=>[id,text(id)]));
@@ -256,10 +256,10 @@ function register() {
 }
 el("examplePlan").onclick = () => {
   const hole = state.reports[active].defect === "Hole";
-  el("cause").value = hole ? "Sample trial: a damaged needle reproduced collar holes on test pieces." :
-    "Sample trial: the defect was reproduced using the previous workstation setup.";
-  el("correct").value = hole ? "Replace the needle and inspect first-off pieces." : "Restore the approved setup and inspect first-off pieces.";
-  el("prevent").value = "Add a start-of-shift check and train operators on the updated checklist.";
+  window.FVExample(el("cause"),hole ? "Sample trial: a damaged needle reproduced collar holes on test pieces." :
+    "Sample trial: the defect was reproduced using the previous workstation setup.");
+  window.FVExample(el("correct"),hole ? "Replace the needle and inspect first-off pieces." : "Restore the approved setup and inspect first-off pieces.");
+  window.FVExample(el("prevent"),"Add a start-of-shift check and train operators on the updated checklist.");
 };
 el("actionForm").onsubmit = e => {
   e.preventDefault();
@@ -314,7 +314,7 @@ el("export").onclick = () => {
   setTimeout(()=>URL.revokeObjectURL(a.href),2000);
 };
 el("reset").onclick = () => {
-  if (!confirm("Clear saved lots and reports in this demo tab?")) return;
+  if (!confirm(window.FVText("Clear saved lots and reports in this demo tab?"))) return;
   state = sample();
   active = -1;
   el("capa").dataset.current = "";

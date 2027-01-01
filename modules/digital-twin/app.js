@@ -172,7 +172,7 @@ for(const [id,key] of Object.entries({summary:"Shift",stations:"Stations",report
   $(id).onclick=()=>{
     stop();render();
     const data=Report.tables(trial), excel=id==="excel";
-    const blob=excel?snapshot(data):new Blob([Report.csv(data[key])],{type:"text/csv;charset=utf-8"});
+    const blob=excel?snapshot(data):new Blob([Report.csv(window.FVRows(data[key]))],{type:"text/csv;charset=utf-8"});
     const link=document.createElement("a");
     link.href=URL.createObjectURL(blob);
     link.download="FabricVision-"+key+(excel?".xlsx":".csv");

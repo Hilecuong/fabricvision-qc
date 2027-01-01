@@ -27,8 +27,8 @@ const QC=(()=>{
   }
   function normalize(row){
     const text=clean(row.flag).toLowerCase();
-    const flag=["yes","true","flag for review","1"].includes(text)?"Yes":
-      ["no","false","no defect flagged","0"].includes(text)?"No":["","unknown"].includes(text)?"Unknown":null;
+    const flag=["có","ai báo","cần kiểm lại","yes","true","flag for review","1"].includes(text)?"Yes":
+      ["không","không có cảnh báo","no","false","no defect flagged","0"].includes(text)?"No":["","unknown","chưa rõ"].includes(text)?"Unknown":null;
     if(!flag)throw Error("Model decision must be Yes, No or Unknown.");
     const input=clean(row.threshold);
     const threshold=input===""?null:Number(input);
@@ -77,7 +77,10 @@ const QC=(()=>{
   }
   function preview(source,defaults,existing){
     if(source.length<2||source.length>maxRows+1)throw Error("Provide a header and 1–5,000 records.");
-    const header=Array.from(source[0].cells,h=>clean(h).toLowerCase());
+    const header=Array.from(source[0].cells,h=>{
+      const key=clean(h).toLowerCase();
+      return columns.find(c=>globalThis.FV_VI?.[c]?.toLowerCase()===key)?.toLowerCase()||key;
+    });
     if(new Set(header).size!==header.length || header.some(h=>!h||!columns.some(c=>c.toLowerCase()===h)))
       throw Error("Unexpected, empty or repeated column. Use the Excel template.");
     if(!header.includes("sample")||!header.includes("qc decision"))throw Error("Missing Sample or QC decision.");
