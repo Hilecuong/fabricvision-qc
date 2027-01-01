@@ -26,7 +26,7 @@ async function run(){
     await page.goto("http://127.0.0.1:"+server.address().port+"/modules/digital-twin/");
     const click=id=>page.click("#"+id);
     const text=id=>page.innerText("#"+id);
-    assert.equal(await page.getAttribute("nav a","href"),"../../index.html");
+    assert.equal(await page.getAttribute("nav a","href"),"../../index.html#dashboard");
     await click("step");
     assert.match(await text("clock"),/00:00:32/);
     await click("play");

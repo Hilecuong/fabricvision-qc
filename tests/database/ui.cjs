@@ -32,7 +32,7 @@ serve(async base=>{
     await p.locator(".sample").last().click();await click("ok");
     const original=await download("download");
     await p.goto(url);await ready(p);
-    assert.equal(await p.getAttribute("nav a","href"),"../../index.html");
+    assert.equal(await p.getAttribute("nav a","href"),"../../index.html#dashboard");
     await p.evaluate(()=>localStorage.setItem("outside","untouched"));
     fs.writeFileSync(path.join(out,"QC-template.xlsx"),await download("template"));
     await click("demo");

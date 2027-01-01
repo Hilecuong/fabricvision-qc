@@ -2,6 +2,7 @@
 (()=>{
 const $=id=>document.getElementById(id), config=window.FV_STAFF;
 const vi={
+ Bundles:"Bó hàng",
  "Production floor":"Điều hành sản xuất","Factory Operations":"Vận hành nhà máy",
  "Interactive demo":"Ca mẫu","Follow a bundle from QC to cutting":"Theo dõi bó hàng từ kiểm vải đến cắt",
  "Open a hold, check the defect and release the bundle. Try it here without a staff account.":"Mở cảnh báo, kiểm lại lỗi rồi chuyển bó hàng sang tổ cắt. Không cần tài khoản.",
@@ -48,7 +49,8 @@ function translate(){
  document.documentElement.lang=vietnamese?"vi":"en";
  document.querySelectorAll("[data-t]").forEach(n=>n.textContent=t(n.dataset.t));
  if(preview){set("out",t("Exit demo"));set("refresh",t("Reset demo"))}
- document.querySelector("header a").href="../bundles/?lang="+(vietnamese?"vi":"en");
+ document.querySelector("header a").href="../../index.html?lang="+(vietnamese?"vi":"en")+"#dashboard";
+ $("bundles").href="../bundles/?lang="+(vietnamese?"vi":"en");
  set("lang",vietnamese?"EN":"VI");
 }
 translate();

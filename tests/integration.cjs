@@ -22,8 +22,9 @@ async function test(base) {
         await page.setViewportSize({width,height:900});
         assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),url+" "+width);
       }
-      await page.click('nav a[href="../../index.html"]');
-      await page.waitForURL(base+"/index.html");
+      await page.click('nav a[href="../../index.html#dashboard"]');
+      await page.waitForURL(base+"/index.html#dashboard");
+      await page.waitForSelector("#dashboard .hub-go");
     }
     await page.click(".modules summary");
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));

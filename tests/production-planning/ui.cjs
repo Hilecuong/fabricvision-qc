@@ -31,7 +31,7 @@ async function verify(){
       const fill=(k,v)=>page.fill('[name="'+k+'"]',v);
       const text=s=>page.innerText(s);
       const save=()=>click("#form .primary");
-      assert.equal(await page.getAttribute("nav a","href"),"../../index.html");
+      assert.equal(await page.getAttribute("nav a","href"),"../../index.html#dashboard");
       assert.match(await text("#metrics"),/2 \/ 4/);
       await page.focus("#rule-due");await page.keyboard.press("Enter");
       assert.match(await text("#metrics"),/3 \/ 4/);

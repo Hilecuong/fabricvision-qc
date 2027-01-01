@@ -48,7 +48,7 @@ serve(async base=>{
     const click=id=>p.click("#"+id);
     const value=id=>p.innerText("#"+id);
     const wait=pattern=>p.waitForFunction(text=>document.querySelector("#status").innerText.includes(text),pattern);
-    assert.equal(await p.getAttribute("nav a","href"),"../../index.html");
+    assert.equal(await p.getAttribute("nav a","href"),"../../index.html#dashboard");
     await p.focus("#step");await p.keyboard.press("Enter");
     assert.equal(await value("elapsed"),"0.1 s");
     await click("play");await p.waitForTimeout(240);await click("play");

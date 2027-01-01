@@ -92,3 +92,5 @@ meter::-webkit-meter-optimum-value{background:#16735a}
  section{border:0;padding:0}
  p{break-inside:avoid}
 }
+
+#bundles{margin:0 6px 0 0;font-size:.92rem;letter-spacing:0;text-decoration:underline;text-underline-offset:4px}

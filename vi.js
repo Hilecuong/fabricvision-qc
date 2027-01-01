@@ -1,5 +1,20 @@
 // UI labels and parameterized messages. Keep identifiers and model class IDs unchanged.
 window.FV_VI = {
+  "Dashboard": "Tổng quan",
+  "Explore FabricVision": "Khám phá FabricVision",
+  "Three demos · No sign-in required": "Ba bản dùng thử · Không cần đăng nhập",
+  "Computer Vision": "Thị giác máy tính",
+  "Industrial Engineering": "Kỹ thuật công nghiệp",
+  "Check a YOLO prediction and decide whether the fabric passes QC.": "Xem vùng YOLO đánh dấu và quyết định mẫu vải đạt hay không đạt.",
+  "Inspect a sample": "Kiểm tra mẫu vải",
+  "Camera and test results": "Camera và kết quả kiểm thử",
+  "Compare three layouts and see how travel and waiting affect lead time.": "So sánh ba phương án để xem quãng đường và thời gian chờ ảnh hưởng thế nào đến tiến độ.",
+  "Compare layouts": "So sánh bố trí chuyền",
+  "Planning and improvement": "Kế hoạch và cải tiến",
+  "Resolve a QC hold and follow bundle B001 from inspection to cutting.": "Xử lý cảnh báo và theo dõi bó B001 từ khâu kiểm vải đến tổ cắt.",
+  "Try a sample shift": "Thử ca mẫu",
+  "Bundle tracking and quality": "Theo dõi bó hàng và chất lượng",
+
   "FabricVision – AI-Assisted Quality Inspection & Production Optimization": "FabricVision – Kiểm tra chất lượng bằng AI và tối ưu sản xuất",
   "Main navigation": "Điều hướng chính",
   "Inspection": "Kiểm vải",

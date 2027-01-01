@@ -74,7 +74,8 @@ serve(async base=>{
       await fits();
       assert.deepEqual(errors,[]);
       await page.click("nav a:first-child");
-      await page.waitForURL(base+"/index.html");
+      await page.waitForURL(base+"/index.html#dashboard");
+      await page.waitForSelector("#dashboard .hub-go");
       await page.close();
       console.log("PASS",width,height);
     }
