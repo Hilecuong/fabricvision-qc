@@ -24,7 +24,7 @@ Filter the register to one lot and date, then choose **Preview lot in SPC**. Onl
 
 ## Follow one bundle
 
-[Theo dõi bó hàng bằng tiếng Việt](https://hilecuong.github.io/fabricvision-qc/modules/bundles/?lang=vi) · Chọn **Quét mã QR** hoặc nhập mã bó. Kiểm tra đúng mã và số lượng trước khi bấm **Xác nhận đã nhận**. Đổi ngôn ngữ trên thanh đầu trang để giữ nguyên lịch sử. Đây là bản mô phỏng, dữ liệu chỉ lưu trong trình duyệt trên từng thiết bị.
+[Theo dõi bó hàng bằng tiếng Việt](https://hilecuong.github.io/fabricvision-qc/modules/bundles/?lang=vi) · Máy thứ nhất chọn **Mở ca chung → Mời bằng QR**. Máy khác dùng camera điện thoại quét mã mời, mở liên kết và bấm **Vào ca chung**. Sau đó dùng **Quét tem QR** trên trang để mở bó hàng. Kiểm tra đúng mã và số lượng trước khi bấm **Xác nhận đã nhận**. Giữ trang máy chủ mở và xuất báo cáo trước khi kết thúc ca. Mở ca mới sẽ dùng 40 bó mẫu riêng.
 
 Open [B003](https://hilecuong.github.io/fabricvision-qc/modules/bundles/#B003) and choose **NG · Hold**. The card opens a bundle-specific NCR and blocks transfer. Record rework, pass reinspection and send the bundle to Cutting. Advance the clock twice before confirming receipt to see a 30-minute delay. The first-pass yield still reflects the failed check.
 
@@ -32,7 +32,9 @@ Alternatively, save a decision on Sample A and use **Link this check to demo bun
 
 Try [Station handoffs](https://hilecuong.github.io/fabricvision-qc/modules/bundles/#handoffs) after resetting the demo. Cutting and Printing both have four bundles waiting. Only Printing has four delays. Select Printing and confirm receipt of B002. Its 45-minute wait becomes a 46-minute transfer because the action advances the clock by one minute. Three bundles remain in the Printing queue. The Transfers sheet in Excel and the transfer CSV keep both dispatch and receipt times. This interval includes transit and waiting for acknowledgment.
 
-The order is simulated. Each QR label links to an ID, with no inspection data in the URL. Scanning a label opens the local record without moving the bundle. History and NCRs stay in this browser, separate from the SPC examples. Download the Excel workbook for the full register and event history.
+Each bundle label identifies a simulated bundle. Scanning opens its card without moving it. Solo history stays in the browser. For a separate live demo, choose **Start shared shift → Invite by QR**. Scan the invitation with a second phone and tap **Join shift**. Scan bundle labels inside that page. The host checks the current bundle state before accepting each action. Each action advances the simulated clock one minute. Export Excel before closing the host tab, which ends the session.
+
+Shared shifts use [PeerJS](https://peerjs.com/) 1.5.5 (MIT), public signaling and WebRTC. They require internet and a network that permits WebRTC. Keep the host awake. Everyone with the invitation can edit, so use trusted devices and demo data only. There is no permanent server log or staff authentication. Other modules and private QC records do not sync. Run `node tests/room.cjs` with Playwright and Chrome to exercise a three-browser shift.
 
 Choose **IE tools** on the [home page](https://hilecuong.github.io/fabricvision-qc/) and expand **Explore 6 engineering tools** for these exercises.
 

@@ -1,0 +1,16 @@
+#room{background:white;border:1px solid #cadcd3;border-radius:14px;padding:14px 18px;margin:16px 0}
+#room [hidden]{display:none}
+#incoming{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);z-index:8;width:min(92vw,360px);box-shadow:0 4px 16px #142c2533}
+#room .line{justify-content:flex-start;gap:8px}
+#roomMode{margin-right:auto}
+#roomMode:before{display:inline-block;content:"";background:#81998d;border-radius:50%;width:10px;height:10px;margin-right:9px}
+#room[data-status=ready] #roomMode:before{background:#138451}
+#room[data-status=offline] #roomMode:before{background:#c04312}
+#room p{margin:6px 0 0}
+#roomNotice:not(:empty){margin:10px 0 4px;font-weight:600;color:#754012}
+#room button,#shareRoom button{min-height:44px}
+#shareRoom{width:min(94vw,430px);padding:20px}
+#inviteCode svg{display:block;width:min(270px,100%);height:auto;margin:10px auto}
+#inviteLink,#copyRoom{width:100%;margin-top:8px}
+#inviteLink{border:1px solid #abbfb5;border-radius:6px;padding:9px;font-size:16px}
+@media(max-width:520px){#roomMode{flex-basis:100%}#room{padding:12px}#room button{flex:1}}

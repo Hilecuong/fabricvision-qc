@@ -11,7 +11,9 @@
 <script defer src="../../xlsx.js"></script>
 <script defer src="flow.js?v=3"></script>
 <script defer src="language.js?v=6"></script>
-<script defer src="app.js?v=5"></script>
+<link rel="stylesheet" href="room.css">
+<script defer src="app.js?v=7"></script>
+<script defer src="room.js"></script>
 </head>
 <body>
 <header><nav><a class="brand" href="../../index.html">Fabric<span>Vision</span></a><a href="../../index.html#inspection">Inspection</a><a href="../database/index.html">QC records</a><a href="../production-planning/">Planning</a><select translate="no" id="locale" aria-label="Language / Ngôn ngữ"><option value="en" lang="en">English</option><option value="vi" lang="vi">Tiếng Việt</option></select></nav>
@@ -19,6 +21,13 @@
 <p>Sportswear tee　·　Size M　·　40 bundles of 25 pieces</p></div>
 <div class="clock">Demo clock <b id="clock"></b><button id="advance">+15 min</button></div></div></header>
 <main>
+<section id="room">
+  <button id="incoming" class="primary" hidden></button>
+  <div class="line"><strong id="roomMode"></strong><button id="startRoom"></button><button id="invite" hidden></button><button id="retry" hidden></button><button id="leaveRoom" hidden></button></div>
+  <p id="roomHelp"></p>
+  <div id="roomNotice" role="status"></div>
+  <button id="openEvent" hidden></button>
+</section>
 <div class="quick"><button class="primary" id="quick-scan">Quét tem QR</button><button id="quick-entry">Nhập mã bó</button></div>
 <section id="tutorial"><div><b>Try a quality hold</b><p id="tip">Open B003, report a hole and see why the bundle cannot move to Cutting.</p></div><button id="try">Try B003 →</button></section>
 <div id="metrics"></div>
@@ -48,11 +57,14 @@
 <div id="queue"></div>
 <p>Times run from dispatch to receipt, including travel. A transfer is late at 30 minutes. Averages and late receipts include completed transfers only.</p>
 </section>
-<footer>Simulated order · Saved in this browser only. QR labels identify a bundle. Scanning on another device opens that device’s demo history.</footer>
+<footer id="roomFooter"></footer>
 </main>
 <dialog id="reader"><div class="line"><h2>Scan a bundle</h2><button class="close">Close</button></div>
 <video playsinline muted autoplay></video><p id="feedback" role="status">Point the camera at a FabricVision label.</p>
 <label>Or choose a QR image<input type="file" id="image" accept="image/png,image/jpeg,image/webp"></label>
 <p>Images stay in your browser. Scanning only opens a card.</p></dialog>
 <dialog id="label"><div class="line"><h2>FabricVision</h2><button class="close">Close</button></div><div id="big"></div><h2 id="labelId"></h2><p>WO-2027-001 · L01 · Sportswear tee · M · 25 pcs</p><button id="print">Print label</button></dialog>
+<dialog id="shareRoom"><div class="line"><h2 id="inviteTitle"></h2><button id="closeInvite"></button></div>
+<p id="inviteHelp"></p><div id="inviteCode"></div>
+<input id="inviteLink" readonly aria-labelledby="inviteTitle"><button class="primary" id="copyRoom"></button></dialog>
 </body></html>

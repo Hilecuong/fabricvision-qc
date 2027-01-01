@@ -4,6 +4,7 @@ const {example,stages,totals,waiting,late,order,size,step,allowed}=Bundles;
 const key="fv.bundle.demo.1";
 let state=example(), stored=null, selected="B003", review=null;
 const current=()=>state.rows.find(b=>b.id===selected);
+let room=null;
 const clock=t=>[Math.floor(t/60),t%60].map(v=>String(v).padStart(2,"0")).join(":");
 const unit=()=>vi?" phút":" min";
 const format=x=>x==null?"—":Number(x.toFixed(1)).toLocaleString(vi?"vi-VN":"en-US");
@@ -23,8 +24,8 @@ function save(){
   } catch {warning()}
   render();
 }
-window.addEventListener("storage",e=>{if(e.key===key) location.reload()});
-window.addEventListener("pageshow",e=>{if(e.persisted)location.reload()});
+window.addEventListener("storage",e=>{if(!room?.active&&e.key===key) location.reload()});
+window.addEventListener("pageshow",e=>{if(!room?.active&&e.persisted)location.reload()});
 function element(tag,text,style){
   const node=document.createElement(tag);
   node.textContent=t(text);
@@ -37,7 +38,7 @@ function badge(b){
 }
 function openCard(id,focus=true){
   selected=id;
-  history.replaceState(null,"","#"+id);
+  history.replaceState(null,"",room?.guest?room.guestHash(id):"#"+id);
   render();
   if(focus) $("card").focus({preventScroll:true});
   if(focus)$("card").scrollIntoView({block:"nearest"});
@@ -69,8 +70,11 @@ function qrText(id){
   return url.href;
 }
 function label(id){
+  return qrSvg(qrText(id));
+}
+function qrSvg(text){
   const code=qrcode(0,"M");
-  code.addData(qrText(id));
+  code.addData(text);
   code.make();
   return code.createSvgTag(4,16);
 }
@@ -94,12 +98,13 @@ function controls(b){
   const labels={Pass:"OK · Pass",Hold:"NG · Hold",Rework:"Record rework",Release:t("Recheck OK · Release"),"Fail again":"Still NG",Receive:"Confirm receipt",Send:(vi?"Chuyển sang ":"Send to ")+t(stages[b.stage+1]),Finish:b.stage===5?"Complete packing":(vi?"Đã làm xong khâu ":"Finish ")+t(stages[b.stage])};
   function commit(action,note){
     if(b!==current()||state.time>=1439)return;
+    if(room?.active)return room.submit(b,action,note);
     step(b,state.time+1,action,note);
     state.time++;
     if(b.id==="B003")review=null;
     save();
   }
-  if(actions.includes("Hold")&&b.id==="B003"&&b.stage===0){
+  if(!room?.active&&actions.includes("Hold")&&b.id==="B003"&&b.stage===0){
     if(review){
       const {decision,defect,sample,threshold,flagged}=review;
       const note=[defect||"OK",sample,"threshold "+threshold,flagged?"AI flagged":"No flag"].join(" · ");
@@ -171,6 +176,7 @@ function render(){
   $("qr").innerHTML=label(b.id);
   $("route").replaceChildren(...stages.map((s,i)=>element("span",s,i<b.stage||b.status==="Completed"?"past":i===b.stage?"current":"")));
   controls(b);
+  room?.refresh();
   $("history").replaceChildren(...b.events.slice().reverse().map(e=>{
     const item=element("li","");
     const text=element("div",t(stages[e.stage])+" · "+t(e.action));
@@ -205,8 +211,9 @@ $("quick-entry").onclick=()=>{
   $("lookup").scrollIntoView({block:"center"});
 };
 $("try").onclick=()=>lookup("B003");
-$("advance").onclick=()=>{state.time=Math.min(1439,state.time+15);save()};
+$("advance").onclick=()=>{if(room?.active)return;state.time=Math.min(1439,state.time+15);save()};
 $("reset").onclick=()=>{
+  if(room?.active)return;
   if(!confirm(t("Reset the 40 simulated bundles and their history in this browser?")))return;
   state=example();review=null;lookup("B003");save();
 };
