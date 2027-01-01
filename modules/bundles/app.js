@@ -44,7 +44,9 @@ function openCard(id,focus=true){
 function register(){
   const rows=$("rows"), filter=$("filter").value;
   rows.replaceChildren();
-  for(const b of state.rows){
+  const sorted=["Waiting","Delayed"].includes(filter)
+    ? [...state.rows].sort((a,b)=>waiting(b,state.time)-waiting(a,state.time)) : state.rows;
+  for(const b of sorted){
     if(filter!=="All bundles"&&!(filter==="Delayed"?late(b,state.time):filter==="Quality hold"?b.ncr:b.status===filter))continue;
     const tr=rows.insertRow();
     if(selected===b.id)tr.className="active";
@@ -119,6 +121,34 @@ function controls(b){
     panel.append(element("p","Shift ended. Export and reset the demo."));
   }
 }
+function handoffs(trips){
+  const stations=Bundles.queues(trips);
+  const oldest=stations.flatMap(s=>s.open).sort((a,b)=>a.sent-b.sent||a.id.localeCompare(b.id))[0];
+  $("priority").replaceChildren();
+  if(oldest){
+    const button=element("button",oldest.id+" → "+stages[oldest.to]+" · "+oldest.minutes+" min");
+    button.onclick=()=>lookup(oldest.id);
+    $("priority").append("Longest wait ",button);
+  }else $("priority").textContent="All dispatched bundles received";
+  const peak=Math.max(1,...stations.map(s=>s.open.length));
+  $("queue").replaceChildren(...stations.map(s=>{
+    const button=element("button","","station");
+    button.disabled=!s.open.length;
+    button.onclick=()=>lookup(s.open[0].id);
+    const track=element("span","","track");
+    const fill=element("span","","fill");
+    fill.style.width=100*s.open.length/peak+"%";
+    const overdue=element("span","","overdue");
+    overdue.style.width=100*s.delayed/Math.max(1,s.open.length)+"%";
+    fill.append(overdue);
+    track.append(fill);
+    button.append(element("b",s.name),track,
+      element("span",s.open.length+" waiting · "+s.delayed+" delayed",s.delayed?"attention":""),
+      element("span",s.open.length?"Open "+s.open[0].id+" →":"Queue clear"),
+      element("span",s.count?"Avg. "+format(s.mean)+" min · "+s.lateReceipts+"/"+s.count+" late receipts":"No receipts yet","summary"));
+    return button;
+  }));
+}
 function render(){
   $("clock").textContent=clock(state.time);
   $("advance").disabled=state.time>=1439;
@@ -131,6 +161,8 @@ function render(){
   }
   $("more").textContent="Average lead time "+format(m.lead)+" min · Throughput "+format(m.rate)+" pcs/h · On time "+format(m.onTime)+"%";
   register();
+  const trips=Bundles.transfers(state);
+  handoffs(trips);
   const b=current();
   $("selected").textContent=b.id+" · "+size+" pcs";
   $("badge").replaceChildren(badge(b));
@@ -140,7 +172,9 @@ function render(){
   $("history").replaceChildren(...b.events.slice().reverse().map(e=>{
     const item=element("li","");
     const text=element("div",stages[e.stage]+" · "+e.action);
-    text.append(element("p",[e.ncr,e.note].filter(Boolean).join(" · ")));
+    const trip=e.action==="Receive"&&trips.find(t=>t.id===b.id&&t.to===e.stage&&t.received===e.time);
+    const duration=trip&&("From "+stages[trip.from]+" · "+trip.minutes+" min"+(trip.delayed?" · Late receipt":""));
+    text.append(element("p",[e.ncr,e.note,duration].filter(Boolean).join(" · "),trip?.delayed?"attention":""));
     item.append(element("time",clock(e.time)),text);
     return item;
   }));
@@ -186,13 +220,20 @@ function download(name,blob){
 function events(){
   return [["Order","Lot","Bundle","Pieces","Time","Station","Action","Report","Note"],...state.rows.flatMap(b=>b.events.map(e=>[order,"L01",b.id,size,clock(e.time),stages[e.stage],e.action,e.ncr||"",e.note]))];
 }
-$("csv").onclick=()=>{
-  const rows=events().map(row=>row.map(v=>'"'+String(v).replaceAll('"','""')+'"').join(","));
-  download(order+".csv",new Blob(["\ufeff"+rows.join("\r\n")],{type:"text/csv;charset=utf-8"}));
-};
+function transferRows(){
+  return [["Order","Bundle","From","To","Sent","Received","Minutes","Status","Delay 30+ min","As of"],
+    ...Bundles.transfers(state).map(t=>[order,t.id,stages[t.from],stages[t.to],clock(t.sent),
+      t.received==null?"":clock(t.received),t.minutes,t.received==null?"Waiting":"Received",t.delayed?"Yes":"No",clock(state.time)])];
+}
+function csv(name,table){
+  const rows=table.map(row=>row.map(v=>'"'+String(v).replaceAll('"','""')+'"').join(","));
+  download(name+".csv",new Blob(["\ufeff"+rows.join("\r\n")],{type:"text/csv;charset=utf-8"}));
+}
+$("csv").onclick=()=>csv(order,events());
+$("trips").onclick=()=>csv(order+"-transfers",transferRows());
 $("excel").onclick=()=>{
   const register=[["Order","Bundle","Lot","Size","Pieces","Station","Status","Waiting minutes","Open NCR"],...state.rows.map(b=>[order,b.id,"L01","M",size,stages[b.stage],b.status,waiting(b,state.time),b.ncr||""])];
-  download(order+".xlsx",snapshot({Register:register,History:events()}));
+  download(order+".xlsx",snapshot({Register:register,History:events(),Transfers:transferRows()}));
 };
 const reader=$("reader"),video=reader.querySelector("video"),canvas=document.createElement("canvas");
 const ctx=canvas.getContext("2d",{willReadFrequently:true});

@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Bundle tracking · FabricVision</title>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=3">
 <script defer src="vendor/qrcode.js"></script>
 <script defer src="../../xlsx.js"></script>
-<script defer src="flow.js"></script>
-<script defer src="app.js?v=2"></script>
+<script defer src="flow.js?v=3"></script>
+<script defer src="app.js?v=3"></script>
 </head>
 <body>
 <header><nav><a class="brand" href="../../index.html">Fabric<span>Vision</span></a><a href="../../index.html#inspection">Inspection</a><a href="../database/index.html">QC records</a><a href="../production-planning/">Planning</a></nav>
@@ -18,6 +18,7 @@
 <main>
 <section id="tutorial"><div><b>Try a quality hold</b><p id="tip">Open B003, report a hole and see why the bundle cannot move to Cutting.</p></div><button id="try">Try B003 →</button></section>
 <div id="metrics"></div>
+<div class="line priority"><span id="priority" aria-live="polite"></span><a href="#handoffs">Compare stations ↓</a></div>
 <details><summary>How the measures work</summary>
 <p>WIP counts all unfinished pieces, including holds. A delay starts 30 minutes after dispatch without receipt. Fabric first-pass yield counts bundles passing the first fabric check divided by those checked. Rechecks do not change it.</p>
 <p>Lead time runs from first receipt to packing completion. Throughput uses completed pieces since the earliest receipt. On-time completion counts finished bundles packed by 16:00 divided by finished bundles. The simulation advances one minute per action or 15 minutes manually.</p><b id="more"></b></details>
@@ -37,6 +38,12 @@
 <div id="action"></div>
 <h3>Movement &amp; QC history</h3><ol id="history"></ol>
 </section></div>
+<section class="panel" id="handoffs" aria-labelledby="handoff-title">
+<div class="line"><h2 id="handoff-title">Station handoffs</h2><button id="trips">Transfer CSV ↓</button></div>
+<p>Choose a station to open its longest outstanding transfer. Bars show waiting bundles, with delays in orange.</p>
+<div id="queue"></div>
+<p>Times run from dispatch to receipt, including travel. A transfer is late at 30 minutes. Averages and late receipts include completed transfers only.</p>
+</section>
 <footer>Simulated order · Saved in this browser only. QR labels identify a bundle. Scanning on another device opens that device’s demo history.</footer>
 </main>
 <dialog id="reader"><div class="line"><h2>Scan a bundle</h2><button class="close">Close</button></div>

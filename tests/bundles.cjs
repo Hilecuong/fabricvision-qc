@@ -1,6 +1,6 @@
 const assert=require("node:assert/strict");
 const {chromium}=require("playwright");
-const {example,step,totals,waiting,allowed}=require("../modules/bundles/flow");
+const {example,step,totals,waiting,allowed,queues,transfers}=require("../modules/bundles/flow");
 const serve=require("./computer-vision/server.cjs");
 const data=example(), b=data.rows[2];
 assert.equal(waiting(data.rows[1],data.time),45);
@@ -16,6 +16,18 @@ assert.ok(totals(data).yield<100);
 while(allowed(b).length)step(b,b.events.at(-1).time+1,allowed(b)[0]);
 assert.equal(b.status,"Completed");
 assert.equal(totals(data).done,225);
+const shift=example();
+const printing=()=>queues(transfers(shift))[1];
+assert.equal(printing().open.length,4);
+assert.equal(printing().delayed,4);
+assert.equal(printing().mean,5);
+assert.equal(printing().lateReceipts,0);
+step(shift.rows[1],++shift.time,"Receive");
+assert.equal(printing().open.length,3);
+assert.equal(printing().lateReceipts,1);
+assert.equal(printing().mean,(28*5+46)/29);
+assert.equal(printing().open[0].id,"B012");
+assert.equal(queues([])[0].mean,null);
 
 async function check(base){
   const browser=await chromium.launch({executablePath:process.env.CHROME_PATH});
@@ -41,6 +53,8 @@ async function check(base){
     await page.click("#advance");
     assert.match(await page.innerText("#badge"),/Delayed/);
     await click("Confirm receipt");
+    assert.match(await page.innerText("#history"),/31 min · Late receipt/);
+    assert.match(await page.innerText("#queue"),/1\/33 late receipts/);
     await page.click("#qr");
     const png=await page.locator("#big svg").screenshot();
     await click("Close");
@@ -71,7 +85,7 @@ async function check(base){
     await page.click("#scan");
     await page.waitForFunction(()=>window.feed&&!window.feed.active);
     assert.match(await page.innerText("#selected"),/B003/);
-    for(const type of ["excel","csv"]){
+    for(const type of ["excel","csv","trips"]){
       const [file]=await Promise.all([page.waitForEvent("download"),page.click("#"+type)]);
       assert.equal(await file.failure(),null);
       if(process.env.FV_SHOTS)await file.saveAs(process.env.FV_SHOTS+"/"+file.suggestedFilename());
@@ -79,6 +93,14 @@ async function check(base){
     page.on("dialog",d=>d.accept());
     await page.click("#reset");
     assert.equal(await page.locator("#history li").count(),1);
+    await page.click("#priority button");
+    assert.match(await page.innerText("#selected"),/B002/);
+    await click("Confirm receipt");
+    await page.reload();
+    assert.match(await page.innerText("#history"),/46 min · Late receipt/);
+    await page.locator("#queue button").nth(1).click();
+    assert.match(await page.innerText("#selected"),/B012/);
+    await page.click("#reset");
     for(const width of [1366,768,390,320]){
       await page.setViewportSize({width,height:970});
       await page.evaluate(()=>window.scrollTo(0,0));

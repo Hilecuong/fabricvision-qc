@@ -24,6 +24,8 @@ Open [B003](https://hilecuong.github.io/fabricvision-qc/modules/bundles/#B003) a
 
 Alternatively, save a decision on Sample A and use **Link this check to demo bundle B003**. Confirm the decision on the card. Reset the bundle demo first if B003 has already been inspected.
 
+Try [Station handoffs](https://hilecuong.github.io/fabricvision-qc/modules/bundles/#handoffs) after resetting the demo. Cutting and Printing both have four bundles waiting. Only Printing has four delays. Select Printing and confirm receipt of B002. Its 45-minute wait becomes a 46-minute transfer because the action advances the clock by one minute. Three bundles remain in the Printing queue. The Transfers sheet in Excel and the transfer CSV keep both dispatch and receipt times. This interval includes transit and waiting for acknowledgment.
+
 The order is simulated. Each QR label links to an ID, with no inspection data in the URL. Scanning a label opens the local record without moving the bundle. History and NCRs stay in this browser, separate from the SPC examples. Download the Excel workbook for the full register and event history.
 
 Choose **IE tools** on the [home page](https://hilecuong.github.io/fabricvision-qc/) and expand **Explore 6 engineering tools** for these exercises.
