@@ -9,7 +9,11 @@ async function test(base){
    p.on("pageerror",e=>errors.push(e.message));
    await p.goto(base+"/",{timeout:60000});
    if(!process.env.FV_PAGES)await p.evaluate(()=>navigator.serviceWorker.register("./dashboard-sw.js"));
-   await p.waitForFunction(async()=>!!(await navigator.serviceWorker.getRegistration())?.active);
+   await p.evaluate(()=>navigator.serviceWorker.ready.then(r=>r.scope));
+   await p.waitForFunction(async()=>{
+    const name=(await caches.keys()).find(k=>k.startsWith('fabricvision-home-'));
+    return name && (await (await caches.open(name)).keys()).length===4;
+   },null,{timeout:15000});
    const urls=await p.evaluate(async()=>{
     const cache=await caches.open((await caches.keys()).find(k=>k.startsWith("fabricvision-home-")));
     return (await cache.keys()).map(r=>r.url);
