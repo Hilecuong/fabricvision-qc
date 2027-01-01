@@ -29,6 +29,11 @@ create table fv.access_log (
   at timestamptz not null default clock_timestamp(), actor uuid not null,
   target uuid not null, badge text not null, role text not null
 );
+alter table fv.staff enable row level security;
+alter table fv.shifts enable row level security;
+alter table fv.cards enable row level security;
+alter table fv.history enable row level security;
+alter table fv.access_log enable row level security;
 revoke all on all tables in schema fv from public, anon, authenticated;
 create function public.fv_shift(op text, args jsonb default '{}') returns jsonb
 language plpgsql security definer set search_path='' as $$
