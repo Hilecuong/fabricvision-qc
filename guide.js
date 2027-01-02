@@ -53,7 +53,7 @@
     el("outcome").textContent = "You marked A as " + a.decision + " and C as " + c.decision +
       ". A has a hole. C is clean. " +
       (c.flagged ? "The model raised a false alarm on C." : "At your saved threshold the model did not flag C.") +
-      (reviews.size > 2 ? " Your totals also include B." : " Sample B is optional.");
+      (reviews.size > 2 ? " Totals include your other reviews." : " Other samples are optional.");
     focusSection("shift");
   };
 })();

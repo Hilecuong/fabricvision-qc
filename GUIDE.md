@@ -195,3 +195,10 @@ Edit `_dashboard/home.html` and the source CSS/JS files, then run `node _dashboa
 On HTTPS the service worker keeps the public home page and three sample images for return visits, refreshing them in the background. Reload for updates. Staff pages, Supabase, exports, camera and other tools are outside that cache. Offline coverage is limited to the home page and those images.
 
 Run `node tests/dashboard-speed.cjs` for fresh mobile contexts or `node tests/dashboard-cache.cjs` for return and offline checks. FV_PAGES=1 targets the public site. FV_THROTTLE=1 adds 100 ms latency, 4 Mbps download and 4x CPU slowdown in the speed test. Ready measures navigation to two animation frames after DOMContentLoaded. DNS is included. The test verifies all three links and starts the tour.
+
+### Sample inspection and Pareto
+Samples D–I are selected FabriD v5 test images by Sabbir Ahmed et al. ([source](https://data.mendeley.com/datasets/vncdwps24r/5), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)). The thumbnails are resized. Blue dashed outlines come from the reference annotations. A–C retain the original hole screening demo. The additional samples use saved 640 px ONNX predictions. The review slider can raise the stain cutoff above its floor of 0.86.
+
+The stain threshold was selected on 473 validation images by maximizing F1 among cutoffs with at least 90% precision and five matches. On 475 test images, 17 stain boxes matched 146 reference regions with zero unmatched predictions (11.6% recall, 17/17 precision). Matches are one-to-one at IoU ≥ 0.50, up to three predictions per class. Missing yarn and needle marks did not meet the validation precision requirement and are manual QC categories. These results do not measure live camera performance.
+
+The example Pareto counts one primary label per rejected sample. Its mix is deliberately selected for demonstration. It does not estimate factory defect rates or change saved reviews. Saving a QC decision returns to the reviewer chart.

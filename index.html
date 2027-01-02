@@ -122,6 +122,7 @@ input[type="checkbox"] { width: 17px; height: 17px; accent-color: #236748; }
 summary { cursor: pointer; font-weight: 650; }
 .demo-note { margin: 7px 0 0; font-size: .93rem; }
 .export { background: white; color: var(--green); border: 1px solid #8aa798; border-radius: 5px; padding: .5rem .85rem; font-weight: 700; white-space: nowrap; }
+.shift-panel .export, #rechecks .export { white-space: normal; max-width: 100%; overflow-wrap: anywhere; }
 .export:not(:disabled):hover { background: #e6f4de; }
 .shift, .results { padding-top: 35px; }
 .metrics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border: 1px solid var(--line); background: white; border-radius: 10px; overflow: hidden; }
@@ -472,7 +473,7 @@ h1{font-size:clamp(30px,3.15vw,44px);letter-spacing:-.045em;line-height:1.12;tex
             <div class="image-stage">
               <div class="image-frame">
                 <img id="sample-image" decoding="async" fetchpriority="low" src="samples/hole.jpg" width="360" height="640" alt="Fabric inspection sample">
-                <div class="overlay" id="boxes" aria-hidden="true"></div>
+                <div class="overlay" id="ref-box" aria-hidden="true" hidden></div><div class="overlay" id="boxes" aria-hidden="true"></div>
               </div>
             </div>
             <div id="samples" class="samples" role="group" aria-label="Inspection samples"></div>
@@ -502,14 +503,14 @@ h1{font-size:clamp(30px,3.15vw,44px);letter-spacing:-.045em;line-height:1.12;tex
                 <button id="ok" type="button" aria-pressed="false">OK · Pass</button>
                 <button id="ng" type="button" aria-pressed="false">NG · Fail</button>
               </div>
-              <p id="review" role="status"></p>
+              <a href="#defect-chart">View defect Pareto ↓</a><p id="review" role="status"></p>
               <a id="bundle-link" href="modules/bundles/#review" hidden>Link this check to demo bundle B003 →</a>
               <button id="next-tour" hidden></button>
-              <details id="reference"><summary>Reveal dataset label</summary><p id="truth"></p></details>
+              <p class="note" id="ref-hint" hidden>Open the dataset label to see the blue reference box on samples D–I.</p><details id="reference"><summary>Reveal dataset label</summary><p id="truth"></p></details>
             </div>
           </aside>
         </div>
-        <p class="demo-note">Demo uses held-out FabriD images and their saved YOLOv8n hole predictions.</p>
+        <p class="demo-note">Saved YOLO results on selected FabriD examples. Stains require at least 86% confidence. Check missing yarn and needle marks manually.</p>
       </section>
       <section id="shift" class="shift" aria-labelledby="shift-title">
         <div class="section-head">
@@ -523,7 +524,7 @@ h1{font-size:clamp(30px,3.15vw,44px);letter-spacing:-.045em;line-height:1.12;tex
         <div id="takeaway" hidden><strong>03 / 03 &nbsp; Demo complete</strong><p id="outcome"></p><a href="#tools">Explore factory tools ↓</a> &nbsp; <a href="#inspection">Review another sample ↑</a></div>
         <p id="transfer-error" role="status" hidden></p>
         <dl class="metrics review-metrics">
-          <div><dt>Samples reviewed</dt><dd id="reviewed-count">0 / 3</dd></div>
+          <div><dt>Samples reviewed</dt><dd id="reviewed-count">0 / 9</dd></div>
           <div><dt>Passed QC</dt><dd id="ok-count">0</dd></div>
           <div><dt>Failed QC</dt><dd id="ng-count">0</dd></div>
         </dl>
@@ -544,9 +545,9 @@ h1{font-size:clamp(30px,3.15vw,44px);letter-spacing:-.045em;line-height:1.12;tex
             </div>
           </div>
           <div class="shift-panel">
-            <h3>Defect Pareto</h3>
+            <h3 id="defect-chart" style="scroll-margin-top:6rem">Defect Pareto</h3>
             <p class="note">Uses the defect type recorded for each NG decision in this demo.</p>
-            <p id="pareto-empty" class="pareto-empty">Record an NG decision to see the defect breakdown.</p>
+            <button id="preview-pareto" class="export" type="button" aria-pressed="false">Preview Pareto · 9 labeled samples</button><p hidden id="example-note"><strong>Example only · 7 NG samples from dataset labels. Your decisions are unchanged.</strong></p><p id="pareto-empty" class="pareto-empty">Record an NG decision to see the defect breakdown.</p>
             <div id="pareto-chart" class="pareto-chart" hidden>
               <svg id="pareto-plot" viewBox="0 0 480 242" style="width:100%;height:auto" role="img" aria-label="Defect counts and cumulative percentage; details in the table below"></svg><p style="font-size:.9rem"><b style="color:#4472c4">■ NG count</b> · <b style="color:#a65114">● Cumulative %</b> · Dashed line: 80%</p><button id="pareto-excel" class="export" type="button">Download Pareto Excel (.xlsx)</button>
               <div class="capacity-table">
@@ -751,6 +752,164 @@ window.FABRICVISION = {
           "class": 1
         }
       ]
+    },
+    {
+      "id": "stain",
+      "image": "samples/stain.jpg",
+      "thumbnail": "samples/stain-thumb.jpg",
+      "width": 360,
+      "height": 640,
+      "truth": "NG",
+      "truthClasses": [
+        "stain Defect"
+      ],
+      "sourceName": "000045-30442c696ecf.jpg",
+      "referenceBox": [
+        0.267521365,
+        0.342307695,
+        0.598290595,
+        0.531250005
+      ],
+      "boxes": [
+        {
+          "box": [
+            0.25308295355902777,
+            0.34059820175170896,
+            0.6051776462131077,
+            0.5280192375183106
+          ],
+          "score": 0.9801746010780334,
+          "class": 3
+        }
+      ]
+    },
+    {
+      "id": "stain-b",
+      "image": "samples/stain-b.jpg",
+      "thumbnail": "samples/stain-b-thumb.jpg",
+      "width": 640,
+      "height": 360,
+      "truth": "NG",
+      "truthClasses": [
+        "stain Defect"
+      ],
+      "sourceName": "000068-ca9edc017c29.jpg",
+      "referenceBox": [
+        0.29423077000000003,
+        0.5149572600000001,
+        0.42043269,
+        0.83205128
+      ],
+      "boxes": [
+        {
+          "box": [
+            0.292897367477417,
+            0.5127599080403645,
+            0.42018280029296873,
+            0.8310572306315104
+          ],
+          "score": 0.9712198972702026,
+          "class": 3
+        }
+      ]
+    },
+    {
+      "id": "stain-c",
+      "image": "samples/stain-c.jpg",
+      "thumbnail": "samples/stain-c-thumb.jpg",
+      "width": 360,
+      "height": 640,
+      "truth": "NG",
+      "truthClasses": [
+        "stain Defect"
+      ],
+      "sourceName": "000046-2732dc81df75.jpg",
+      "referenceBox": [
+        0.24529914500000002,
+        0.207211535,
+        0.568803415,
+        0.412980765
+      ],
+      "boxes": [
+        {
+          "box": [
+            0.2408087624443902,
+            0.2092448353767395,
+            0.5656363805135091,
+            0.42007235288619993
+          ],
+          "score": 0.9479464888572693,
+          "class": 3
+        }
+      ]
+    },
+    {
+      "id": "yarn",
+      "image": "samples/yarn.jpg",
+      "thumbnail": "samples/yarn-thumb.jpg",
+      "width": 640,
+      "height": 480,
+      "truth": "NG",
+      "truthClasses": [
+        "missing yarn Defect"
+      ],
+      "sourceName": "000203-ce30e9dda389.jpg",
+      "referenceBox": [
+        0.08653845999999998,
+        0.16666666500000002,
+        0.39302884,
+        0.553846155
+      ],
+      "boxes": []
+    },
+    {
+      "id": "yarn-b",
+      "image": "samples/yarn-b.jpg",
+      "thumbnail": "samples/yarn-b-thumb.jpg",
+      "width": 640,
+      "height": 480,
+      "truth": "NG",
+      "truthClasses": [
+        "missing yarn Defect"
+      ],
+      "sourceName": "000228-de8519daf6b7.jpg",
+      "referenceBox": [
+        0.31033654,
+        0.12852564,
+        0.82716346,
+        0.9599359
+      ],
+      "boxes": []
+    },
+    {
+      "id": "needle",
+      "image": "samples/needle.jpg",
+      "thumbnail": "samples/needle-thumb.jpg",
+      "width": 640,
+      "height": 640,
+      "truth": "NG",
+      "truthClasses": [
+        "Needle Mark Defect"
+      ],
+      "sourceName": "000370-70f5a9e59849.jpg",
+      "referenceBox": [
+        0.63867188,
+        0.48046875,
+        0.70117188,
+        0.90039063
+      ],
+      "boxes": [
+        {
+          "box": [
+            0.06723606884479523,
+            0.8017738819122314,
+            0.08762788474559784,
+            0.8280116558074951
+          ],
+          "score": 0.08609896898269653,
+          "class": 1
+        }
+      ]
     }
   ],
   "labels": [
@@ -872,7 +1031,7 @@ window.FABRICVISION = {
 const data = window.FABRICVISION;
 const el = id => document.getElementById(id);
 const pct = value => (100 * value).toFixed(1) + "%";
-const label = name => name.replace(/\s+defect$/i, "").replace(/^./, letter => letter.toUpperCase());
+const label = name => name.replace("Needle Mark", "Needle mark").replace(/\s+defect$/i, "").replace(/^./, letter => letter.toUpperCase());
 const number = new Intl.NumberFormat("en", {maximumFractionDigits: 1, minimumFractionDigits: 1});
 const reviews = new Map();
 const sampleNames = new Map(data.samples.map((item, index) => [item.id, "Sample " + String.fromCharCode(65 + index)]));
@@ -939,6 +1098,15 @@ function selectSample(selected) {
   el("truth").textContent = sample.truth === "OK" ? "OK · Labeled clean" :
     "NG · " + sample.truthClasses.map(label).join(", ");
   el("reference").open = false;
+  el("ref-hint").hidden = !sample.referenceBox;
+  el("ref-box").hidden = true;
+  el("ref-box").replaceChildren();
+  if (sample.referenceBox) {
+    const [x,y,r,b] = sample.referenceBox;
+    const frame = document.createElement("div");
+    Object.assign(frame.style, {position:"absolute", outline:"3px dashed #36baff", left:pct(x), top:pct(y), width:pct(r-x), height:pct(b-y)});
+    el("ref-box").append(frame);
+  }
   defectType.value = reviews.get(sample.id)?.defect || "";
   showDefectError(false);
   for (const [id, {button}] of inspectionButtons) {
@@ -955,9 +1123,11 @@ function saveReview(decision) {
     return;
   }
   showDefectError(false);
+  setPreview(false);
   defectType.value = defect;
   reviews.set(sample.id, {
     decision, defect, threshold: threshold().toFixed(2), flagged: visibleBoxes().length > 0,
+    types: visibleBoxes().map(box => label(data.labels[box.class]).toLowerCase()),
   });
   renderInspection();
   renderShift();
@@ -967,6 +1137,7 @@ function saveReview(decision) {
 function comparison(review) {
   if (review.decision === "NG" && !review.flagged) return "Unflagged NG";
   if (review.decision === "OK" && review.flagged) return "Flagged OK";
+  if (review.decision === "NG" && !review.types.includes(review.defect.toLowerCase())) return "Different defect";
   return "Agreement";
 }
 
@@ -1025,7 +1196,17 @@ function renderShift() {
   el("ng-count").textContent = failed;
   el("download").disabled = reviews.size === 0;
   el("to-register").disabled = reviews.size === 0;
-  renderPareto(defects, failed);
+  if (previewLabels) {
+    const counts = new Map();
+    let rejected = 0;
+    for (const item of data.samples) {
+      if (item.truth !== "NG") continue;
+      const kind = label(item.truthClasses[0]);
+      counts.set(kind, (counts.get(kind) || 0) + 1);
+      rejected++;
+    }
+    renderPareto(counts, rejected);
+  } else renderPareto(defects, failed);
 }
 
 function showPareto(rows,total) {
@@ -1080,6 +1261,7 @@ function loadExportScript(src) {
 }
 async function downloadPareto(rows) {
   const button = el("pareto-excel");
+  const example = previewLabels;
   button.disabled = true;
   button.textContent = "Preparing Excel…";
   try {
@@ -1087,7 +1269,7 @@ async function downloadPareto(rows) {
     const url = URL.createObjectURL(workbookBytes(rows.map(([name,n])=>[window.FVText(name),n])));
     const a = document.createElement("a");
     a.href = url;
-    a.download = "FabricVision-QC-Pareto.xlsx";
+    a.download = example ? "FabricVision-Example-Pareto.xlsx" : "FabricVision-QC-Pareto.xlsx";
     a.click();
     setTimeout(()=>URL.revokeObjectURL(url),3000);
     button.textContent = "Download Pareto Excel (.xlsx)";
@@ -1214,7 +1396,7 @@ for (const item of data.samples) {
   inspectionButtons.set(item.id, {button, state});
   el("samples").append(button);
 }
-for (const name of ["Hole"]) {
+for (const name of ["Hole", "Stain", "Missing yarn", "Needle mark"]) {
   const option = document.createElement("option");
   option.value = name;
   option.textContent = name;
@@ -1235,6 +1417,20 @@ el("bundle-link").onclick = event => {
     event.preventDefault();
     el("review").textContent = "Storage unavailable. Open Track bundles and record the decision manually.";
   }
+};
+let previewLabels = false;
+function setPreview(on) {
+  previewLabels = on;
+  el("preview-pareto").textContent = on ? "Back to my QC decisions" : "Preview Pareto · 9 labeled samples";
+  el("preview-pareto").setAttribute("aria-pressed", String(on));
+  el("example-note").hidden = !on;
+}
+el("preview-pareto").onclick = () => {
+  setPreview(!previewLabels);
+  renderShift();
+};
+el("reference").ontoggle = () => {
+  el("ref-box").hidden = !sample.referenceBox || !el("reference").open;
 };
 el("ok").addEventListener("click", () => saveReview("OK"));
 el("ng").addEventListener("click", () => saveReview("NG"));
@@ -1304,7 +1500,7 @@ renderCapacity();
     el("outcome").textContent = "You marked A as " + a.decision + " and C as " + c.decision +
       ". A has a hole. C is clean. " +
       (c.flagged ? "The model raised a false alarm on C." : "At your saved threshold the model did not flag C.") +
-      (reviews.size > 2 ? " Your totals also include B." : " Sample B is optional.");
+      (reviews.size > 2 ? " Totals include your other reviews." : " Other samples are optional.");
     focusSection("shift");
   };
 })();
@@ -1313,6 +1509,31 @@ renderCapacity();
 <script>
 // UI labels and parameterized messages. Keep identifiers and model class IDs unchanged.
 window.FV_VI = {
+  "Saved YOLO results on selected FabriD examples. Stains require at least 86% confidence. Check missing yarn and needle marks manually.": "Kết quả YOLO đã lưu trên các mẫu FabriD chọn lọc. Vết bẩn chỉ hiện từ 86% độ tin cậy. Thiếu sợi và vết kim cần kiểm thủ công.",
+  "Open the dataset label to see the blue reference box on samples D–I.": "Bấm Xem nhãn gốc để thấy khung xanh dương trên mẫu D–I.",
+  "Preview Pareto · 9 labeled samples": "Xem Pareto mẫu · 9 ảnh có nhãn",
+  "Back to my QC decisions": "Quay lại kết quả QC của tôi",
+  "Example only · 7 NG samples from dataset labels. Your decisions are unchanged.": "Minh họa theo nhãn gốc · 7 mẫu không đạt. Kết quả QC của bạn vẫn được giữ nguyên.",
+  "View defect Pareto ↓": "Xem biểu đồ Pareto ↓",
+  "Different defect": "Khác loại lỗi",
+  "NG · Needle mark": "NG · Vết kim",
+  "NG · Missing yarn": "NG · Thiếu sợi",
+  "NG · Stain": "NG · Vết bẩn",
+  "Sample D": "Mẫu D",
+  "Sample E": "Mẫu E",
+  "Sample F": "Mẫu F",
+  "Sample G": "Mẫu G",
+  "Sample H": "Mẫu H",
+  "Sample I": "Mẫu I",
+  "V46 · Checks / dots · Local PC":"V46 · Ô vuông / chấm · Máy tính tại chỗ",
+  "Start the local service. Fill the square with flat checked or dotted fabric. Unsupported textures require manual inspection.":"Bật dịch vụ trên máy này. Căng vải ô vuông hoặc chấm phủ kín khung. Nếu họa tiết không phù hợp, hãy kiểm thủ công.",
+  "Detection mode":"Chế độ nhận diện",
+  "YOLO · Browser":"YOLO · Trình duyệt",
+  "V80 · Local PC":"V80 · Máy tính tại chỗ",
+  "YOLO runs in your browser. V80 and V46 send grayscale frames only to this computer.":"YOLO chạy trong trình duyệt. V80 / V46 chỉ gửi ảnh xám tới bộ xử lý trên chính máy này.",
+  "Start the V80 service on this computer first. Move fabric from right to left. The preview shows a buffered frame from each batch.":"Bật dịch vụ V80 trên máy này trước. Di chuyển vải từ phải sang trái. Mỗi nhóm ảnh hiển thị một khung đã xử lý.",
+  "Patterned fabric · Minimum score 0.15. May miss faint holes.":"Vải họa tiết · Ngưỡng tối thiểu 0,15. Có thể bỏ sót lỗ mờ.",
+  "Use this result for QC":"Dùng kết quả này để kiểm hàng",
   "Dashboard": "Tổng quan",
   "Explore FabricVision": "Khám phá FabricVision",
   "Three demos · No sign-in required": "Ba bản dùng thử · Không cần đăng nhập",
@@ -1905,6 +2126,7 @@ window.FV_VI = {
   "No camera frame available": "Chưa có hình",
   "ms per detection update": "ms mỗi lần cập nhật",
   "Live ·": "Trực tiếp ·",
+  "suggested hole region": "vùng nghi thủng",
   "suggested hole regions": "vùng nghi thủng",
   "Waiting for camera permission…": "Hãy cho phép dùng camera để bắt đầu kiểm vải.",
   "Loading YOLO…": "Đang tải YOLO…",
@@ -1985,8 +2207,8 @@ window.FV_VI = {
   ". A has a hole. C is clean.": ". A có lỗ thủng. C sạch.",
   "The model raised a false alarm on C.": "Mô hình báo nhầm ở C.",
   "At your saved threshold the model did not flag C.": "Với ngưỡng đã lưu, mô hình không báo C.",
-  "Your totals also include B.": "Tổng cũng gồm B.",
-  "Sample B is optional.": "Mẫu B không bắt buộc.",
+  "Totals include your other reviews.": "Tổng đã gồm các mẫu khác bạn đã kiểm.",
+  "Other samples are optional.": "Bạn có thể kiểm thêm các mẫu khác.",
   "Collect thread and trims": "Lấy chỉ và phụ liệu",
   "Prepare tools and guides": "Chuẩn bị dụng cụ và cữ",
   "Stage the next bundle": "Chuẩn bị bó tiếp theo",

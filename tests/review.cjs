@@ -12,7 +12,7 @@ async function verify(page) {
   const baseline = require('../model-comparison.json').old;
   assert.equal(await page.textContent('#false-count'), baseline.clean_flags + ' of 138');
   assert.equal(await page.textContent('#recall-count'), baseline.defect_flags + ' of 337');
-  assert.equal(await page.locator('.sample').count(), 3);
+  assert.equal(await page.locator('.sample').count(), 9);
   assert.ok(await page.evaluate(() => [...document.images].every(img => img.naturalWidth)));
   const threshold = page.locator('#threshold');
   await threshold.fill('60');
@@ -20,7 +20,7 @@ async function verify(page) {
   assert.ok(await page.isVisible('#defect-error'));
   await page.selectOption('#defect-type', 'Hole');
   await page.click('#ng');
-  await page.locator('.sample').last().click();
+  await page.locator('.sample').nth(2).click();
   await threshold.fill('8');
   await page.click('#ok');
   const rechecks = page.locator('#rechecks button');
@@ -32,7 +32,7 @@ async function verify(page) {
   await threshold.fill('8');
   await page.click('#ng');
   assert.equal(await rechecks.count(), 1);
-  assert.equal(await page.textContent('#reviewed-count'), '2 / 3');
+  assert.equal(await page.textContent('#reviewed-count'), '2 / 9');
   assert.equal(await page.textContent('#ng-count'), '1');
   for (const id of ['download', 'pareto-excel']) {
     const ready = page.waitForEvent('download');

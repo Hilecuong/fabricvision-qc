@@ -32,13 +32,13 @@ async function verify(base) {
       await p.click("#ok");
       await p.click("#next-tour");
       assert.ok(await p.isVisible("#outcome"));
-      assert.equal(await p.textContent("#reviewed-count"),"2 / 3");
+      assert.equal(await p.textContent("#reviewed-count"),"2 / 9");
       assert.equal(await p.locator("#rechecks button").count(),1);
       await check("report");
       await p.click("#rechecks button");
       await p.click("#start-tour");
       await p.click("#exit-tour");
-      assert.equal(await p.textContent("#reviewed-count"),"2 / 3");
+      assert.equal(await p.textContent("#reviewed-count"),"2 / 9");
       await p.click('a[href="#tools"]');
       await p.click(".modules summary");
       await check("tools");

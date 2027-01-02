@@ -118,6 +118,164 @@ window.FABRICVISION = {
           "class": 1
         }
       ]
+    },
+    {
+      "id": "stain",
+      "image": "samples/stain.jpg",
+      "thumbnail": "samples/stain-thumb.jpg",
+      "width": 360,
+      "height": 640,
+      "truth": "NG",
+      "truthClasses": [
+        "stain Defect"
+      ],
+      "sourceName": "000045-30442c696ecf.jpg",
+      "referenceBox": [
+        0.267521365,
+        0.342307695,
+        0.598290595,
+        0.531250005
+      ],
+      "boxes": [
+        {
+          "box": [
+            0.25308295355902777,
+            0.34059820175170896,
+            0.6051776462131077,
+            0.5280192375183106
+          ],
+          "score": 0.9801746010780334,
+          "class": 3
+        }
+      ]
+    },
+    {
+      "id": "stain-b",
+      "image": "samples/stain-b.jpg",
+      "thumbnail": "samples/stain-b-thumb.jpg",
+      "width": 640,
+      "height": 360,
+      "truth": "NG",
+      "truthClasses": [
+        "stain Defect"
+      ],
+      "sourceName": "000068-ca9edc017c29.jpg",
+      "referenceBox": [
+        0.29423077000000003,
+        0.5149572600000001,
+        0.42043269,
+        0.83205128
+      ],
+      "boxes": [
+        {
+          "box": [
+            0.292897367477417,
+            0.5127599080403645,
+            0.42018280029296873,
+            0.8310572306315104
+          ],
+          "score": 0.9712198972702026,
+          "class": 3
+        }
+      ]
+    },
+    {
+      "id": "stain-c",
+      "image": "samples/stain-c.jpg",
+      "thumbnail": "samples/stain-c-thumb.jpg",
+      "width": 360,
+      "height": 640,
+      "truth": "NG",
+      "truthClasses": [
+        "stain Defect"
+      ],
+      "sourceName": "000046-2732dc81df75.jpg",
+      "referenceBox": [
+        0.24529914500000002,
+        0.207211535,
+        0.568803415,
+        0.412980765
+      ],
+      "boxes": [
+        {
+          "box": [
+            0.2408087624443902,
+            0.2092448353767395,
+            0.5656363805135091,
+            0.42007235288619993
+          ],
+          "score": 0.9479464888572693,
+          "class": 3
+        }
+      ]
+    },
+    {
+      "id": "yarn",
+      "image": "samples/yarn.jpg",
+      "thumbnail": "samples/yarn-thumb.jpg",
+      "width": 640,
+      "height": 480,
+      "truth": "NG",
+      "truthClasses": [
+        "missing yarn Defect"
+      ],
+      "sourceName": "000203-ce30e9dda389.jpg",
+      "referenceBox": [
+        0.08653845999999998,
+        0.16666666500000002,
+        0.39302884,
+        0.553846155
+      ],
+      "boxes": []
+    },
+    {
+      "id": "yarn-b",
+      "image": "samples/yarn-b.jpg",
+      "thumbnail": "samples/yarn-b-thumb.jpg",
+      "width": 640,
+      "height": 480,
+      "truth": "NG",
+      "truthClasses": [
+        "missing yarn Defect"
+      ],
+      "sourceName": "000228-de8519daf6b7.jpg",
+      "referenceBox": [
+        0.31033654,
+        0.12852564,
+        0.82716346,
+        0.9599359
+      ],
+      "boxes": []
+    },
+    {
+      "id": "needle",
+      "image": "samples/needle.jpg",
+      "thumbnail": "samples/needle-thumb.jpg",
+      "width": 640,
+      "height": 640,
+      "truth": "NG",
+      "truthClasses": [
+        "Needle Mark Defect"
+      ],
+      "sourceName": "000370-70f5a9e59849.jpg",
+      "referenceBox": [
+        0.63867188,
+        0.48046875,
+        0.70117188,
+        0.90039063
+      ],
+      "boxes": [
+        {
+          "box": [
+            0.06723606884479523,
+            0.8017738819122314,
+            0.08762788474559784,
+            0.8280116558074951
+          ],
+          "score": 0.08609896898269653,
+          "class": 1
+        }
+      ]
     }
   ],
   "labels": [

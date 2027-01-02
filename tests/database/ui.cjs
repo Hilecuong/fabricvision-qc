@@ -29,7 +29,7 @@ serve(async base=>{
     await p.goto(base+"/index.html");
     await p.selectOption("#defect-type","Hole");
     await click("ng");
-    await p.locator(".sample").last().click();await click("ok");
+    await p.locator(".sample").nth(2).click();await click("ok");
     const original=await download("download");
     await p.goto(url);await ready(p);
     assert.equal(await p.getAttribute("nav a","href"),"../../index.html#dashboard");

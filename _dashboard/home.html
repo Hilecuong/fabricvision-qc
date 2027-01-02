@@ -98,6 +98,7 @@ input[type="checkbox"] { width: 17px; height: 17px; accent-color: #236748; }
 summary { cursor: pointer; font-weight: 650; }
 .demo-note { margin: 7px 0 0; font-size: .93rem; }
 .export { background: white; color: var(--green); border: 1px solid #8aa798; border-radius: 5px; padding: .5rem .85rem; font-weight: 700; white-space: nowrap; }
+.shift-panel .export, #rechecks .export { white-space: normal; max-width: 100%; overflow-wrap: anywhere; }
 .export:not(:disabled):hover { background: #e6f4de; }
 .shift, .results { padding-top: 35px; }
 .metrics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border: 1px solid var(--line); background: white; border-radius: 10px; overflow: hidden; }
@@ -265,7 +266,7 @@ footer { display: flex; justify-content: space-between; gap: 1rem; border-top: 1
             <div class="image-stage">
               <div class="image-frame">
                 <img id="sample-image" decoding="async" fetchpriority="low" src="samples/hole.jpg" width="360" height="640" alt="Fabric inspection sample">
-                <div class="overlay" id="boxes" aria-hidden="true"></div>
+                <div class="overlay" id="ref-box" aria-hidden="true" hidden></div><div class="overlay" id="boxes" aria-hidden="true"></div>
               </div>
             </div>
             <div id="samples" class="samples" role="group" aria-label="Inspection samples"></div>
@@ -295,14 +296,14 @@ footer { display: flex; justify-content: space-between; gap: 1rem; border-top: 1
                 <button id="ok" type="button" aria-pressed="false">OK · Pass</button>
                 <button id="ng" type="button" aria-pressed="false">NG · Fail</button>
               </div>
-              <p id="review" role="status"></p>
+              <a href="#defect-chart">View defect Pareto ↓</a><p id="review" role="status"></p>
               <a id="bundle-link" href="modules/bundles/#review" hidden>Link this check to demo bundle B003 →</a>
               <button id="next-tour" hidden></button>
-              <details id="reference"><summary>Reveal dataset label</summary><p id="truth"></p></details>
+              <p class="note" id="ref-hint" hidden>Open the dataset label to see the blue reference box on samples D–I.</p><details id="reference"><summary>Reveal dataset label</summary><p id="truth"></p></details>
             </div>
           </aside>
         </div>
-        <p class="demo-note">Demo uses held-out FabriD images and their saved YOLOv8n hole predictions.</p>
+        <p class="demo-note">Saved YOLO results on selected FabriD examples. Stains require at least 86% confidence. Check missing yarn and needle marks manually.</p>
       </section>
       <section id="shift" class="shift" aria-labelledby="shift-title">
         <div class="section-head">
@@ -316,7 +317,7 @@ footer { display: flex; justify-content: space-between; gap: 1rem; border-top: 1
         <div id="takeaway" hidden><strong>03 / 03 &nbsp; Demo complete</strong><p id="outcome"></p><a href="#tools">Explore factory tools ↓</a> &nbsp; <a href="#inspection">Review another sample ↑</a></div>
         <p id="transfer-error" role="status" hidden></p>
         <dl class="metrics review-metrics">
-          <div><dt>Samples reviewed</dt><dd id="reviewed-count">0 / 3</dd></div>
+          <div><dt>Samples reviewed</dt><dd id="reviewed-count">0 / 9</dd></div>
           <div><dt>Passed QC</dt><dd id="ok-count">0</dd></div>
           <div><dt>Failed QC</dt><dd id="ng-count">0</dd></div>
         </dl>
@@ -337,9 +338,9 @@ footer { display: flex; justify-content: space-between; gap: 1rem; border-top: 1
             </div>
           </div>
           <div class="shift-panel">
-            <h3>Defect Pareto</h3>
+            <h3 id="defect-chart" style="scroll-margin-top:6rem">Defect Pareto</h3>
             <p class="note">Uses the defect type recorded for each NG decision in this demo.</p>
-            <p id="pareto-empty" class="pareto-empty">Record an NG decision to see the defect breakdown.</p>
+            <button id="preview-pareto" class="export" type="button" aria-pressed="false">Preview Pareto · 9 labeled samples</button><p hidden id="example-note"><strong>Example only · 7 NG samples from dataset labels. Your decisions are unchanged.</strong></p><p id="pareto-empty" class="pareto-empty">Record an NG decision to see the defect breakdown.</p>
             <div id="pareto-chart" class="pareto-chart" hidden>
               <svg id="pareto-plot" viewBox="0 0 480 242" style="width:100%;height:auto" role="img" aria-label="Defect counts and cumulative percentage; details in the table below"></svg><p style="font-size:.9rem"><b style="color:#4472c4">■ NG count</b> · <b style="color:#a65114">● Cumulative %</b> · Dashed line: 80%</p><button id="pareto-excel" class="export" type="button">Download Pareto Excel (.xlsx)</button>
               <div class="capacity-table">

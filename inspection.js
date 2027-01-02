@@ -3,7 +3,7 @@
 const data = window.FABRICVISION;
 const el = id => document.getElementById(id);
 const pct = value => (100 * value).toFixed(1) + "%";
-const label = name => name.replace(/\s+defect$/i, "").replace(/^./, letter => letter.toUpperCase());
+const label = name => name.replace("Needle Mark", "Needle mark").replace(/\s+defect$/i, "").replace(/^./, letter => letter.toUpperCase());
 const number = new Intl.NumberFormat("en", {maximumFractionDigits: 1, minimumFractionDigits: 1});
 const reviews = new Map();
 const sampleNames = new Map(data.samples.map((item, index) => [item.id, "Sample " + String.fromCharCode(65 + index)]));
@@ -70,6 +70,15 @@ function selectSample(selected) {
   el("truth").textContent = sample.truth === "OK" ? "OK · Labeled clean" :
     "NG · " + sample.truthClasses.map(label).join(", ");
   el("reference").open = false;
+  el("ref-hint").hidden = !sample.referenceBox;
+  el("ref-box").hidden = true;
+  el("ref-box").replaceChildren();
+  if (sample.referenceBox) {
+    const [x,y,r,b] = sample.referenceBox;
+    const frame = document.createElement("div");
+    Object.assign(frame.style, {position:"absolute", outline:"3px dashed #36baff", left:pct(x), top:pct(y), width:pct(r-x), height:pct(b-y)});
+    el("ref-box").append(frame);
+  }
   defectType.value = reviews.get(sample.id)?.defect || "";
   showDefectError(false);
   for (const [id, {button}] of inspectionButtons) {
@@ -86,9 +95,11 @@ function saveReview(decision) {
     return;
   }
   showDefectError(false);
+  setPreview(false);
   defectType.value = defect;
   reviews.set(sample.id, {
     decision, defect, threshold: threshold().toFixed(2), flagged: visibleBoxes().length > 0,
+    types: visibleBoxes().map(box => label(data.labels[box.class]).toLowerCase()),
   });
   renderInspection();
   renderShift();
@@ -98,6 +109,7 @@ function saveReview(decision) {
 function comparison(review) {
   if (review.decision === "NG" && !review.flagged) return "Unflagged NG";
   if (review.decision === "OK" && review.flagged) return "Flagged OK";
+  if (review.decision === "NG" && !review.types.includes(review.defect.toLowerCase())) return "Different defect";
   return "Agreement";
 }
 
@@ -156,7 +168,17 @@ function renderShift() {
   el("ng-count").textContent = failed;
   el("download").disabled = reviews.size === 0;
   el("to-register").disabled = reviews.size === 0;
-  renderPareto(defects, failed);
+  if (previewLabels) {
+    const counts = new Map();
+    let rejected = 0;
+    for (const item of data.samples) {
+      if (item.truth !== "NG") continue;
+      const kind = label(item.truthClasses[0]);
+      counts.set(kind, (counts.get(kind) || 0) + 1);
+      rejected++;
+    }
+    renderPareto(counts, rejected);
+  } else renderPareto(defects, failed);
 }
 
 function showPareto(rows,total) {
@@ -211,6 +233,7 @@ function loadExportScript(src) {
 }
 async function downloadPareto(rows) {
   const button = el("pareto-excel");
+  const example = previewLabels;
   button.disabled = true;
   button.textContent = "Preparing Excel…";
   try {
@@ -218,7 +241,7 @@ async function downloadPareto(rows) {
     const url = URL.createObjectURL(workbookBytes(rows.map(([name,n])=>[window.FVText(name),n])));
     const a = document.createElement("a");
     a.href = url;
-    a.download = "FabricVision-QC-Pareto.xlsx";
+    a.download = example ? "FabricVision-Example-Pareto.xlsx" : "FabricVision-QC-Pareto.xlsx";
     a.click();
     setTimeout(()=>URL.revokeObjectURL(url),3000);
     button.textContent = "Download Pareto Excel (.xlsx)";
@@ -345,7 +368,7 @@ for (const item of data.samples) {
   inspectionButtons.set(item.id, {button, state});
   el("samples").append(button);
 }
-for (const name of ["Hole"]) {
+for (const name of ["Hole", "Stain", "Missing yarn", "Needle mark"]) {
   const option = document.createElement("option");
   option.value = name;
   option.textContent = name;
@@ -366,6 +389,20 @@ el("bundle-link").onclick = event => {
     event.preventDefault();
     el("review").textContent = "Storage unavailable. Open Track bundles and record the decision manually.";
   }
+};
+let previewLabels = false;
+function setPreview(on) {
+  previewLabels = on;
+  el("preview-pareto").textContent = on ? "Back to my QC decisions" : "Preview Pareto · 9 labeled samples";
+  el("preview-pareto").setAttribute("aria-pressed", String(on));
+  el("example-note").hidden = !on;
+}
+el("preview-pareto").onclick = () => {
+  setPreview(!previewLabels);
+  renderShift();
+};
+el("reference").ontoggle = () => {
+  el("ref-box").hidden = !sample.referenceBox || !el("reference").open;
 };
 el("ok").addEventListener("click", () => saveReview("OK"));
 el("ng").addEventListener("click", () => saveReview("NG"));
