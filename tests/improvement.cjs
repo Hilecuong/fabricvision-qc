@@ -10,7 +10,7 @@ async function test(page) {
   page.setDefaultTimeout(7000);
   const read = id=>page.textContent("#"+id);
   await page.goto(home);
-  await page.click('a[href="improvement.html"]');
+  await page.click('a[href="improvement.html"]:visible');
   await page.waitForURL("**/improvement.html",{waitUntil:"load"});
   assert.equal(await read("oeeNow"),"74.1%");
   assert.equal(await read("forecast"),"556");

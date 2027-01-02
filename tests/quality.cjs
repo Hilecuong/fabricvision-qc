@@ -9,7 +9,7 @@ async function test(page) {
   page.setDefaultTimeout(7000);
   const home = process.argv[2] || pathToFileURL(path.resolve(__dirname, "../index.html")).href;
   await page.goto(home);
-  await page.click('a[href="quality.html"]');
+  await page.click('a[href="quality.html"]:visible');
   await page.waitForURL("**/quality.html",{waitUntil:"load"});
   const read = id => page.textContent("#"+id);
   assert.equal(await read("signals"),"1");

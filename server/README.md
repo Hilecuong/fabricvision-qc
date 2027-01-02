@@ -14,7 +14,7 @@ where id='00000000-0000-0000-0000-000000000000' and email_confirmed_at is not nu
 returning badge,role;
 ```
 
-3. Set `window.FV_STAFF = {url:"https://PROJECT_REF.supabase.co",key:"PUBLISHABLE_KEY"};` in `modules/bundles/staff-config.js`. Use only the public publishable key. Keep administrator keys, passwords, employee email addresses and database credentials out of the repository.
+3. Set `window.FV_STAFF = {url:"https://PROJECT_REF.supabase.co",key:"PUBLISHABLE_KEY"};` in `modules/bundles/staff-config.js`. Use only the public publishable key. GitHub Pages loads this tracked file directly. For a separate deployment, use the adjacent staff-config.example.js as a template. Keep administrator keys, passwords, employee email addresses and database credentials out of the repository.
 4. Open Bundle tracking → Staff sign in. Sign in as supervisor. Open a shift, then assign roles using the verified email and a unique badge. Reuse the same badge to change or disable access. Only a database administrator can promote another supervisor.
 5. On other devices sign in to the same project and select the same shift. Use the scanner inside the staff page or enter B003. Close the first device, record OK on the QC device, then send and receive from the operator device. Check the viewer's history. Test with demo accounts before real use.
 
