@@ -26,7 +26,7 @@ window.BundleCamera=(()=>{
        !Number.isInteger(e.count)||e.count<0||e.count>512||
        !Number.isFinite(e.at)||Math.abs(Date.now()-e.at)>10000)return;
     if(["V80","V46"].includes(e.engine)?e.threshold!==null:!(e.engine==="YOLO"&&Number.isFinite(e.threshold)&&e.threshold>=.05&&e.threshold<=.95))return;
-    pending={key:request.key,evidence:{engine:e.engine,count:e.count,threshold:e.threshold,at:ShiftClock.now()}};
+    pending={key:request.key,evidence:{engine:e.engine,count:e.count,threshold:e.threshold,at:Math.round(ShiftClock.now())}};
     const refresh=request.refresh;
     dialog.close();
     refresh();
@@ -68,5 +68,5 @@ window.BundleCamera=(()=>{
       return e?describe(e,vi)+(vi?" · AI trên máy này":" · AI on this device"):"";
     }catch{return ""}
   }
-  return {attach,reset,describe,take,store,read};
+  return {attach,reset,describe,take,store,read,peek:key=>pending?.key===key?pending.evidence:null};
 })();

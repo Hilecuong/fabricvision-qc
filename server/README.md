@@ -4,7 +4,7 @@ This optional mode is separate from the public WebRTC demo. A staff shift starts
 
 ## Enable on a dedicated Supabase project
 
-1. Run [shifts.sql](shifts.sql) once in the SQL editor. Keep the private schema `fv` out of the API's exposed schemas. Only the `public.fv_shift` function is used.
+1. Run [shifts.sql](shifts.sql) once in the SQL editor. Keep the private schema `fv` out of the API's exposed schemas. Run [camera.sql](camera.sql) afterwards to add camera evidence. On existing deployments run **only camera.sql**. It adds a nullable JSON column and an authenticated RPC that calls the existing shift function inside the same transaction. Check for `FabricVision AI ready`. A scan reads the shift ID and bundle from the label after staff authentication. The server records the decision time. Camera time is client supplied. Prior local-only records are not uploaded.
 2. Create verified accounts in Supabase Auth. Use personal credentials and disable open sign-ups for a staff deployment. Assign the first verified supervisor by replacing the placeholder UUID below with their Auth user ID. Verify exactly one row is returned.
 
 ```sql

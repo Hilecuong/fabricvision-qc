@@ -19,3 +19,4 @@ form,#rows,#waiting,#buttons{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0;a
 #tag svg{width:min(250px,100%);height:auto}
 #admin{margin:0 0 12px}
 #identity{margin-top:10px}
+.ai-detail{margin-top:7px;padding:9px 12px;border-left:3px solid #168568;background:#eef8f2;color:#154a3b;font-size:.93rem;line-height:1.5;overflow-wrap:anywhere}
