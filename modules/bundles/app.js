@@ -157,6 +157,7 @@ function handoffs(trips){
   }));
 }
 function render(){
+  window.ShiftClock?.tick();
   $("clock").textContent=clock(state.time);
   $("advance").disabled=state.time>=1439;
   const m=totals(state);
@@ -171,6 +172,12 @@ function render(){
   const trips=Bundles.transfers(state);
   handoffs(trips);
   const b=current();
+  if(window.FV_STAFF && $("staffShortcut")){
+    $("staffShortcut").hidden=!!room?.active;
+    $("demoNote").textContent=vi?"Bản thử · Thời gian chờ mô phỏng":"Demo · Simulated waiting times";
+    $("staffCard").href="staff.html?lang="+(vi?"vi":"en")+"#"+b.id;
+    $("staffCard").textContent=(vi?"Mở ca nhân viên · ":"Open staff shift · ")+b.id+" →";
+  }
   $("selected").textContent=b.id+" · "+size+(vi?" chiếc":" pcs");
   $("badge").replaceChildren(badge(b));
   $("qr").innerHTML=label(b.id);

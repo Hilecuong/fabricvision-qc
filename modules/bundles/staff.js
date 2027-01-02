@@ -7,7 +7,7 @@
     Pass:"OK · Đạt",Hold:"NG · Tạm giữ",Release:"Kiểm lại đạt · Bỏ giữ","Fail again":"Vẫn lỗi",Receive:"Xác nhận đã nhận",Send:"Chuyển hàng",Finish:"Hoàn thành",Rework:"Ghi nhận đã xử lý",
     Replaced:"Thay chi tiết lỗi",Repaired:"Sửa chi tiết lỗi",Hole:"Lỗ thủng",Stain:"Vết bẩn",Other:"Khác"};
   const query=new URLSearchParams(location.search);
-  let vi=query.get("lang")!=="en",session=null,data=null,sid=null,code="B003",busy=false,online=false;
+  let vi=query.get("lang")!=="en",session=null,data=null,sid=null,code=/^#B0(?:0[1-9]|[1-3][0-9]|40)$/.test(location.hash)?location.hash.slice(1):"B003",busy=false,online=false;
   let polling=false,revision=0;
   const lang=(vn,en)=>vi?vn:en;
   const t=x=>lang(words[x]||x,x);
@@ -20,6 +20,7 @@
     document.documentElement.lang=$("language").value=lang("vi","en");
     for(const [el,vn] of labels)el.textContent=lang(vn,el.dataset.en);
     $("role").replaceChildren(...["viewer","operator","qc","disabled"].map(option));
+    ShiftClock.tick();
     if(data){draw();lock()}
     if(!config)message(lang("Máy chủ nhân viên chưa được kết nối. Hãy dùng bản thử.","Staff server not connected. Use the demo."),true);
   }
@@ -37,7 +38,7 @@
   const selected=()=>data?.cards.find(b=>b.code===code);
   const stage=b=>t(Bundles.stages[b.stage]);
   const can=act=>data.role==="admin"||data.role===(["Hold","Pass","Release","Fail again"].includes(act)?"qc":"operator");
-  const date=x=>new Date(x).toLocaleString(vi?"vi-VN":"en-GB");
+  const date=ShiftClock.format;
   function draw(){
     $("identity").textContent=data.badge+" · "+t(data.role);
     $("admin").hidden=data.role!=="admin";
@@ -53,7 +54,11 @@
     $("waiting").replaceChildren(...data.cards.filter(x=>x.status==="Waiting").map(button));
     $("rows").replaceChildren(...data.cards.map(button));
     $("cardTitle").textContent=code+" · "+stage(b)+" · "+t(b.status);
-    const qr=qrcode(0,"M");qr.addData(code);qr.make();$("tag").innerHTML=qr.createSvgTag(4,16);
+    const sent=data.history.find(h=>h.action==="Send");
+    $("elapsed").hidden=!!shift.closed||b.status!=="Waiting"||!sent;
+    if(!$("elapsed").hidden)$("elapsed").dataset.sent=Date.parse(sent.at);
+    ShiftClock.tick();
+    const qr=qrcode(0,"M");qr.addData(new URL("staff.html?lang="+lang("vi","en")+"#"+code,location.href).href);qr.make();$("tag").innerHTML=qr.createSvgTag(4,16);
     $("log").replaceChildren(...data.history.map(h=>node("li",date(h.at)+" · "+h.badge+" · "+t(h.role)+" · "+t(h.action)+" · "+stage(h)+(h.note?" · "+t(h.note):""))));
     $("buttons").replaceChildren();
     if(shift.closed)return;
@@ -113,7 +118,7 @@
       $("desk").hidden=$("logout").hidden=false;$("login").hidden=true;
       if(changed){
         draw();
-        message(op==="grant"?lang("Đã lưu quyền.","Access saved."):lang("Đã đồng bộ","Synced")+" · "+new Date().toLocaleTimeString());
+        message(op==="grant"?lang("Đã lưu quyền.","Access saved."):lang("Đã đồng bộ","Synced")+" · "+date(ShiftClock.now()));
       }
     }catch(e){
       if(requestId!==revision)return;

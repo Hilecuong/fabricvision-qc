@@ -3,16 +3,16 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <title>FabricVision · Ca nhân viên</title>
-<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="staff.css">
+<link rel="stylesheet" href="style.css?v=5"><link rel="stylesheet" href="staff.css">
 <script defer src="staff-config.js?v=2"></script><script defer src="flow.js"></script>
 <script defer src="vendor/qrcode.js"></script><script defer src="vendor/jsQR.js"></script>
-<script defer src="staff.js"></script></head>
+<script defer src="shift-clock.js"></script><script defer src="staff.js?v=2"></script></head>
 <body><header><nav><a class="brand" href="./">Fabric<span>Vision</span></a>
 <select id="language" aria-label="Ngôn ngữ / Language"><option value="vi">Tiếng Việt</option><option value="en">English</option></select>
 <button id="logout" hidden data-en="Sign out">Đăng xuất</button></nav>
 <div class="top"><div><small data-en="STAFF · SIMULATED ORDER">NHÂN VIÊN · ĐƠN HÀNG MẪU</small>
 <h1 data-en="Shift log">Sổ giao nhận theo ca</h1><div id="identity"></div></div></div></header>
-<main><p id="notice" role="status"></p>
+<main><div class="vn-clock" data-vn-clock></div><p id="notice" role="status"></p>
 <form class="panel" id="login" hidden><h2 data-en="Staff sign in">Đăng nhập nhân viên</h2>
 <label>Email<input type="email" id="email" required autocomplete="username"></label>
 <label><span data-en="Password">Mật khẩu</span><input type="password" required id="password" autocomplete="current-password"></label>
@@ -27,7 +27,7 @@
 <section class="panel"><label><b data-en="Shift">Ca làm việc</b> <select id="shift"></select></label>
 <p id="summary"></p><div id="active" hidden>
 <form id="lookup"><input id="code" aria-label="Mã bó / Bundle" placeholder="B003" required><button data-en="Find">Tìm</button><button type="button" id="scan" data-en="Scan QR">Quét tem QR</button></form>
-<div id="waiting"></div><strong id="cardTitle"></strong><div id="buttons"></div>
+<div id="waiting"></div><strong id="cardTitle"></strong><div class="vn-clock" id="elapsed" hidden></div><div id="buttons"></div>
 <details><summary data-en="Bundle QR label">Tem QR của bó</summary><div id="tag"></div></details>
 <h3 data-en="Handoff history">Lịch sử giao nhận</h3><ol id="log"></ol>
 <details><summary data-en="All bundles">Danh sách bó hàng</summary><div id="rows"></div></details>

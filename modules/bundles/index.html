@@ -6,16 +6,17 @@
 <title>Bundle tracking · FabricVision</title>
 <link rel="stylesheet" href="../../locale.css?v=2">
 
-<link rel="stylesheet" href="style.css?v=4">
+<link rel="stylesheet" href="style.css?v=5">
 <script defer src="vendor/qrcode.js"></script>
 <script defer src="../../xlsx.js"></script>
 <script defer src="flow.js?v=3"></script>
 <script defer src="language.js?v=6"></script>
 <link rel="stylesheet" href="room.css">
-<script defer src="app.js?v=7"></script>
+<script defer src="app.js?v=8"></script>
 <script defer src="room.js"></script>
 <script defer src="staff-config.js?v=2"></script>
-<script defer src="staff-link.js?v=3"></script>
+<script defer src="staff-link.js?v=4"></script>
+<script defer src="shift-clock.js"></script>
 </head>
 <body>
 <header><nav><a class="brand" href="../../index.html#dashboard">Fabric<span>Vision</span></a><a href="../../index.html#inspection">Inspection</a><a href="../database/index.html">QC records</a><a href="../production-planning/">Planning</a><select translate="no" id="locale" aria-label="Language / Ngôn ngữ"><option value="en" lang="en">English</option><option value="vi" lang="vi">Tiếng Việt</option></select></nav>
@@ -23,6 +24,7 @@
 <p>Sportswear tee　·　Size M　·　40 bundles of 25 pieces</p></div>
 <div class="clock">Demo clock <b id="clock"></b><button id="advance">+15 min</button></div></div></header>
 <main>
+<div class="vn-clock" data-vn-clock></div>
 <section id="room">
   <a id="staffLink" hidden href="staff.html"></a>
   <a id="operationsLink" href="../operations/">Factory Operations →</a>
@@ -51,6 +53,7 @@
 </section>
 <section class="panel card" id="card" tabindex="-1">
 <div class="line"><div><small>Digital bundle card</small><h2 id="selected"></h2><span id="badge"></span></div><button id="qr" aria-label="Enlarge and print QR label"></button></div>
+<div id="staffShortcut" hidden><small id="demoNote"></small> <a id="staffCard"></a></div>
 <div id="route"></div>
 <div id="action"></div>
 <h3>Movement &amp; QC history</h3><ol id="history"></ol>

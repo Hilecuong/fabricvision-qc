@@ -10,7 +10,7 @@ async function test(base){
     await init(db);
     const errors=[];
     async function phone(user){
-      const p=await browser.newPage({viewport:{width:360,height:820},hasTouch:true,isMobile:true});
+      const p=await browser.newPage({viewport:{width:360,height:820},hasTouch:true,isMobile:true,timezoneId:"America/New_York"});
       p.setDefaultTimeout(12000);
       p.on("pageerror",e=>errors.push(e.message));
       // Substitute only the identity provider and HTTP transport. Execute the real SQL.
@@ -24,7 +24,7 @@ async function test(base){
           await r.fulfill({json});
         }catch(e){await r.fulfill({status:400,json:{message:e.message}}).catch(()=>{})}
       });
-      await p.goto(base+"/modules/bundles/staff.html");
+      await p.goto(base+"/modules/bundles/staff.html?lang=vi#B007");
       await p.fill("#email","user"+user+"@example.org");
       await p.fill("#password","test-only");
       await p.tap("#login button");
@@ -44,11 +44,16 @@ async function test(base){
       await a.waitForSelector("#grant button:enabled");
     }
     const q=await phone(2),w=await phone(3);
+    assert.match(await q.innerText("#cardTitle"),/B007/);
+    assert.match(await q.evaluate(()=>ShiftClock.format("2026-01-01T17:00:00Z")),/00:00:00/);
     await a.close();
     await q.tap("#buttons button.primary");
     await w.tap("#buttons button.primary");
+    await q.waitForSelector("#elapsed");
+    await q.waitForFunction(prev=>document.querySelector("#elapsed").textContent!==prev,await q.innerText("#elapsed"));
     await w.tap("#buttons button.primary");
     await w.waitForFunction(()=>document.querySelectorAll("#log li").length===3);
+    await q.waitForSelector("#elapsed",{state:"hidden"});
     await w.close();
     const v=await phone(4);
     assert.equal(await v.locator("#log li").count(),3);

@@ -106,3 +106,8 @@ html[lang=vi] nav{gap:12px}
   html[lang=vi] .exports button{font-size:13px;padding:6px}
   html[lang=vi] #code{font-size:16px}
 }
+
+.vn-clock{font-variant-numeric:tabular-nums;color:#185644;font-size:.95rem;font-weight:600;margin:10px 0}
+#staffShortcut{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;background:#edf5f0;border-radius:8px;margin:12px 0;padding:10px 12px}
+#staffShortcut[hidden]{display:none}
+#staffShortcut a{color:#105a48;font-weight:700}

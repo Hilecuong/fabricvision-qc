@@ -8,8 +8,9 @@ if(window.FV_STAFF){
     }
     link.hidden=false;
     link.textContent=vi?"Đăng nhập ca nhân viên →":"Staff sign in →";
-    link.href="staff.html?lang="+(vi?"vi":"en");
+    link.href="staff.html?lang="+(vi?"vi":"en")+"#"+selected;
   }
   document.getElementById("locale").addEventListener("change",staffLink);
   staffLink();
+  new MutationObserver(staffLink).observe(document.getElementById("selected"),{childList:true});
 }
