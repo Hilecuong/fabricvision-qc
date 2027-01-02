@@ -47,7 +47,15 @@ async function test(base){
     assert.match(await q.innerText("#cardTitle"),/B007/);
     assert.match(await q.evaluate(()=>ShiftClock.format("2026-01-01T17:00:00Z")),/00:00:00/);
     await a.close();
+    await q.route("**/ort.min.js",r=>r.fulfill({body:""}));
+    await q.locator("#buttons button").filter({hasText:"B007"}).tap();
+    const frame=q.frameLocator(".inspection-window iframe");
+    await frame.locator("#useFrame").waitFor();
+    await frame.locator("body").evaluate(()=>recordFrame(1,null,"V80"));
+    await frame.locator("#useFrame").tap();
+    await q.locator("#buttons p").filter({hasText:"V80"}).waitFor();
     await q.tap("#buttons button.primary");
+    await q.locator("#log li").filter({hasText:"V80"}).waitFor();
     await w.tap("#buttons button.primary");
     await q.waitForSelector("#elapsed");
     await q.waitForFunction(prev=>document.querySelector("#elapsed").textContent!==prev,await q.innerText("#elapsed"));

@@ -39,6 +39,7 @@
   const stage=b=>t(Bundles.stages[b.stage]);
   const can=act=>data.role==="admin"||data.role===(["Hold","Pass","Release","Fail again"].includes(act)?"qc":"operator");
   const date=ShiftClock.format;
+  const evidenceKey=(shift,id,version)=>[shift,id,version].join(".");
   function draw(){
     $("identity").textContent=data.badge+" · "+t(data.role);
     $("admin").hidden=data.role!=="admin";
@@ -60,14 +61,20 @@
     ShiftClock.tick();
     const qr=qrcode(0,"M");qr.addData(new URL("staff.html?lang="+lang("vi","en")+"#"+code,location.href).href);qr.make();$("tag").innerHTML=qr.createSvgTag(4,16);
     $("log").replaceChildren(...data.history.map(h=>node("li",date(h.at)+" · "+h.badge+" · "+t(h.role)+" · "+t(h.action)+" · "+stage(h)+(h.note?" · "+t(h.note):""))));
+    for(const [i,h] of data.history.entries()){
+      const local=BundleCamera.read(evidenceKey(shift.id,b.code,h.version),vi);
+      if(local)$("log").children[i].append(" · "+local);
+    }
     $("buttons").replaceChildren();
-    if(shift.closed)return;
+    if(shift.closed){BundleCamera.reset();return}
     const actions=Bundles.allowed(b).filter(can);
     const select=node("select","");select.setAttribute("aria-label",lang("Lỗi hoặc cách sửa","Defect or repair"));
     if(actions.some(a=>["Hold","Fail again","Rework"].includes(a))){
       select.append(...(actions.includes("Rework")?["Replaced","Repaired"]:["Hole","Stain","Other"]).map(option));
       $("buttons").append(select);
     }
+    if(!actions.includes("Hold"))BundleCamera.reset();
+    else BundleCamera.attach($("buttons"),b.code,evidenceKey(shift.id,b.code,b.version),vi,draw);
     for(const action of actions){
       const btn=node("button",t(action)+(action==="Send"?" → "+t(Bundles.stages[b.stage+1]):""),()=>{
         const note=["Hold","Fail again","Rework"].includes(action)?select.value:"";
@@ -84,7 +91,7 @@
     }
   }
   function logout(){
-    revision++;
+    BundleCamera.reset();revision++;
     const previous=session;session=null;data=null;sid=null;online=false;
     $("desk").hidden=$("logout").hidden=true;$("login").hidden=false;
     $("identity").textContent="";$("login").reset();$("grant").reset();
@@ -108,6 +115,11 @@
       if(!["read","login"].includes(op)){
         const saved=await rpc(op,args);
         if(current!==session)return;
+        if(op==="move"&&["Pass","Hold"].includes(args.action)){
+          const ai=BundleCamera.take(evidenceKey(args.shift,args.code,args.version));
+          if(ai&&!BundleCamera.store(evidenceKey(args.shift,args.code,saved.version),ai))
+            alert(lang("Đã ghi QC nhưng không lưu được chi tiết AI trên máy.","QC saved. Local AI details unavailable."));
+        }
         if(op==="open")sid=saved.id;
         if(op==="grant")$("grant").reset();
       }
@@ -131,10 +143,10 @@
   function choose(id){
     if(busy)return;
     if(!data.cards.some(x=>x.code===id))return message(lang("Không tìm thấy mã bó.","Unknown bundle."),true);
-    code=id;$("active").hidden=true;run();
+    BundleCamera.reset();code=id;$("active").hidden=true;run();
   }
   $("login").onsubmit=e=>{e.preventDefault();run("login")};
-  $("shift").onchange=()=>{if(!busy){sid=Number($("shift").value);$("active").hidden=true;$("close").disabled=true;run()}};
+  $("shift").onchange=()=>{if(!busy){BundleCamera.reset();sid=Number($("shift").value);$("active").hidden=true;$("close").disabled=true;run()}};
   $("lookup").onsubmit=e=>{e.preventDefault();choose($("code").value.trim().toUpperCase())};
   $("create").onsubmit=e=>{e.preventDefault();run("open",{name:$("name").value})};
   $("grant").onsubmit=e=>{e.preventDefault();run("grant",{email:$("employee").value,badge:$("badgeId").value,role:$("role").value})};

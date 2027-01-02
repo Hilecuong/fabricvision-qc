@@ -143,7 +143,7 @@ function t(text){
 }
 function noteText(note){
   if(!vi)return note;
-  return note.split(" · ").map(part=>t(part).replace(/^Sample /,"Mẫu ").replace(/^threshold /,"ngưỡng ")).join(" · ");
+  return note.split(" · ").map(part=>t(part).replace("possible holes","vùng nghi lỗ").replace("Threshold ","Ngưỡng ").replace(/^Sample /,"Mẫu ").replace(/^threshold /,"ngưỡng ")).join(" · ");
 }
 // Capture static labels once. Keep option values and saved events independent of display language.
 const staticLabels=[];

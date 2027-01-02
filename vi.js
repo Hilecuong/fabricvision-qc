@@ -1,5 +1,14 @@
 // UI labels and parameterized messages. Keep identifiers and model class IDs unchanged.
 window.FV_VI = {
+  "V46 · Checks / dots · Local PC":"V46 · Ô vuông / chấm · Máy tính tại chỗ",
+  "Start the local service. Fill the square with flat checked or dotted fabric. Unsupported textures require manual inspection.":"Bật dịch vụ trên máy này. Căng vải ô vuông hoặc chấm phủ kín khung. Nếu họa tiết không phù hợp, hãy kiểm thủ công.",
+  "Detection mode":"Chế độ nhận diện",
+  "YOLO · Browser":"YOLO · Trình duyệt",
+  "V80 · Local PC":"V80 · Máy tính tại chỗ",
+  "YOLO runs in your browser. V80 and V46 send grayscale frames only to this computer.":"YOLO chạy trong trình duyệt. V80 / V46 chỉ gửi ảnh xám tới bộ xử lý trên chính máy này.",
+  "Start the V80 service on this computer first. Move fabric from right to left. The preview shows a buffered frame from each batch.":"Bật dịch vụ V80 trên máy này trước. Di chuyển vải từ phải sang trái. Mỗi nhóm ảnh hiển thị một khung đã xử lý.",
+  "Patterned fabric · Minimum score 0.15. May miss faint holes.":"Vải họa tiết · Ngưỡng tối thiểu 0,15. Có thể bỏ sót lỗ mờ.",
+  "Use this result for QC":"Dùng kết quả này để kiểm hàng",
   "Dashboard": "Tổng quan",
   "Explore FabricVision": "Khám phá FabricVision",
   "Three demos · No sign-in required": "Ba bản dùng thử · Không cần đăng nhập",

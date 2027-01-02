@@ -5,10 +5,11 @@ const input = document.createElement("canvas");
 input.width = input.height = 640;
 const prep = input.getContext("2d", {willReadFrequently:true});
 const names = ["Needle mark","Hole","Missing yarn","Stain"];
+if(embedded)document.body.classList.add("embedded");
 let generation = 0, model, stream;
 byId("cut").oninput = () => byId("value").value = byId("cut").value;
 function stop(message = "Camera stopped") {
-  generation++;
+  generation++;clearEvidence();controls(false);
   if (stream) stream.getTracks().forEach(track => track.stop());
   stream = null;
   byId("timing").textContent="";
@@ -41,7 +42,7 @@ async function frame(session, token) {
   const result=await session.run({[session.inputNames[0]]:new ort.Tensor("float32",rgb,[1,3,640,640])});
   if(token!==generation) return;
   const output=result[session.outputNames[0]], n=output.dims[2], data=output.data, boxes=[];
-  const threshold=Number(byId("cut").value);
+  const threshold=Math.max(Number(byId("cut").value),byId("pattern").checked ? .15 : 0);
   for(let i=0;i<n;i++) {
     let cls=0;
     for(let c=1;c<4;c++) if(data[(4+c)*n+i]>data[(4+cls)*n+i]) cls=c;
@@ -62,24 +63,37 @@ async function frame(session, token) {
     ctx.strokeRect(x,y,(b.right-b.x)*sw/w,(b.bottom-b.y)*sh/h);
     ctx.fillText(window.FVText(names[b.cls])+" "+Math.round(100*b.score)+"%",Math.max(0,x),Math.max(18,y-3));
   }
+  recordFrame(kept.length,threshold,"YOLO");
   byId("timing").textContent=Math.round(performance.now()-started)+" ms per detection update";
   byId("status").textContent="Live · "+kept.length+" suggested hole regions";
 }
 byId("start").onclick=async()=>{
   const token=++generation;
+  controls(true);
+  view.parentElement.classList.toggle("sequence",byId("engine").value==="V80");
+  view.parentElement.classList.toggle("square",byId("engine").value==="V46");
   byId("start").disabled=true;byId("stop").disabled=false;
   try {
     byId("status").textContent="Waiting for camera permission…";
     const opened=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:"environment"},width:{ideal:960}},audio:false});
     if(token!==generation){opened.getTracks().forEach(t=>t.stop());return;}
     stream=opened;video.srcObject=opened;await video.play();
+    if(localMode()){
+      const next=sequenceCamera();
+      byId("status").textContent=byId("engine").value+" …";
+      while(token===generation){
+        await next(video,view,()=>token===generation);
+        await new Promise(requestAnimationFrame);
+      }
+      return;
+    }
     byId("status").textContent="Loading YOLO…";
     ort.env.wasm.numThreads=1;
     ort.env.wasm.proxy=true;
     model ??= ort.InferenceSession.create("fabricvision.onnx",{executionProviders:["wasm"]}).catch(e=>{model=null;throw e;});
     const session=await model;
     while(token===generation){await frame(session,token);await new Promise(requestAnimationFrame);}
-  } catch(e){if(token===generation)stop("Could not start inspection: "+e.message);}
+  } catch(e){if(token===generation)stop(localMode()?bilingual("Check camera permission and start V80 / V46 on this PC, or choose YOLO.","Kiểm tra quyền camera và bật V80 / V46 trên máy này, hoặc chọn YOLO."):"Could not start inspection: "+e.message);}
 };
 byId("stop").onclick=()=>stop();
 addEventListener("pagehide",()=>stop());

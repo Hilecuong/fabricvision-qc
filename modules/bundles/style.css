@@ -111,3 +111,5 @@ html[lang=vi] nav{gap:12px}
 #staffShortcut{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;background:#edf5f0;border-radius:8px;margin:12px 0;padding:10px 12px}
 #staffShortcut[hidden]{display:none}
 #staffShortcut a{color:#105a48;font-weight:700}
+
+.inspection-window{width:min(92vw,740px);max-width:96vw;padding:10px;border:0;border-radius:16px}.inspection-window::backdrop{background:#08291f99}.inspection-window iframe{width:100%;height:74vh;height:74dvh;border:none;display:block;margin-top:6px}

@@ -53,6 +53,14 @@ Choose **IE tools** on the [home page](https://hilecuong.github.io/fabricvision-
 
 ## What I measured
 
+### Live inspection and bundle records
+
+Open Bundle tracking, select B003 at Fabric QC, then choose **Camera inspection**. Start the camera and select **Use this result for QC**. Check the fabric and confirm OK or NG. A suggestion never moves a bundle automatically. The demo stores the mode, region count, review timestamp and applicable threshold in the event note. Staff mode stores the decision in Supabase and the AI details only on the inspecting browser, linked by shift, bundle and event version. Clearing site data removes those details. No camera images are saved by this workflow.
+
+- **YOLO** runs on the viewing device. The optional pattern setting raises the score floor to 0.15. It can hide true holes. This is a review aid, not a calibrated probability.
+- **V80** requires the separate local research workspace, its trained weights and Python environment. Start v80_bridge.py from the workspace root with that workspace on PYTHONPATH. Use the published HTTPS page on the same PC and allow local network access if prompted. The service accepts grayscale frames on 127.0.0.1:8765 from the GitHub Pages origin. Stop with Ctrl+C. Keep one active feed. V80 expects fabric moving right to left and shows a buffered frame with the most proposals from each batch. Stopping discards pending frames.
+- **V46** uses the same service for stationary checks and dots. Fill the square with flat fabric. Unsupported textures require manual review. Only the pattern-specific branch is enabled. On 166 previously used HKU development images it matched 15 of 21 hole regions at IoU >= 0.5, returned no boxes on 85 clean and 66 other-defect images, and abstained on 59 images across those groups. Abstentions are included in the totals. This is not an independent camera benchmark.
+
 The public camera screens for holes. The separate V83 research prototype also tracks possible oil stains. I replayed eight segments from three [TSFabrics sequences by Ni et al.](https://doi.org/10.6084/m9.figshare.29573381.v1) and compared V83 with V80.
 
 | Replay | Hole precision | Hole recall | Clean frames flagged by V80 | Clean frames flagged by V83 |

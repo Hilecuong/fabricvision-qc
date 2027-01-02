@@ -37,6 +37,7 @@ function badge(b){
   return element("span",delay?"Delayed":b.status,"tag "+(b.ncr?"red":delay?"amber":""));
 }
 function openCard(id,focus=true){
+  if(selected!==id)BundleCamera.reset();
   selected=id;
   history.replaceState(null,"",room?.guest?room.guestHash(id):"#"+id);
   render();
@@ -96,9 +97,14 @@ function controls(b){
     panel.append(options);
   }
   const labels={Pass:"OK · Pass",Hold:"NG · Hold",Rework:"Record rework",Release:t("Recheck OK · Release"),"Fail again":"Still NG",Receive:"Confirm receipt",Send:(vi?"Chuyển sang ":"Send to ")+t(stages[b.stage+1]),Finish:b.stage===5?"Complete packing":(vi?"Đã làm xong khâu ":"Finish ")+t(stages[b.stage])};
+  const cameraKey=b.id+"."+b.events.length;
+  if(!room?.active&&actions.includes("Hold"))
+    BundleCamera.attach(panel,b.id,cameraKey,vi,render);
   function commit(action,note){
     if(b!==current()||state.time>=1439)return;
     if(room?.active)return room.submit(b,action,note);
+    const ai=BundleCamera.take(cameraKey);
+    if(ai&&!note.includes("Sample "))note=[note||"OK",BundleCamera.describe(ai,false)].join(" · ");
     step(b,state.time+1,action,note);
     state.time++;
     if(b.id==="B003")review=null;
@@ -222,7 +228,7 @@ $("advance").onclick=()=>{if(room?.active)return;state.time=Math.min(1439,state.
 $("reset").onclick=()=>{
   if(room?.active)return;
   if(!confirm(t("Reset the 40 simulated bundles and their history in this browser?")))return;
-  state=example();review=null;lookup("B003");save();
+  BundleCamera.reset();state=example();review=null;lookup("B003");save();
 };
 $("qr").onclick=()=>{
   $("big").innerHTML=label(selected);
