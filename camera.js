@@ -67,6 +67,19 @@ async function frame(session, token) {
   byId("timing").textContent=Math.round(performance.now()-started)+" ms per detection update";
   byId("status").textContent="Live · "+kept.length+" suggested hole regions";
 }
+let runtime;
+function loadRuntime(){
+  if(window.ort)return Promise.resolve();
+  if(!runtime)runtime=new Promise((resolve,reject)=>{
+    const script=document.createElement("script");
+    script.src="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.20.1/dist/ort.min.js";
+    script.onload=resolve;
+    script.onerror=()=>{runtime=null;reject(Error("ONNX Runtime"))};
+    document.head.append(script);
+  });
+  return runtime;
+}
+byId("start").disabled=false;
 byId("start").onclick=async()=>{
   const token=++generation;
   controls(true);
@@ -88,6 +101,8 @@ byId("start").onclick=async()=>{
       return;
     }
     byId("status").textContent="Loading YOLO…";
+    await loadRuntime();
+    if(token!==generation)return;
     ort.env.wasm.numThreads=1;
     ort.env.wasm.proxy=true;
     model ??= ort.InferenceSession.create("fabricvision.onnx",{executionProviders:["wasm"]}).catch(e=>{model=null;throw e;});

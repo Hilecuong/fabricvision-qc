@@ -7,11 +7,11 @@
 <nav class="live-nav"><a href="./#dashboard">← FabricVision demo</a> · <a href="modules/computer-vision/index.html">Camera lab · Count crossings</a><select translate="no" id="locale" aria-label="Language / Ngôn ngữ"><option value="en" lang="en">English</option><option value="vi" lang="vi">Tiếng Việt</option></select></nav><h1>Live fabric hole inspection</h1><p>Hold fabric flat in even light. Boxes highlight areas to review. YOLO runs in your browser. V80 and V46 send grayscale frames only to this computer.</p>
 <label>Detection mode <select id="engine"><option value="YOLO">YOLO · Browser</option><option value="V80">V80 · Local PC</option><option value="V46">V46 · Checks / dots · Local PC</option></select></label>
 <p id="v46Help" hidden>Start the local service. Fill the square with flat checked or dotted fabric. Unsupported textures require manual inspection.</p><p id="v80Help" hidden>Start the V80 service on this computer first. Move fabric from right to left. The preview shows a buffered frame from each batch.</p>
-<button id="start">Start camera</button> <button id="stop" disabled>Stop camera</button>
+<button id="start" disabled>Start camera</button> <button id="stop" disabled>Stop camera</button>
 <label>Confidence threshold <input id="cut" type="range" min=".05" max=".95" step=".01" value=".08"> <output id="value">0.08</output></label><p id="status" role="status">Ready</p><label><input type="checkbox" id="zoom"> Inspect center only (2× for small defects)</label><label><input id="pattern" type="checkbox"> Patterned fabric · Minimum score 0.15. May miss faint holes.</label>
 <small id="timing"></small><div class="preview"><video id="camera" playsinline muted></video><canvas id="view"></canvas></div>
 <div id="handoff" hidden><strong id="code"></strong><span id="summary"></span><button id="useFrame" disabled>Use this result for QC</button></div>
-<script src="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.20.1/dist/ort.min.js"></script><script src="live-review.js"></script><script src="camera.js?v=hole-2"></script></html>
+<script src="live-review.js"></script><script src="camera.js?v=hole-3"></script></html>
 
 
 
