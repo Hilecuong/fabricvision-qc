@@ -9,7 +9,7 @@ async function test(base){
   try{
     await init(db);
     const errors=[];
-    async function phone(user,link="/modules/bundles/staff.html?lang=vi#B007"){
+    async function phone(user,link="modules/bundles/staff.html?lang=vi#B007"){
       const p=await browser.newPage({viewport:{width:360,height:820},hasTouch:true,isMobile:true,timezoneId:"America/New_York"});
       p.setDefaultTimeout(12000);
       p.on("pageerror",e=>errors.push(e.message));
@@ -24,7 +24,7 @@ async function test(base){
           await r.fulfill({json});
         }catch(e){errors.push(e.message);await r.fulfill({status:400,json:{message:e.message}}).catch(()=>{})}
       });
-      await p.goto(base+link);
+      await p.goto(new URL(link,base+'/').href);
       await p.fill("#email","user"+user+"@example.org");
       await p.fill("#password","test-only");
       await p.tap("#login button");
