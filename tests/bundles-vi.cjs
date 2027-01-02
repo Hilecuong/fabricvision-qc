@@ -9,6 +9,9 @@ async function check(base){
     page.on("pageerror",e=>errors.push(e.message));
     page.setDefaultTimeout(15000);
     const click=name=>page.getByRole("button",{name,exact:true}).click();
+    await page.goto(base+"/modules/bundles/?lang=vi#B003");
+    assert.ok(await page.isVisible("#staffCard"));
+    assert.equal(await page.getAttribute("#staffCard","href"),"staff.html?lang=vi#B003");
     await page.goto(base+"/modules/bundles/?lang=vi");
     assert.equal(await page.innerText("h1"),"Theo dõi bó hàng");
     for(const width of [1366,768,390,320]){
