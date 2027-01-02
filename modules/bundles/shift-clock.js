@@ -24,12 +24,24 @@ window.ShiftClock = (() => {
     if (document.hidden || !/^https?:$/.test(location.protocol)) return;
     // Same-origin Date avoids relying on phone clock settings. Event times come from PostgreSQL.
     try {
-      const start = performance.now();
-      const res = await fetch("shift-clock.js?t="+Date.now(), {method:"HEAD",cache:"no-store",signal:AbortSignal.timeout(5000)});
-      const end = performance.now();
-      const date = Date.parse(res.headers.get("Date"));
-      if (res.ok && Number.isFinite(date) && end-start<3000 && !Number(res.headers.get("Age"))) {
-        origin = date + 500 - (start+end)/2;
+      async function sample() {
+        const start = performance.now();
+        const res = await fetch("shift-clock.js?t="+Date.now(), {method:"HEAD",cache:"no-store",signal:AbortSignal.timeout(5000)});
+        const end = performance.now();
+        const date = Date.parse(res.headers.get("Date"));
+        if (!res.ok || !Number.isFinite(date) || end-start>3000) return null;
+        return {date, cached:Number(res.headers.get("Age"))>0, offset:date+500-(start+end)/2};
+      }
+      let reading = await sample();
+      // Pages can serve cached files with a fresh Date. Check that the clock advances.
+      if (reading?.cached) {
+        await new Promise(resolve=>setTimeout(resolve,1300));
+        const next = await sample();
+        if (!next || next.date<=reading.date || Math.abs(next.offset-reading.offset)>1500) return;
+        reading = next;
+      }
+      if (reading) {
+        origin = reading.offset;
         tick();
       }
     } catch { /* File previews and offline sessions can use device time. */ }
