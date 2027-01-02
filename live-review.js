@@ -12,10 +12,13 @@ function clearEvidence(){
   reviewButton.disabled=true;
   liveId("summary").textContent="";
 }
+function regionText(count){
+  return count+bilingual(count===1?" suggested region":" suggested regions"," vùng nghi lỗ");
+}
 function recordFrame(count,threshold,engine){
   evidence={engine,count,threshold,at:Date.now()};
   reviewButton.disabled=false;
-  liveId("summary").textContent=engine+" · "+count+bilingual(" suggested regions"," vùng nghi lỗ");
+  liveId("summary").textContent=engine+" · "+regionText(count);
 }
 if(embedded){
   liveId("handoff").hidden=false;
@@ -80,6 +83,6 @@ function sequenceCamera(){
     for(const [x,y,r,b] of row.boxes)ctx.strokeRect(x,y,r-x,b-y);
     const mode=square?"V46":"V80";
     recordFrame(row.boxes.length,null,mode);
-    liveId("status").textContent=mode+" · "+row.boxes.length+bilingual(" suggested regions"," vùng nghi lỗ");
+    liveId("status").textContent=mode+" · "+regionText(row.boxes.length);
   };
 }

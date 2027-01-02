@@ -14,7 +14,7 @@ The dashboard includes tracking, production planning and Gantt views, a digital 
 
 From the repository root, run `python -m http.server 8000 --bind 127.0.0.1`, then open `http://127.0.0.1:8000/`. Use localhost or HTTPS and grant camera access for live inspection.
 
-For staff and operations, copy `modules/bundles/staff-config.example.js` to `modules/bundles/staff-config.js` and configure the project URL and publishable key. The local file is ignored by Git. Browser configuration is visible to users; never put a service role key or password there. Follow `server/README.m` for database and access setup.
+For staff and operations, copy `modules/bundles/staff-config.example.js` to `modules/bundles/staff-config.js` and configure the project URL and publishable key. The local file is ignored by Git. Browser configuration is visible to users; never put a service role key or password there. Follow [server/README.md](server/README.md) for database and access setup.
 
 ## Data and limitations
 
@@ -24,4 +24,4 @@ Production and layout examples are simulations, not measured factory improvement
 
 Unit and browser regression commands and prerequisites are documented in [GUIDE.md](GUIDE.md). Browser tests require Node.js, Playwright and Chromium; the archived evaluation is not a substitute for a new test run or a factory trial.
 
-On 2 January 2027, 150 tests in eight Node test files passed on Windows with Node 26.15.1. Selected Chromium regression suites passed in desktop, tablet and mobile viewport emulation. Live Supabase and physical-device tests were not run.
+Run `node --test "tests/**/*.test.cjs"` for unit tests. The staff workflow test (`node tests/staff-ui.cjs`) uses isolated browser sessions with a local PostgreSQL-compatible database and simulated sign-in. It checks QR routing, permissions and QC history. A separate transaction on Supabase verified camera metadata and bundle isolation, then rolled back. A physical phone-to-laptop trial is still pending.

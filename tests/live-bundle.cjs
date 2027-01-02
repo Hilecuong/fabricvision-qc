@@ -15,6 +15,12 @@ async function check(base){
         inputNames:["in"],outputNames:["out"],run:async()=>({out:{dims:[1,8,1],data:[320,320,40,40,0,.11,0,0]}})
       })}};`}));
     await p.goto(base+"/modules/bundles/?lang=vi#B003");
+    const single=await p.evaluate(()=>{
+      const text=BundleCamera.describe({engine:"YOLO",count:1,threshold:.08,at:Date.now()},false);
+      return [text,noteText(text)];
+    });
+    assert.match(single[0],/1 possible hole ·/);
+    assert.match(single[1],/1 vùng nghi lỗ ·/);
     await p.getByText("Kiểm bằng camera · B003").click();
     const f=p.frameLocator(".inspection-window iframe");
     await f.locator("#start").click();

@@ -5,7 +5,7 @@ const {tmpdir} = require("node:os");
 const {join} = require("node:path");
 const {pathToFileURL} = require("node:url");
 const profile = mkdtempSync(join(tmpdir(),"flow-check-"));
-const browser = spawn(process.argv[2],["--headless","--disable-background-networking",
+const browser = spawn(process.argv[2] || process.env.CHROME_PATH,["--headless","--disable-background-networking",
   "--no-first-run","--user-data-dir="+profile,"--remote-debugging-port=0","about:blank"],
   {windowsHide:true});
 const timeout = setTimeout(() => {browser.kill(); process.exit(1)},30000);

@@ -15,7 +15,7 @@ window.BundleCamera=(()=>{
     if(dialog.open)dialog.close();
   }
   function describe(e,vi){
-    return [e.engine,e.count+(vi?" vùng nghi lỗ":" possible holes"),
+    return [e.engine,e.count+(vi?" vùng nghi lỗ":e.count===1?" possible hole":" possible holes"),
       e.threshold===null?"":(vi?"Ngưỡng ":"Threshold ")+e.threshold.toFixed(2),
       ShiftClock.format(e.at)].filter(Boolean).join(" · ");
   }

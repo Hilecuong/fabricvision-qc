@@ -65,7 +65,7 @@ async function frame(session, token) {
   }
   recordFrame(kept.length,threshold,"YOLO");
   byId("timing").textContent=Math.round(performance.now()-started)+" ms per detection update";
-  byId("status").textContent="Live · "+kept.length+" suggested hole regions";
+  byId("status").textContent="Live · "+kept.length+(kept.length===1?" suggested hole region":" suggested hole regions");
 }
 let runtime;
 function loadRuntime(){

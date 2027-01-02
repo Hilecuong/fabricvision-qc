@@ -601,6 +601,7 @@ window.FV_VI = {
   "No camera frame available": "Chưa có hình",
   "ms per detection update": "ms mỗi lần cập nhật",
   "Live ·": "Trực tiếp ·",
+  "suggested hole region": "vùng nghi thủng",
   "suggested hole regions": "vùng nghi thủng",
   "Waiting for camera permission…": "Hãy cho phép dùng camera để bắt đầu kiểm vải.",
   "Loading YOLO…": "Đang tải YOLO…",
